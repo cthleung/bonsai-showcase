@@ -1,0 +1,6 @@
+{
+  "tests/demo/test_demo.py": {
+    "abbreviation": 2,
+    "missing-docstring": 3
+  }
+}

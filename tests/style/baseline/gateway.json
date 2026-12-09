@@ -1,0 +1,14 @@
+{
+  "gateway/searching.py": {
+    "blind-except": 1,
+    "kept:short-name": 2,
+    "many-params": 1
+  },
+  "gateway/server.py": {
+    "blind-except": 1,
+    "kept:missing-blank-line-after-summary": 3,
+    "kept:new-line-after-last-paragraph": 3,
+    "kept:non-imperative-mood": 1,
+    "kept:short-name": 1
+  }
+}

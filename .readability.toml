@@ -1,0 +1,39 @@
+# Settings for plainspoken, the checker that holds this repo's code to the rules in
+# docs/code-style.md. The scanner, the ratchet and the edit gate all read this file.
+
+[code]
+# The folders the scanner reads, tests included. docs/diagrams holds a build script, so it is
+# listed too. There are no Python files at the repo root, so there is no "*.py" entry.
+folders = [
+    "capture", "common", "demo", "dream", "gateway", "index", "ingest", "night", "vault",
+    "tests", "docs/diagrams",
+]
+# The folder that holds the tests. A test function skips the data-clump check because pytest hands
+# it fixtures by parameter name, tests and code are compared apart, and each tests subfolder gets
+# its own baseline file (tests-dream.json).
+tests = ["tests"]
+# Folders with no findings and no keeps. Any new finding in one of them blocks the edit.
+done_folders = ["docs/diagrams", "ingest", "vault"]
+# Nothing here needs to be skipped, because there's no vendored or generated code.
+exclude = []
+# Where the ratchet keeps each file's count. The files belong in git.
+baseline = "tests/style/baseline"
+
+[names]
+# The rename glossary is the table in docs/code-style.md. The scanner reads the first column as
+# its list of short names to flag.
+glossary_file = "docs/code-style.md"
+glossary_heading = "### Rename glossary"
+# No names are frozen. A short name that has to stay gets a keep comment on its line, so it still
+# shows up in the counts as kept.
+frozen = []
+
+[review]
+# The reviewer's blind test (plainspoken-gold-eval) uses this repo's gold set instead of the one
+# plainspoken ships.
+gold_set = "docs/style/gold-set.md"
+
+[gate]
+# This repo has no editor hooks of its own, so the plainspoken plugin's edit gate is the one that
+# checks edits here. Pre-commit and CI still run the scan.
+enabled = true

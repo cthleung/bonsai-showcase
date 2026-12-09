@@ -1,0 +1,28 @@
+{
+  "tests/index/test_embed_shortening.py": {
+    "data-clump": 4
+  },
+  "tests/index/test_evaluation.py": {
+    "data-clump": 1
+  },
+  "tests/index/test_exclusions.py": {
+    "duplicate-code": 1
+  },
+  "tests/index/test_index_command.py": {
+    "many-params": 2
+  },
+  "tests/index/test_index_edge_cases.py": {
+    "duplicate-code": 1
+  },
+  "tests/index/test_search_notes.py": {
+    "many-params": 1
+  },
+  "tests/index/test_server_edge_cases.py": {
+    "deep-nesting": 1,
+    "duplicate-code": 1,
+    "missing-blank-line-after-summary": 1
+  },
+  "tests/index/test_server_lock.py": {
+    "duplicate-code": 1
+  }
+}

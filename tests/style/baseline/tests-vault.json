@@ -1,0 +1,13 @@
+{
+  "tests/vault/test_strays.py": {
+    "duplicate-code": 2,
+    "import-alias": 2
+  },
+  "tests/vault/test_vault.py": {
+    "duplicate-code": 1
+  },
+  "tests/vault/test_vault_pinned_output.py": {
+    "duplicate-code": 1,
+    "line-too-long": 3
+  }
+}

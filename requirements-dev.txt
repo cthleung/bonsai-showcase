@@ -1,0 +1,7 @@
+# What the readability checks need on a development checkout and in CI, on top of
+# requirements.txt. The scheduled jobs install only requirements.txt, so they never need
+# plainspoken. It's pinned to the commit of its v0.2.0 release, and plainspoken runs ruff with the
+# settings in pyproject.toml, so ruff is pinned too, because a new ruff version changes the counts.
+-r requirements.txt
+plainspoken @ git+https://github.com/cthleung/plainspoken@9b57260fb9a415fd8c3c5811a52feb9b034f3271
+ruff==0.17.6

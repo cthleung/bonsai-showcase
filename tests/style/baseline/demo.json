@@ -1,0 +1,13 @@
+{
+  "demo/run_demo.py": {
+    "abbreviation": 3,
+    "data-clump": 1,
+    "import-alias": 1,
+    "line-too-long": 15,
+    "missing-blank-line-after-summary": 1,
+    "missing-docstring": 1,
+    "new-line-after-last-paragraph": 1,
+    "shadowed-name": 1,
+    "short-name": 3
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "tests/night/test_night.py": {
+    "duplicate-code": 1,
+    "many-params": 1
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "tests/dream/conftest.py": {
+    "data-clump": 2,
+    "many-params": 1
+  },
+  "tests/dream/test_collect_notice.py": {
+    "unnecessary-multiline-docstring": 1
+  },
+  "tests/dream/test_digest_safety.py": {
+    "data-clump": 2
+  },
+  "tests/dream/test_dream_exact_output.py": {
+    "data-clump": 1,
+    "long-function": 1
+  },
+  "tests/dream/test_dream_lock.py": {
+    "duplicate-code": 1
+  },
+  "tests/dream/test_dream_lock_old_code.py": {
+    "duplicate-code": 1
+  },
+  "tests/dream/test_filter.py": {
+    "data-clump": 3
+  },
+  "tests/dream/test_filter_pins.py": {
+    "data-clump": 2,
+    "many-params": 1
+  },
+  "tests/dream/test_filter_topics_and_scores.py": {
+    "many-params": 1,
+    "missing-blank-line-after-summary": 1
+  },
+  "tests/dream/test_other_authors.py": {
+    "line-too-long": 1
+  },
+  "tests/dream/test_profile_checks.py": {
+    "data-clump": 3
+  },
+  "tests/dream/test_propose_reword.py": {
+    "data-clump": 1,
+    "many-params": 1
+  },
+  "tests/dream/test_quotes_and_cap.py": {
+    "data-clump": 1
+  },
+  "tests/dream/test_reflect.py": {
+    "data-clump": 3
+  },
+  "tests/dream/test_reflect_pins.py": {
+    "data-clump": 3,
+    "many-params": 1
+  },
+  "tests/dream/test_reflect_rules.py": {
+    "data-clump": 2,
+    "line-too-long": 1,
+    "many-params": 1
+  },
+  "tests/dream/test_rehearsal_and_scrub.py": {
+    "data-clump": 2
+  },
+  "tests/dream/test_turns_callers.py": {
+    "data-clump": 1
+  }
+}

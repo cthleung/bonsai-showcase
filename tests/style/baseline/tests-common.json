@@ -1,0 +1,22 @@
+{
+  "tests/common/test_job_events.py": {
+    "duplicate-code": 2
+  },
+  "tests/common/test_pidlock.py": {
+    "data-clump": 1,
+    "import-alias": 1
+  },
+  "tests/common/test_pidlock_backstop.py": {
+    "data-clump": 1,
+    "import-alias": 1
+  },
+  "tests/common/test_pidlock_taking_lines.py": {
+    "data-clump": 1
+  },
+  "tests/common/test_turns.py": {
+    "data-clump": 1
+  },
+  "tests/common/test_turns_tricky_chats.py": {
+    "data-clump": 1
+  }
+}

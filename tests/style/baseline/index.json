@@ -1,0 +1,21 @@
+{
+  "index/build.py": {
+    "duplicate-code": 1
+  },
+  "index/chunking.py": {
+    "blind-except": 2,
+    "duplicate-code": 1
+  },
+  "index/search.py": {
+    "many-params": 2,
+    "short-name": 2
+  },
+  "index/server.py": {
+    "many-params": 1,
+    "short-name": 1,
+    "try-except-pass": 2
+  },
+  "index/store.py": {
+    "line-too-long": 1
+  }
+}

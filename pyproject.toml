@@ -6,3 +6,19 @@ requires-python = ">=3.11"
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# The house docstring style picks one side of each opposing pydocstyle pair. D211 (no blank line
+# before a class docstring) is in and D203 (one blank line before it) is out, since ruff refuses to
+# run both. D212 (summary on the first line, as in the gold-set examples) is in and D213 (summary on
+# the second line) is out. D214 and D215 only check the indentation of section headers, and the
+# docstring-sections rule bans those sections outright, so they'd only count the same docstring
+# twice.
+select = [
+    "E501", "A001", "A002", "F401", "F841", "B006", "E722", "BLE001", "S110",
+    "D401", "D415",
+    "D200", "D201", "D202", "D204", "D205", "D206", "D207", "D208", "D209", "D210", "D211", "D212",
+]
