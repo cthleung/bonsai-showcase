@@ -1,0 +1,30 @@
+{
+ "lines": [
+  "night: the night run of 2026-11-18 starts on <vault>",
+  "apply: no ticked boxes waiting",
+  "night: reading the inbox and chats new since 2026-11-15 (first run, 3 days back); 0 older chats captured since then left for the profile spike",
+  "night: 2 pieces to read in 2 call(s), 0 left for the next digest",
+  "night: spending from the \"2026-11-18\" line of the ledger, capped at $0.30",
+  "propose: call 1 of 2 read 1 pieces (92 chars), 1 proposals, 0 rejected, $0.2000",
+  "propose: call 2 of 2 read 1 pieces (523 chars), 0 proposals, 0 rejected, $0.2000",
+  "propose: 0 proposals from agent notes also cite the chat their quote came from",
+  "propose: 0 proposals quote the user in words the check leaves out",
+  "night: digest written to <vault>/0 Inbox/digest 2026-11-18.md; 1 proposals, 0 held, models ['claude-sonnet-5-5'], $0.4000, $0.4000 of $0.30 spent from the \"2026-11-18\" line"
+ ],
+ "state": {
+  "watermark": "2026-11-18T03:00:00",
+  "seen": {
+   "0 Inbox/win/garden idea.md": {
+    "hash": "37a7d9a6be5ad578",
+    "turns_done": 0,
+    "turns_total": 0
+   },
+   "3 Resources/chats/google-ai-mode/2026/2026-11-10 ramen in sapporo (AbCdEfGh).md": {
+    "hash": "e971af7f97e8746e",
+    "turns_done": 3,
+    "turns_total": 3
+   }
+  }
+ },
+ "digest": "---\ntitle: digest 2026-11-18\ndate: 2026-11-18\nvisibility: private\ntags: [digest]\n---\n# Digest 2026-11-18\n\nTick a box to approve it. The next night run applies ticked boxes, or run `python -m dream.apply` on the PC. It snapshots the vault first, so `python -m dream.apply --undo` puts things back. The quoted text under a box is what gets written; to change the words, tick it and edit the note after.\n\nRead 1 chat and 1 inbox note on 2026-11-18: 1 proposal. Cost $0.40.\n\n## New notes\n\n- [ ] add | 1 Projects/Garden/memory/tomatoes-by-the-fence.md | The user picked a spot | source: [[garden idea]] ^p01\n    > where the tomatoes go (project, 2026-11-12, private)\n    > Tomatoes go along the south fence.\n\n## Read\n\n- [[garden idea]]\n- [[2026-11-10 ramen in sapporo (AbCdEfGh)]] (turns 1 to 3)\n"
+}

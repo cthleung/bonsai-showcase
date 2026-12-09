@@ -1,0 +1,15 @@
+{
+ "lines": [
+  "night: the night run of 2026-11-18 starts on <vault>",
+  "apply: no ticked boxes waiting",
+  "night: reading the inbox and chats new since 2026-11-15 (first run, 3 days back); 0 older chats captured since then left for the profile spike",
+  "night: 2 pieces to read in 1 call(s), 0 left for the next digest",
+  "night: spending from the \"2026-11-18\" line of the ledger, capped at $1.00",
+  "propose: call 1 of 1 read 2 pieces (615 chars), 1 proposals, 0 rejected, $0.0100",
+  "propose: 0 proposals from agent notes also cite the chat their quote came from",
+  "propose: 0 proposals quote the user in words the check leaves out",
+  "night: refused: STOP file is there, so nothing runs: <state>/dream/STOP"
+ ],
+ "digest_exists": false,
+ "state": null
+}

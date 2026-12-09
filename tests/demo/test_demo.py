@@ -41,6 +41,17 @@ def test_the_demo_runs_the_night_job_and_prints_the_digest(tmp_path):
     assert not (REPO / "demo" / "state").exists()
 
 
+def test_the_demo_proposes_even_when_the_env_names_other_weekdays(tmp_path):
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("BONSAI_", "CLAUDE_CLI"))}
+    env["TMPDIR"] = env["TEMP"] = env["TMP"] = str(tmp_path)
+    env["PATH"] = str(tmp_path / "no-claude-here")
+    env["BONSAI_DREAM_PROPOSE_DAYS"] = "sun"      # the demo's night is a Wednesday
+    out = subprocess.run([sys.executable, str(DEMO)], cwd=tmp_path, env=env, capture_output=True,
+                         encoding="utf-8", timeout=120)
+    assert out.returncode == 0, out.stdout + out.stderr
+    assert "# Digest 2026-11-18" in out.stdout and "no new proposals today" not in out.stdout
+
+
 def test_the_sample_vault_is_in_the_note_formats():
     from common.notes import read_note
     chats = sorted((SAMPLE / "3 Resources" / "chats").rglob("*.md"))

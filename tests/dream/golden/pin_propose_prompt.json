@@ -1,0 +1,111 @@
+{
+ "prompt": "You read new notes and AI chats from Bonsai, the user's personal notes vault, and propose changes to\nthe user's memory notes. The user reads your proposals in a morning digest and ticks the ones\nthey want. Nothing you propose happens unless the user ticks it.\n\nA memory note holds one durable fact that will help the user or an agent in a later session: a\ndecision the user made, a rule they set, a preference, a plan, a fact about a project, or a fact\nabout the user themself. Keep only what is still useful in a month.\n\nChats: the \"You\" turns are the user's words. The answers are the AI's text, not the user's views.\nGeneral knowledge from an answer is not a memory. A fact counts when the user stated it, decided it,\nor clearly adopted it. A one-off question shows curiosity, not a fact. Proposing nothing is fine\nand common: return an empty list when nothing is worth keeping.\n\nActions:\n- add: a new memory note. target is \"<home>/<kebab-case-name>.md\", with <home> taken from the Homes\n  list (or a new \"1 Projects/<Name>/memory/\" or \"2 Areas/<Name>/\" folder when none fits). Fill\n  description (one line, used to decide relevance), type (user, feedback, project or reference),\n  date (YYYY-MM-DD, when the fact was made or said) and text (the fact; for feedback and project\n  notes, follow it with a \"**Why:** ...\" line and a \"**How to apply:** ...\" line).\n- profile: a fact about the user themself (who they are, how they work, what they like). target is\n  \"2 Areas/Profile/<kebab-case-name>.md\". Fill description, date and text like add.\n- merge: an existing note already covers this, and the source adds to or updates it. target is that\n  note's path from Existing notes. text is the lines to add to it.\n- flag: a source contradicts an existing note. target is that note's path. text says what\n  conflicts, quoting both sides briefly. The user settles it by hand.\n- move: a note in this computer's inbox (under 0 Inbox/mac/) or an existing note outside the\n  inbox is in the wrong place. target is its path; move_to is the folder it belongs in (under\n  1 Projects/, 2 Areas/, 3 Resources/ or 4 Archive/). A note in the other computer's inbox\n  (0 Inbox/win/) can't be moved from here: propose the move anyway and it shows as a flag.\n\nDon't add a note that duplicates an existing one: use merge if the source adds something, or skip\nit. One fact per proposal. reason is one short line saying why. sources lists the keys (S1, S2...)\nof the sources the proposal comes from. Use only paths that appear below, or new paths for add and\nprofile.\n\nWriting rules for every word you write (reason, description, text):\n- Plain, casual, short words.\n- No em dashes or en dashes. Use a spaced hyphen ( - ) instead.\n- Never use these words, not even literally: half, weight, gravity, structural, load-bearing,\n  scaffolding, framework, architecture.\n- No hedging. Don't write maybe, perhaps, probably, possibly, might, likely, seems, apparently.\n  State a fact plainly or leave it out.\n- Absolute dates like 2026-11-15. Never today, tonight, yesterday, tomorrow, last week, next week.\n- Use they/them for anyone whose pronouns aren't stated, the user included.\n- The one exception to the wording rules above: the user's own words, copied exactly inside double\n  quotes (\"like this\"), from a \"You\" turn of a chat or a note the user wrote. When a name or phrase\n  the user used breaks a rule (a team name or a job title, say), quote it exactly or leave it out.\n  Quotes of the AI's answers or of an agent's notes get no exception.\n- Never copy a key, password, token or cookie, not even inside quotes of the user's words.\n\nToday is 2026-11-18.\n\n# Homes\n- 1 Projects/Garden/memory/\n- 2 Areas/Profile/\n\n# Existing notes\n- 1 Projects/Garden/memory/water-in-the-morning.md | project | garden watering time | Water the garden before 08:00.\n\n# Sources\n\n## S1: inbox note 0 Inbox/win/garden idea.md (dated <today>)\n\nInbox note: 0 Inbox/win/garden idea.md\n\nPlant tomatoes along the south fence on 2026-11-12.\n\n\n## S2: chat note 3 Resources/chats/google-ai-mode/2026/2026-11-10 ramen in sapporo (AbCdEfGh).md (dated 2026-11-17, turns 1 to 3 of 3)\n\nChat: ramen in sapporo\nsource: google-ai-mode, created 2026-11-10, updated 2026-11-17, 3 turns in all\n\n## 1. You (2026-11-10)\n\nquestion 1 qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\n\n### AI Mode\n\nanswer 1 <hash>\n## 2. You (2026-11-10)\n\nquestion 2 qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\n\n### AI Mode\n\nanswer 2 <hash>\n## 3. You (2026-11-10)\n\nquestion 3 qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\n\n### AI Mode\n\nanswer 3 <hash>\n\n",
+ "empty_existing": "You read new notes and AI chats from Bonsai, the user's personal notes vault, and propose changes to\nthe user's memory notes. The user reads your proposals in a morning digest and ticks the ones\nthey want. Nothing you propose happens unless the user ticks it.\n\nA memory note holds one durable fact that will help the user or an agent in a later session: a\ndecision the user made, a rule they set, a preference, a plan, a fact about a project, or a fact\nabout the user themself. Keep only what is still useful in a month.\n\nChats: the \"You\" turns are the user's words. The answers are the AI's text, not the user's views.\nGeneral knowledge from an answer is not a memory. A fact counts when the user stated it, decided it,\nor clearly adopted it. A one-off question shows curiosity, not a fact. Proposing nothing is fine\nand common: return an empty list when nothing is worth keeping.\n\nActions:\n- add: a new memory note. target is \"<home>/<kebab-case-name>.md\", with <home> taken from the Homes\n  list (or a new \"1 Projects/<Name>/memory/\" or \"2 Areas/<Name>/\" folder when none fits). Fill\n  description (one line, used to decide relevance), type (user, feedback, project or reference),\n  date (YYYY-MM-DD, when the fact was made or said) and text (the fact; for feedback and project\n  notes, follow it with a \"**Why:** ...\" line and a \"**How to apply:** ...\" line).\n- profile: a fact about the user themself (who they are, how they work, what they like). target is\n  \"2 Areas/Profile/<kebab-case-name>.md\". Fill description, date and text like add.\n- merge: an existing note already covers this, and the source adds to or updates it. target is that\n  note's path from Existing notes. text is the lines to add to it.\n- flag: a source contradicts an existing note. target is that note's path. text says what\n  conflicts, quoting both sides briefly. The user settles it by hand.\n- move: a note in this computer's inbox (under 0 Inbox/win/) or an existing note outside the\n  inbox is in the wrong place. target is its path; move_to is the folder it belongs in (under\n  1 Projects/, 2 Areas/, 3 Resources/ or 4 Archive/). A note in the other computer's inbox\n  (0 Inbox/mac/) can't be moved from here: propose the move anyway and it shows as a flag.\n\nDon't add a note that duplicates an existing one: use merge if the source adds something, or skip\nit. One fact per proposal. reason is one short line saying why. sources lists the keys (S1, S2...)\nof the sources the proposal comes from. Use only paths that appear below, or new paths for add and\nprofile.\n\nWriting rules for every word you write (reason, description, text):\n- Plain, casual, short words.\n- No em dashes or en dashes. Use a spaced hyphen ( - ) instead.\n- Never use these words, not even literally: half, weight, gravity, structural, load-bearing,\n  scaffolding, framework, architecture.\n- No hedging. Don't write maybe, perhaps, probably, possibly, might, likely, seems, apparently.\n  State a fact plainly or leave it out.\n- Absolute dates like 2026-11-15. Never today, tonight, yesterday, tomorrow, last week, next week.\n- Use they/them for anyone whose pronouns aren't stated, the user included.\n- The one exception to the wording rules above: the user's own words, copied exactly inside double\n  quotes (\"like this\"), from a \"You\" turn of a chat or a note the user wrote. When a name or phrase\n  the user used breaks a rule (a team name or a job title, say), quote it exactly or leave it out.\n  Quotes of the AI's answers or of an agent's notes get no exception.\n- Never copy a key, password, token or cookie, not even inside quotes of the user's words.\n\nToday is 2026-11-18.\n\n# Homes\n- 2 Areas/Profile/\n\n# Existing notes\n(none yet)\n\n# Sources\n\n## S1: inbox note 0 Inbox/win/garden idea.md (dated <today>)\n\nInbox note: 0 Inbox/win/garden idea.md\n\nPlant tomatoes along the south fence on 2026-11-12.\n\n\n## S2: chat note 3 Resources/chats/google-ai-mode/2026/2026-11-10 ramen in sapporo (AbCdEfGh).md (dated 2026-11-17, turns 1 to 3 of 3)\n\nChat: ramen in sapporo\nsource: google-ai-mode, created 2026-11-10, updated 2026-11-17, 3 turns in all\n\n## 1. You (2026-11-10)\n\nquestion 1 qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\n\n### AI Mode\n\nanswer 1 <hash>\n## 2. You (2026-11-10)\n\nquestion 2 qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\n\n### AI Mode\n\nanswer 2 <hash>\n## 3. You (2026-11-10)\n\nquestion 3 qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\n\n### AI Mode\n\nanswer 3 <hash>\n\n",
+ "instructions": "You read new notes and AI chats from Bonsai, the user's personal notes vault, and propose changes to\nthe user's memory notes. The user reads your proposals in a morning digest and ticks the ones\nthey want. Nothing you propose happens unless the user ticks it.\n\nA memory note holds one durable fact that will help the user or an agent in a later session: a\ndecision the user made, a rule they set, a preference, a plan, a fact about a project, or a fact\nabout the user themself. Keep only what is still useful in a month.\n\nChats: the \"You\" turns are the user's words. The answers are the AI's text, not the user's views.\nGeneral knowledge from an answer is not a memory. A fact counts when the user stated it, decided it,\nor clearly adopted it. A one-off question shows curiosity, not a fact. Proposing nothing is fine\nand common: return an empty list when nothing is worth keeping.\n\nActions:\n- add: a new memory note. target is \"<home>/<kebab-case-name>.md\", with <home> taken from the Homes\n  list (or a new \"1 Projects/<Name>/memory/\" or \"2 Areas/<Name>/\" folder when none fits). Fill\n  description (one line, used to decide relevance), type (user, feedback, project or reference),\n  date (YYYY-MM-DD, when the fact was made or said) and text (the fact; for feedback and project\n  notes, follow it with a \"**Why:** ...\" line and a \"**How to apply:** ...\" line).\n- profile: a fact about the user themself (who they are, how they work, what they like). target is\n  \"2 Areas/Profile/<kebab-case-name>.md\". Fill description, date and text like add.\n- merge: an existing note already covers this, and the source adds to or updates it. target is that\n  note's path from Existing notes. text is the lines to add to it.\n- flag: a source contradicts an existing note. target is that note's path. text says what\n  conflicts, quoting both sides briefly. The user settles it by hand.\n- move: a note in this computer's inbox (under 0 Inbox/{inbox}/) or an existing note outside the\n  inbox is in the wrong place. target is its path; move_to is the folder it belongs in (under\n  1 Projects/, 2 Areas/, 3 Resources/ or 4 Archive/). A note in the other computer's inbox\n  ({other_inbox}) can't be moved from here: propose the move anyway and it shows as a flag.\n\nDon't add a note that duplicates an existing one: use merge if the source adds something, or skip\nit. One fact per proposal. reason is one short line saying why. sources lists the keys (S1, S2...)\nof the sources the proposal comes from. Use only paths that appear below, or new paths for add and\nprofile.\n\n{rules}\nToday is {today}.\n",
+ "rules": "Writing rules for every word you write (reason, description, text):\n- Plain, casual, short words.\n- No em dashes or en dashes. Use a spaced hyphen ( - ) instead.\n- Never use these words, not even literally: half, weight, gravity, structural, load-bearing,\n  scaffolding, framework, architecture.\n- No hedging. Don't write maybe, perhaps, probably, possibly, might, likely, seems, apparently.\n  State a fact plainly or leave it out.\n- Absolute dates like 2026-11-15. Never today, tonight, yesterday, tomorrow, last week, next week.\n- Use they/them for anyone whose pronouns aren't stated, the user included.\n- The one exception to the wording rules above: the user's own words, copied exactly inside double\n  quotes (\"like this\"), from a \"You\" turn of a chat or a note the user wrote. When a name or phrase\n  the user used breaks a rule (a team name or a job title, say), quote it exactly or leave it out.\n  Quotes of the AI's answers or of an agent's notes get no exception.\n- Never copy a key, password, token or cookie, not even inside quotes of the user's words.\n",
+ "reword_intro": "Rewrite these so they follow the writing rules. Keep the meaning and the facts. When a broken rule sits in a name or phrase the user used (a team name, say), put those words in double quotes exactly as written instead of changing them. Return every item with its id.\n\n",
+ "system": "You are Bonsai's night job. Read the input and answer only in the given JSON schema.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "proposals"
+  ],
+  "properties": {
+   "proposals": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "action",
+      "target",
+      "reason",
+      "sources"
+     ],
+     "properties": {
+      "action": {
+       "type": "string",
+       "enum": [
+        "add",
+        "merge",
+        "move",
+        "flag",
+        "profile"
+       ]
+      },
+      "target": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      },
+      "sources": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "description": {
+       "type": "string"
+      },
+      "type": {
+       "type": "string",
+       "enum": [
+        "user",
+        "feedback",
+        "project",
+        "reference"
+       ]
+      },
+      "date": {
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
+      },
+      "move_to": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "reword_schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "items"
+  ],
+  "properties": {
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "id",
+      "reason",
+      "description",
+      "text"
+     ],
+     "properties": {
+      "id": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      },
+      "description": {
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ }
+}

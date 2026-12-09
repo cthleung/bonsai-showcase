@@ -1,0 +1,49 @@
+{
+ "lines": [
+  "propose: call 1 of 2 read 1 pieces (92 chars), 1 proposals, 0 rejected, $0.0100",
+  "propose: call 2 of 2 read 1 pieces (523 chars), 0 proposals, 0 rejected, $0.0100",
+  "propose: 0 proposals from agent notes also cite the chat their quote came from",
+  "propose: 0 proposals quote the user in words the check leaves out"
+ ],
+ "result": {
+  "proposals": [
+   {
+    "action": "add",
+    "target": "1 Projects/Garden/memory/tomatoes-by-the-fence.md",
+    "reason": "picked a spot",
+    "sources": [
+     "0 Inbox/win/garden idea.md"
+    ],
+    "links": [
+     "garden idea"
+    ],
+    "visibility": "private",
+    "name": "tomatoes-by-the-fence",
+    "description": "where it goes",
+    "type": "project",
+    "date": "2026-11-12",
+    "text": "Tomatoes go along the south fence.",
+    "quoted": []
+   }
+  ],
+  "held": [],
+  "read": [
+   "0 Inbox/win/garden idea.md",
+   "3 Resources/chats/google-ai-mode/2026/2026-11-10 ramen in sapporo (AbCdEfGh).md"
+  ],
+  "rejected": [],
+  "cost": 0.03,
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "error": null,
+  "capped": null
+ },
+ "stdin_lengths": [
+  3999,
+  4501,
+  1490
+ ],
+ "reword_prompt": "Rewrite these so they follow the writing rules. Keep the meaning and the facts. When a broken rule sits in a name or phrase the user used (a team name, say), put those words in double quotes exactly as written instead of changing them. Return every item with its id.\n\nWriting rules for every word you write (reason, description, text):\n- Plain, casual, short words.\n- No em dashes or en dashes. Use a spaced hyphen ( - ) instead.\n- Never use these words, not even literally: half, weight, gravity, structural, load-bearing,\n  scaffolding, framework, architecture.\n- No hedging. Don't write maybe, perhaps, probably, possibly, might, likely, seems, apparently.\n  State a fact plainly or leave it out.\n- Absolute dates like 2026-11-15. Never today, tonight, yesterday, tomorrow, last week, next week.\n- Use they/them for anyone whose pronouns aren't stated, the user included.\n- The one exception to the wording rules above: the user's own words, copied exactly inside double\n  quotes (\"like this\"), from a \"You\" turn of a chat or a note the user wrote. When a name or phrase\n  the user used breaks a rule (a team name or a job title, say), quote it exactly or leave it out.\n  Quotes of the AI's answers or of an agent's notes get no exception.\n- Never copy a key, password, token or cookie, not even inside quotes of the user's words.\n\n{\"id\": \"0\", \"reason\": \"a reason\", \"description\": \"d\", \"text\": \"Tomatoes go along the south fence and might stay.\", \"broken rules\": [\"hedging: \\\"might\\\"\"]}\n",
+ "spent": 0.03
+}

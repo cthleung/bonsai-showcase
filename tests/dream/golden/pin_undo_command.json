@@ -1,0 +1,206 @@
+{
+ "lines": [
+  "apply: snapshot <hash> taken before 4 change(s)",
+  "apply: 2026-11-18 p01 wrote 1 Projects/Garden/memory/tomatoes.md",
+  "apply: 2026-11-18 p02 wrote 2 Areas/Profile/likes-ramen.md",
+  "apply: 2026-11-18 p03 added to 1 Projects/Garden/memory/water-in-the-morning.md",
+  "apply: 2026-11-18 p04 moved 0 Inbox/win/garden idea.md to 1 Projects/Garden/",
+  "apply: done, 4 applied, 0 failed; undo with: python -m dream.apply --undo (plus --vault <path> for a copy)",
+  "undo: put back 1 Projects/Garden/memory/tomatoes.md",
+  "undo: put back 2 Areas/Profile/likes-ramen.md",
+  "undo: left alone, changed since the apply: 1 Projects/Garden/memory/water-in-the-morning.md",
+  "undo: put back 0 Inbox/win/garden idea.md",
+  "undo: put back 1 Projects/Garden/garden idea.md",
+  "undo: put back Index.md",
+  "undo: nothing to undo"
+ ],
+ "applies": [
+  {
+   "when": "<clock>",
+   "before": "<hash>",
+   "after": "<hash>",
+   "done": [
+    "wrote 1 Projects/Garden/memory/tomatoes.md",
+    "wrote 2 Areas/Profile/likes-ramen.md",
+    "added to 1 Projects/Garden/memory/water-in-the-morning.md",
+    "moved 0 Inbox/win/garden idea.md to 1 Projects/Garden/"
+   ],
+   "failed": [],
+   "paths": [
+    "1 Projects/Garden/memory/tomatoes.md",
+    "2 Areas/Profile/likes-ramen.md",
+    "1 Projects/Garden/memory/water-in-the-morning.md",
+    "0 Inbox/win/garden idea.md",
+    "1 Projects/Garden/garden idea.md",
+    "Index.md"
+   ],
+   "ids": [
+    [
+     "2026-11-18",
+     "p01"
+    ],
+    [
+     "2026-11-18",
+     "p02"
+    ],
+    [
+     "2026-11-18",
+     "p03"
+    ],
+    [
+     "2026-11-18",
+     "p04"
+    ]
+   ],
+   "undone": "<clock>"
+  }
+ ],
+ "sidecar": {
+  "day": "2026-11-18",
+  "proposals": [
+   {
+    "action": "add",
+    "target": "1 Projects/Garden/memory/tomatoes.md",
+    "reason": "picked a spot",
+    "sources": [
+     "0 Inbox/win/garden idea.md"
+    ],
+    "links": [
+     "garden idea"
+    ],
+    "visibility": "private",
+    "name": "tomatoes",
+    "description": "where the tomatoes go",
+    "type": "project",
+    "date": "2026-11-12",
+    "text": "Tomatoes go along the south fence.",
+    "id": "p01",
+    "line": "- [ ] add | 1 Projects/Garden/memory/tomatoes.md | picked a spot | source: [[garden idea]] ^p01",
+    "applied": null,
+    "paths": [
+     "1 Projects/Garden/memory/tomatoes.md"
+    ],
+    "undone": "<clock>"
+   },
+   {
+    "action": "profile",
+    "target": "2 Areas/Profile/likes-ramen.md",
+    "reason": "said it twice",
+    "sources": [
+     "c.md"
+    ],
+    "links": [
+     "ramen chat",
+     "garden idea"
+    ],
+    "visibility": "private",
+    "name": "likes-ramen",
+    "description": "food",
+    "type": "user",
+    "date": "2026-11-10",
+    "text": "The user likes ramen.",
+    "id": "p02",
+    "line": "- [ ] profile | 2 Areas/Profile/likes-ramen.md | said it twice | source: [[ramen chat]], [[garden idea]] ^p02",
+    "applied": null,
+    "paths": [
+     "2 Areas/Profile/likes-ramen.md"
+    ],
+    "undone": "<clock>"
+   },
+   {
+    "action": "merge",
+    "target": "1 Projects/Garden/memory/water-in-the-morning.md",
+    "reason": "adds a time",
+    "sources": [
+     "c.md"
+    ],
+    "links": [
+     "x"
+    ],
+    "visibility": "private",
+    "text": "Water before 07:00 in summer.",
+    "id": "p03",
+    "line": "- [ ] merge | 1 Projects/Garden/memory/water-in-the-morning.md | adds a time | source: [[x]] ^p03",
+    "applied": null,
+    "paths": [
+     "1 Projects/Garden/memory/water-in-the-morning.md"
+    ],
+    "undone": "<clock>"
+   },
+   {
+    "action": "move",
+    "target": "0 Inbox/win/garden idea.md",
+    "reason": "belongs with the garden",
+    "sources": [
+     "c.md"
+    ],
+    "links": [
+     "garden idea"
+    ],
+    "visibility": "private",
+    "move_to": "1 Projects/Garden/",
+    "id": "p04",
+    "line": "- [ ] move | 0 Inbox/win/garden idea.md | belongs with the garden | source: [[garden idea]] ^p04",
+    "applied": null,
+    "paths": [
+     "0 Inbox/win/garden idea.md",
+     "1 Projects/Garden/garden idea.md"
+    ],
+    "undone": "<clock>"
+   },
+   {
+    "action": "flag",
+    "target": "1 Projects/Garden/memory/water-in-the-morning.md",
+    "reason": "times disagree",
+    "sources": [
+     "c.md"
+    ],
+    "links": [
+     "x"
+    ],
+    "visibility": "private",
+    "text": "The note says 08:00, the chat says 06:00.",
+    "id": "p05",
+    "line": "- [ ] flag | 1 Projects/Garden/memory/water-in-the-morning.md | times disagree | source: [[x]] ^p05"
+   },
+   {
+    "action": "merge",
+    "target": "1 Projects/Garden/memory/gone.md",
+    "reason": "stale",
+    "sources": [
+     "c.md"
+    ],
+    "links": [
+     "x"
+    ],
+    "visibility": "private",
+    "text": "Nothing.",
+    "id": "p06",
+    "line": "- [ ] merge | 1 Projects/Garden/memory/gone.md | stale | source: [[x]] ^p06"
+   },
+   {
+    "action": "add",
+    "target": "1 Projects/Garden/memory/water-in-the-morning.md",
+    "reason": "again",
+    "sources": [
+     "c.md"
+    ],
+    "links": [
+     "x"
+    ],
+    "visibility": "private",
+    "name": "water-in-the-morning",
+    "description": "d",
+    "type": "project",
+    "date": "2026-11-12",
+    "text": "Twice.",
+    "id": "p07",
+    "line": "- [ ] add | 1 Projects/Garden/memory/water-in-the-morning.md | again | source: [[x]] ^p07"
+   }
+  ],
+  "held": []
+ },
+ "tomatoes_gone": true,
+ "inbox_back": true,
+ "memory": "Edited by hand since.\n"
+}

@@ -1,0 +1,196 @@
+{
+ "no chats": {
+  "exit": 0,
+  "stdout": "",
+  "log": [
+   "reflect: months 2024-01",
+   "reflect: 2024-01 has no chats about the user",
+   "reflect: wrote 5 notes to <tmp>/out; $0.0000 of $3.00 spent on profile work on 2026-11-19"
+  ],
+  "calls": [],
+  "notes": {
+   "README.md": "---\ntitle: Profile spike 2026-11-19\ndate: 2026-11-19\ntype: report\nsource: agent\nvisibility: private\ntags: [profile, spike]\n---\n# Profile spike, 2026-11-19\n\nWhat the profile spike did, run on a copy of the vault. Nothing here changed any other note, and nothing went into `2 Areas/Profile/`.\n\n## Files\n\n- [[spike diary 2024-01]]: the diary entry for 2024-01\n- [[spike facts digest]]: one box per fact that passed both checks\n- [[spike gist]]: what's new and the questions\n- [[spike claims to label]]: every claim that passed the quote check, with the fact-checker's verdict, ready for your labels\n\n## Counts\n\n- Chats scored by the filter: 4 (of 5 kept chats in the copy); 4 of them scored 5 or more and were labelled yours.\n- Skipped because they changed or were scored by an older filter: 0 (run dream.filter again to rescore them).\n- Months picked: 2024-01. The rule, set before any scores were seen: the 3 months in a row with the most chats about you, and a tie goes to the more recent run.\n    - 2024-01: 0 chats about you, 0 read, 0 claims kept\n- Claims extracted: 0 (quotes checked: 0, quotes not found: 0).\n- Dropped by the quote check: 0 claims.\n- Dropped by the other script rules (2-chat floor, motive or feeling words, rejected list, excluded topics): 0; held by the writing rules: 0; repeats merged: 0.\n- Fact-checker verdicts: none.\n- Kept: 0 facts in the digest, 0 observations, 0 interpretations, 0 open items.\n- Questions in the gist: 0 (dropped by the question checks: 0).\n\n## Cost\n\nThe calls behind these notes, by stage (a cached answer counts what it cost when it was paid for):\n\n- extract: $0.0000\n- reword: $0.0000\n- fact-check: $0.0000\n- gist: $0.0000\n- filter (every run on this copy): $0.0000\n- On the spend ledger line `2026-11-19 profile`, which also holds trial runs while the spike was being tuned: $0.0000 of a $3.00 cap.\n- Models: extract claude-sonnet-5-5, fact-check and gist claude-sonnet-5-5, filter claude-haiku-5-5.\n\n## What isn't verified\n\n- The fact-checker is a model. It hasn't been run against a gold set of claims you labelled, so its false alarm rate is unknown. Your labels in [[spike claims to label]] are that gold set.\n- The quote check proves the words are in your turn of that chat. It doesn't prove the claim reads them right; that's the fact-checker's job and yours.\n- The filter's scores are from a cheap model and weren't checked by hand. A chat it scored low never reached the extractor.\n- Other people's chats that weren't sorted yet are kept out only by the filter's `whose` label and the People notes.\n- No web checks were run (dates, companies, schools) in this spike.\n- The exclusion list (`BONSAI_STATE/profile-exclude.txt`) was empty for this run, so health and other personal facts you stated plainly in a chat were kept. Add topics there to keep them away from the model next time.\n- The comparison with Codex's own reflections wasn't run: there are no Codex chat notes in the copy yet.\n- A chat's turns go to the month they're dated in, so a chat picked up again months later gives only its in-month turns to each month.\n- Quotes are your words exactly as captured, so they skip the writing rules.\n- The run record with every claim, verdict and drop reason is in BONSAI_STATE, at `<tmp>/state/dream/profile/reflect/run 2026-11-19.json`.\n",
+   "spike claims to label.md": "---\ntitle: Profile spike claims to label 2026-11-19\ndate: 2026-11-19\ntype: review\nsource: agent\nvisibility: private\ntags: [profile, spike, labels]\n---\n# Profile spike claims to label, 2026-11-19\n\nEvery claim whose quotes passed the script's quote check, with the fact-checker's verdict, kept or not. To label one, put true, unsupported, invented or wrong after `label:` (MirageBench's four buckets). Claims whose quotes weren't found are left out of the vault; their count is in the README.\n",
+   "spike diary 2024-01.md": "---\ntitle: Profile diary 2024-01\ndate: 2024-01-31\ntype: profile-diary\nsource: agent\nlearned: 2026-11-19\nvisibility: private\ntags: [profile, diary, spike]\n---\n# Profile diary, 2024-01\n\nReplay entry for 2024-01, written 2026-11-19 by the profile spike from 0 of your chats from that month. Only your own turns count as evidence. A script checked every quote below against the chat it links, and a separate fact-checker read every line. Facts (your own words) sit under the first and third headings, what Bonsai saw you do under the second, and interpretations only under the fourth, with a confidence from the number of chats behind each.\n\n## What you created or said\n\nNothing in 2024-01.\n\n## What Bonsai observed\n\nNothing in 2024-01.\n\n## What you explicitly told it\n\nNothing in 2024-01.\n\n## What Bonsai inferred, with confidence\n\nNothing in 2024-01.\n\n## What Bonsai does not know\n\nNothing in 2024-01.\n\n## Questions\n\nNone from 2024-01. The gist next to this note has the questions for the whole run.\n",
+   "spike facts digest.md": "---\ntitle: Profile spike facts 2026-11-19\ndate: 2026-11-19\ntype: digest\nsource: agent\nvisibility: private\ntags: [profile, digest, spike]\n---\n# Profile spike facts, 2026-11-19\n\nFacts about you from your chats in 2024-01, one box each, grouped by theme. Each one passed the script's quote check and the fact-checker. Ticking a box changes nothing yet: this is a spike, so nothing goes into `2 Areas/Profile/` on its own. The date is when you said it; every fact was learned 2026-11-19.\n\nNo facts passed both checks.\n",
+   "spike gist.md": "---\ntitle: Profile spike gist 2026-11-19\ndate: 2026-11-19\ntype: gist\nsource: agent\nvisibility: private\ntags: [profile, gist, spike]\n---\n# Profile spike gist, 2026-11-19\n\n## What's new\n\n- From your chats in 2024-01: 0 facts and 0 interpretations kept after the quote check and the fact-checker. They're in the diary entries and the facts digest next to this note.\n\n## Questions\n\nAnswer any of these under the question in a sentence, or ignore them. Ignoring one changes nothing.\n\nNo questions passed the checks this time.\n\nOnly 0 questions passed the checks (the rule is 3 to 5), so this gist is short.\n"
+  },
+  "cache": {
+   "run 2026-11-19.json": {
+    "day": "2026-11-19",
+    "vault": "<tmp>/vault",
+    "months": [
+     "2024-01"
+    ],
+    "per_month": {
+     "2024-01": {
+      "chats": 0,
+      "about": 0
+     }
+    },
+    "stats": {
+     "chats read": 0,
+     "questions kept": 0,
+     "questions dropped": 0
+    },
+    "costs": {
+     "extract": 0.0,
+     "reword": 0.0,
+     "fact-check": 0.0,
+     "gist": 0.0
+    },
+    "spent_on_ledger": 0.0,
+    "cap": 3.0,
+    "error": null,
+    "questions_dropped": [],
+    "claims": [],
+    "dropped": [],
+    "month_table": {
+     "2025-07": {
+      "scored": 2,
+      "about": 2
+     },
+     "2025-08": {
+      "scored": 2,
+      "about": 2
+     }
+    },
+    "excluded_topics": 0,
+    "stale_chats": 0,
+    "codex_chats": 0,
+    "filter_runs": [],
+    "models": {
+     "extract": "claude-sonnet-5-5",
+     "check": "claude-sonnet-5-5",
+     "gist": "claude-sonnet-5-5",
+     "filter": "claude-haiku-5-5"
+    }
+   }
+  },
+  "spend": {}
+ },
+ "empty list": {
+  "exit": 2,
+  "stdout": "",
+  "log": [
+   "reflect: refused: no months to reflect on (an empty month list)"
+  ],
+  "calls": [],
+  "notes": {},
+  "cache": {
+   "run 2026-11-19.json": {
+    "day": "2026-11-19",
+    "vault": "<tmp>/vault",
+    "months": [
+     "2024-01"
+    ],
+    "per_month": {
+     "2024-01": {
+      "chats": 0,
+      "about": 0
+     }
+    },
+    "stats": {
+     "chats read": 0,
+     "questions kept": 0,
+     "questions dropped": 0
+    },
+    "costs": {
+     "extract": 0.0,
+     "reword": 0.0,
+     "fact-check": 0.0,
+     "gist": 0.0
+    },
+    "spent_on_ledger": 0.0,
+    "cap": 3.0,
+    "error": null,
+    "questions_dropped": [],
+    "claims": [],
+    "dropped": [],
+    "month_table": {
+     "2025-07": {
+      "scored": 2,
+      "about": 2
+     },
+     "2025-08": {
+      "scored": 2,
+      "about": 2
+     }
+    },
+    "excluded_topics": 0,
+    "stale_chats": 0,
+    "codex_chats": 0,
+    "filter_runs": [],
+    "models": {
+     "extract": "claude-sonnet-5-5",
+     "check": "claude-sonnet-5-5",
+     "gist": "claude-sonnet-5-5",
+     "filter": "claude-haiku-5-5"
+    }
+   }
+  },
+  "spend": {}
+ },
+ "bad month": {
+  "exit": 2,
+  "stdout": "",
+  "log": [
+   "reflect: refused: not a month, as YYYY-MM: 2025-7, nope"
+  ],
+  "calls": [],
+  "notes": {},
+  "cache": {
+   "run 2026-11-19.json": {
+    "day": "2026-11-19",
+    "vault": "<tmp>/vault",
+    "months": [
+     "2024-01"
+    ],
+    "per_month": {
+     "2024-01": {
+      "chats": 0,
+      "about": 0
+     }
+    },
+    "stats": {
+     "chats read": 0,
+     "questions kept": 0,
+     "questions dropped": 0
+    },
+    "costs": {
+     "extract": 0.0,
+     "reword": 0.0,
+     "fact-check": 0.0,
+     "gist": 0.0
+    },
+    "spent_on_ledger": 0.0,
+    "cap": 3.0,
+    "error": null,
+    "questions_dropped": [],
+    "claims": [],
+    "dropped": [],
+    "month_table": {
+     "2025-07": {
+      "scored": 2,
+      "about": 2
+     },
+     "2025-08": {
+      "scored": 2,
+      "about": 2
+     }
+    },
+    "excluded_topics": 0,
+    "stale_chats": 0,
+    "codex_chats": 0,
+    "filter_runs": [],
+    "models": {
+     "extract": "claude-sonnet-5-5",
+     "check": "claude-sonnet-5-5",
+     "gist": "claude-sonnet-5-5",
+     "filter": "claude-haiku-5-5"
+    }
+   }
+  },
+  "spend": {}
+ }
+}

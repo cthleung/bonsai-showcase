@@ -23,18 +23,20 @@ proposals: real sources, safe paths under the PARA homes, no add over an existin
 """
 from __future__ import annotations
 
+import dataclasses
 import json
 import math
 import os
 import re
 import shutil
 import subprocess
+from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Callable
 
 from common.notes import is_reserved, is_safe_part
-from dream import digest as digest_mod
-from dream import quotes as quotes_mod
+from common.scrub import scrub_text
+from dream import digest, guards, quotes
 from dream.collect import Batch, Piece, visibility_of
 
 MODEL = "claude-sonnet-5-5"
@@ -46,10 +48,11 @@ CALL_TIMEOUT_S = 20 * 60
 # started. The CLI's --max-budget-usd only stops a call between turns, and one turn can pass it.
 EST_BASE_USD = 0.01
 EST_USD_PER_CHAR = 2.5e-6
-REWORD_RESERVE_USD = 0.05     # kept back from the batch calls so the wording pass can still run
+REWORD_RESERVE_USD = 0.05     # Kept back from the batch calls, so the wording pass can still run.
 ACTIONS =("add", "merge", "move", "flag", "profile")
 TYPES = ("user", "feedback", "project", "reference")
-SYSTEM_PROMPT = "You are Bonsai's night job. Read the input and answer only in the given JSON schema."
+SYSTEM_PROMPT = ("You are Bonsai's night job. "
+                 "Read the input and answer only in the given JSON schema.")
 
 SCHEMA = {
     "type": "object",
@@ -119,8 +122,8 @@ Writing rules for every word you write (reason, description, text):
 
 INSTRUCTIONS = """\
 You read new notes and AI chats from Bonsai, the user's personal notes vault, and propose changes to
-the user's memory notes. The user reads your proposals in a morning digest and ticks the ones they
-want. Nothing you propose happens unless the user ticks it.
+the user's memory notes. The user reads your proposals in a morning digest and ticks the ones
+they want. Nothing you propose happens unless the user ticks it.
 
 A memory note holds one durable fact that will help the user or an agent in a later session: a
 decision the user made, a rule they set, a preference, a plan, a fact about a project, or a fact
@@ -159,7 +162,7 @@ Today is {today}.
 
 
 class ProposeError(RuntimeError):
-    pass
+    """Raised when a claude call fails or gives back nothing usable."""
 
 
 Runner = Callable[[list[str], str, Path], dict]
@@ -168,6 +171,10 @@ Runner = Callable[[list[str], str, Path], dict]
 # --- the claude call ------------------------------------------------------------------------
 
 def claude_exe() -> str:
+    """Return the claude CLI to run: CLAUDE_CLI when it's set, else the one on PATH.
+
+    It raises NotStarted when there's neither, so the missing CLI is never charged as a call.
+    """
     exe = os.environ.get("CLAUDE_CLI") or shutil.which("claude")
     if not exe:
         raise NotStarted("the claude CLI isn't on PATH (set CLAUDE_CLI to its full path)")
@@ -180,12 +187,15 @@ def floor_cents(usd: float) -> float:
 
 
 def estimate_usd(prompt: str) -> float:
-    """What a call with this prompt costs, padded (see EST_USD_PER_CHAR)."""
+    """Return what a call with this prompt costs, padded (see EST_USD_PER_CHAR)."""
     return EST_BASE_USD + len(prompt) * EST_USD_PER_CHAR
 
 
 class CapReached(ProposeError):
-    """The night's cap has no room for this call. Not a failure: what's left waits for another night."""
+    """Raised when the night's cap has no room for a call.
+
+    It isn't a failure: what's left waits for another night.
+    """
 
 
 class NotStarted(ProposeError):
@@ -193,7 +203,7 @@ class NotStarted(ProposeError):
 
 
 def claude_args(schema: dict, budget_usd: float, model: str = MODEL) -> list[str]:
-    """The flags after the executable. Nothing from the vault goes here."""
+    """Return the flags that go after the executable. Nothing from the vault goes here."""
     return [
         "-p",
         "--model", model,
@@ -210,13 +220,14 @@ def claude_args(schema: dict, budget_usd: float, model: str = MODEL) -> list[str
 
 
 def subprocess_runner(args: list[str], stdin_text: str, cwd: Path) -> dict:
-    """Run claude with the prompt on stdin. Returns the parsed --output-format json result."""
+    """Run claude with the prompt on stdin and return its parsed --output-format json result."""
     cwd.mkdir(parents=True, exist_ok=True)
     try:
         proc = subprocess.run([claude_exe(), *args], input=stdin_text, capture_output=True,
-                              encoding="utf-8", errors="replace", cwd=str(cwd), timeout=CALL_TIMEOUT_S)
-    except subprocess.TimeoutExpired as e:
-        raise ProposeError(f"claude took longer than {CALL_TIMEOUT_S} s") from e
+                              encoding="utf-8", errors="replace", cwd=str(cwd),
+                              timeout=CALL_TIMEOUT_S)
+    except subprocess.TimeoutExpired as error:
+        raise ProposeError(f"claude took longer than {CALL_TIMEOUT_S} s") from error
     try:
         return json.loads(proc.stdout)
     except ValueError:
@@ -227,64 +238,113 @@ def subprocess_runner(args: list[str], stdin_text: str, cwd: Path) -> dict:
 def call(prompt: str, schema: dict, budget, cwd: Path, runner: Runner | None = None,
          stop: Callable[[], None] | None = None, reserve: float = 0.0, model: str = MODEL,
          max_call_usd: float | None = None) -> tuple[dict, float, list[str]]:
-    """One structured call. Returns (structured_output, cost in USD, models used). The cost goes on
-    the night's ledger whether the call worked or not. `stop` runs first (guards.check_stop): a STOP
-    file made mid-night raises guards.Refused before the next call starts. `model` is the pinned model
-    ID for this call, and `max_call_usd` caps this one call below what's left of the cap.
+    """Make one structured claude call and return its output, its cost and the models it used.
 
-    Holding the cap: no call starts with less than the floor left (Budget.MIN_CALL_USD),
-    or when its estimated cost plus `reserve` (kept for a later call, the reword) is more than
-    what's left; both raise CapReached. The CLI gets what's left, or `max_call_usd` when that's
-    smaller, as --max-budget-usd. When the call times out or gives back no usable result, its cost
-    is unknown, so what it was allowed to spend goes on the ledger (never more than `max_call_usd`)."""
+    The cost goes on the night's ledger whether the call worked or not. `stop` runs first
+    (guards.check_stop), so a STOP file made mid-night raises guards.Refused before the next call
+    starts. `model` is the pinned model ID for this call, and `max_call_usd` caps this one call
+    below what's left of the cap.
+
+    Holding the cap: no call starts with less than Budget.MIN_CALL_USD left, or when
+    its estimated cost plus `reserve` (kept for a later call, the reword) is more than what's left.
+    Both raise CapReached. The CLI gets what's left as --max-budget-usd, or `max_call_usd` when
+    that's smaller. When the call times out or gives back no usable result, its cost is unknown,
+    so what it was allowed to spend goes on the ledger.
+    """
     if stop:
         stop()
+    # Every caller scrubs its sources, and this catches anything they missed.
+    prompt = scrub_text(prompt)
     left = budget.remaining()
     if not budget.can_call():
         raise CapReached(f"the night's cap is reached (${budget.spent():.2f} of ${budget.cap:.2f})")
     est = estimate_usd(prompt)
     if est + reserve > left:
-        raise CapReached(f"the next call needs about ${est:.2f}"
-                         f"{f' plus ${reserve:.2f} kept back' if reserve else ''} and ${left:.2f} is left "
-                         f"of the ${budget.cap:.2f} cap")
+        reserve_note = f" plus ${reserve:.2f} kept back" if reserve else ""
+        raise CapReached(f"the next call needs about ${est:.2f}{reserve_note} "
+                         f"and ${left:.2f} is left of the ${budget.cap:.2f} cap")
     allowed = floor_cents(left if max_call_usd is None else min(left, float(max_call_usd)))
     try:
         result = (runner or subprocess_runner)(claude_args(schema, allowed, model), prompt, cwd)
     except NotStarted:
         raise
-    except ProposeError as e:
+    except ProposeError as error:
         budget.add(allowed)
-        raise ProposeError(f"{e} (charged ${allowed:.2f}, what the call was allowed)") from e
+        raise ProposeError(f"{error} "
+                           f"(charged ${allowed:.2f}, what the call was allowed)") from error
     if not isinstance(result, dict) or result.get("total_cost_usd") is None:
         budget.add(allowed)
-        raise ProposeError(f"claude gave back no cost (charged ${allowed:.2f}, what the call was allowed)")
+        raise ProposeError(f"claude gave back no cost "
+                           f"(charged ${allowed:.2f}, what the call was allowed)")
     cost = float(result.get("total_cost_usd") or 0.0)
     budget.add(cost)
     models = sorted((result.get("modelUsage") or {}).keys())
     if result.get("subtype") != "success" or result.get("is_error"):
         raise ProposeError(f"claude stopped: {result.get('subtype')} (cost ${cost:.4f})")
-    out = result.get("structured_output")
-    if not isinstance(out, dict):
+    output = result.get("structured_output")
+    if not isinstance(output, dict):
         raise ProposeError(f"claude gave no structured output (cost ${cost:.4f})")
-    return out, cost, models
+    return output, cost, models
+
+
+@dataclass(frozen=True)
+class ModelCalls:
+    """Hold how a job calls the model: the night's budget, the work folder, the runner and STOP.
+
+    `runner` stands in for the claude CLI in tests, and `stop` is guards.check_stop, which raises
+    guards.Refused when a STOP file shows up between calls.
+    """
+
+    budget: guards.Budget
+    cwd: Path
+    runner: Runner | None = None
+    stop: Callable[[], None] | None = None
+
+    def ask(self, prompt: str, schema: dict, **options) -> tuple[dict, float, list[str]]:
+        """Make one call with these settings and return what call() returns.
+
+        The options are call()'s own: `reserve`, `model` and `max_call_usd`.
+        """
+        return call(prompt, schema, self.budget, self.cwd, self.runner, self.stop, **options)
+
+
+@dataclass(frozen=True)
+class ProposalContext:
+    """Hold what the prompt and the checks need to know about the vault on the night they run.
+
+    `inbox` is this computer's inbox folder name (settings.inbox_name), `existing` is
+    collect.existing_notes and `homes` is collect.homes.
+    """
+
+    vault: Path
+    existing: list[dict]
+    homes: list[str]
+    today: str
+    inbox: str = "win"
 
 
 # --- the prompt -----------------------------------------------------------------------------
 
-def build_prompt(batch: Batch, existing: list[dict], home_list: list[str], today: str, inbox: str = "win") -> str:
-    other = "0 Inbox/" + ("mac" if inbox == "win" else "win") + "/"
-    parts = [INSTRUCTIONS.format(rules=WRITING_RULES, today=today, inbox=inbox, other_inbox=other),"\n# Homes\n"]
-    parts += [f"- {h}\n" for h in home_list]
+def build_prompt(batch: Batch, context: ProposalContext) -> str:
+    """Return the prompt for one batch: instructions, homes, existing notes and sources."""
+    other = "0 Inbox/" + ("mac" if context.inbox == "win" else "win") + "/"
+    parts = [INSTRUCTIONS.format(rules=WRITING_RULES, today=context.today, inbox=context.inbox,
+                                 other_inbox=other),
+             "\n# Homes\n"]
+    parts += [f"- {home}\n" for home in context.homes]
     parts.append("\n# Existing notes\n")
-    if existing:
-        for n in existing:
-            parts.append(f"- {n['rel']} | {n['type']} | {n['description']} | {n['snippet']}\n")
+    if context.existing:
+        for note in context.existing:
+            parts.append(f"- {note['rel']} | {note['type']} | {note['description']} | "
+                         f"{note['snippet']}\n")
     else:
         parts.append("(none yet)\n")
     parts.append("\n# Sources\n")
-    for p in batch.pieces:
-        turns = f", turns {p.turns[0]} to {p.turns[1]} of {p.turns_total}" if p.turns else ""
-        parts.append(f"\n## {p.key}: {p.kind} note {p.rel} (dated {p.date}{turns})\n\n{p.text}\n")
+    for piece in batch.pieces:
+        turns = (f", turns {piece.turns[0]} to {piece.turns[1]} of {piece.turns_total}"
+                 if piece.turns else "")
+        parts.append(f"\n## {piece.key}: {piece.kind} note {piece.note_path} "
+                     f"(dated {piece.date}{turns})\n\n{piece.text}\n")
     return "".join(parts)
 
 
@@ -293,261 +353,361 @@ def build_prompt(batch: Batch, existing: list[dict], home_list: list[str], today
 _DATE_RX = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _NAME_RX = re.compile(r"^[a-z0-9][a-z0-9-]{0,79}$")
 _MEMORY_HOME_RX = re.compile(r"^(1 Projects/[^/]+/memory|2 Areas/[^/]+(/[^/]+)*)/[^/]+\.md$")
-_MOVE_FROM = ("0 Inbox/win/", "0 Inbox/mac/", "1 Projects/", "2 Areas/", "3 Resources/", "4 Archive/")
+_MOVE_FROM = ("0 Inbox/win/", "0 Inbox/mac/", "1 Projects/", "2 Areas/", "3 Resources/",
+              "4 Archive/")
 _MOVE_TO = ("1 Projects/", "2 Areas/", "3 Resources/", "4 Archive/")
-_NO_MOVE = ("3 Resources/chats/", "4 Archive/chats-excluded/")   # capture and the excluded archive own these
+# Capture and the excluded archive own these folders, so nothing moves in or out of them.
+_NO_MOVE = ("3 Resources/chats/", "4 Archive/chats-excluded/")
 
 
 def clean_path(value: str, folder: bool = False) -> str | None:
-    """A vault-relative posix path, or None if it's unsafe: absolute, a drive, `..`, a hidden or
-    empty part, or any part that fails common.notes.is_safe_part (control characters such as a
-    newline, `|`, `[ ]`, a trailing dot or space, a Windows reserved name). Rejecting control
-    characters here is what stops a target from smuggling a second, pre-ticked line into the digest."""
-    v = str(value or "").strip(" ").replace("\\", "/").strip("/")
-    if not v or ":" in v or v.startswith("~"):
+    """Return the value as a vault-relative posix path, or None when it's unsafe.
+
+    Unsafe means absolute, a drive, `..`, a hidden or empty part, or any part that fails
+    common.notes.is_safe_part (control characters such as a newline, `|`, `[ ]`, a trailing dot or
+    space, a Windows reserved name). Rejecting control characters here is what stops a target from
+    smuggling a second, pre-ticked line into the digest.
+    """
+    cleaned = str(value or "").strip(" ").replace("\\", "/").strip("/")
+    if not cleaned or ":" in cleaned or cleaned.startswith("~"):
         return None
-    parts = v.split("/")
-    if digest_mod.CONTROL_RX.search(v):   # also the line breaks is_safe_part doesn't know (NEL, U+2028/9)
+    parts = cleaned.split("/")
+    # This also catches the line breaks is_safe_part doesn't know (NEL, U+2028 and U+2029).
+    if digest.CONTROL_RX.search(cleaned):
         return None
-    if any(p.startswith(".") or not is_safe_part(p) for p in parts):
+    if any(part.startswith(".") or not is_safe_part(part) for part in parts):
         return None
     return "/".join(parts) + ("/" if folder else "")
 
 
 def tidy(text: str) -> str:
-    """Mechanical fixes the writing rules allow: dashes become a spaced hyphen, `|` can't break the
-    digest line."""
+    """Turn each em or en dash into a spaced hyphen, as the writing rules ask."""
     text = re.sub(r"\s*[" + DASHES + r"]\s*", " - ", str(text or ""))
     return text.strip()
 
 
 def _one_line(text: str) -> str:
+    """Return the tidied text on one line, with `|` made `/` so it can't break a digest line."""
     return " ".join(tidy(text).replace("|", "/").split())
 
 
 def _visibility(pieces: list[Piece]) -> str:
-    vis = {p.visibility for p in pieces}
-    return vis.pop() if len(vis) == 1 else "private"
+    """Return the visibility every piece shares, or private when they differ or there are none."""
+    visibilities = {piece.visibility for piece in pieces}
+    return visibilities.pop() if len(visibilities) == 1 else "private"
 
 
 def _hold_private_merge(prop: dict, existing_vis: dict[str, str]) -> None:
     """Turn a merge into a flag when its sources are more private than the note it goes into.
-    Private facts never go into a less private note: the user decides by hand. Anything that isn't a
-    merge is left alone, so a merge already held isn't held twice."""
+
+    Private facts never go into a less private note, so the user decides by hand. Anything that
+    isn't a merge is left alone, so a merge already held isn't held twice.
+    """
     if prop.get("action") != "merge":
         return
     tvis = existing_vis.get(prop["target"], "private")
     if tvis != "private" and tvis != prop["visibility"]:
         prop["action"] = "flag"
-        prop["reason"] = f"{prop['reason']} (merge held: the note is {tvis}, the source is {prop['visibility']})"
+        prop["reason"] = (f"{prop['reason']} (merge held: the note is {tvis}, "
+                          f"the source is {prop['visibility']})")
 
 
-def validate(raw: dict, batch: Batch, vault: Path, existing: list[dict], today: str,
-             inbox: str = "win", words: quotes_mod.OwnWords | None = None) -> tuple[list[dict], list[str]]:
-    """(proposals, rejections). Each proposal is a dict ready for the sidecar and the digest.
-    `inbox` is this computer's inbox folder name (cfg.inbox_name): one writer per inbox folder
-    (one writer per inbox folder), so a move out of another computer's inbox becomes a flag. With `words`, a
-    proposal from an agent's note also cites the chat its quote came from (quotes.add_provenance)."""
-    vault = Path(vault)
-    by_key = {p.key: p for p in batch.pieces}
-    existing_vis = {n["rel"]: n["visibility"] for n in existing}
-    out: list[dict] = []
+def _start_proposal(item: dict, by_key: dict[str, Piece]) -> tuple[dict, list[Piece]]:
+    """Return the fields every proposal has, whatever its action, and the pieces it cites."""
+    keys = [key for key in (item.get("sources") or []) if key in by_key]
+    pieces = [by_key[key] for key in dict.fromkeys(keys)]
+    prop = {
+        "action": item.get("action"),
+        "target": clean_path(item.get("target")),
+        "reason": _one_line(item.get("reason", "")),
+        "sources": list(dict.fromkeys(piece.note_path for piece in pieces)),
+        "links": list(dict.fromkeys(piece.link for piece in pieces)),
+        "visibility": _visibility(pieces),
+    }
+    return prop, pieces
+
+
+def _trace_quote(prop: dict, item: dict, words: quotes.OwnWords) -> None:
+    """Add the chat a quote in an agent's note came from, and its visibility, to the proposal.
+
+    The probe shares the sources and links lists with the proposal, so only the visibility and the
+    list of traced chats are copied back.
+    """
+    probe = dict(prop, description=item.get("description", ""), text=tidy(item.get("text", "")))
+    traced = quotes.add_provenance(probe, words, visibility_of)
+    if traced:
+        prop["visibility"] = probe["visibility"]
+        prop["traced"] = traced
+
+
+@dataclass
+class _Candidate:
+    """Hold one proposal from the model while it is checked.
+
+    It holds the raw item, the proposal built from it, the pieces it cites and the night's context.
+    """
+
+    item: dict
+    prop: dict
+    pieces: list[Piece]
+    context: ProposalContext
+
+    def problem(self, existing_vis: dict[str, str]) -> str | None:
+        """Return why the proposal is rejected, or None when it passes.
+
+        The first problem found wins, and the checks for the proposal's action also fill in its
+        fields, so a proposal that passes is ready for the sidecar and the digest.
+        """
+        action, target = self.prop["action"], self.prop["target"]
+        if action not in ACTIONS:
+            return f"unknown action {action!r}"
+        if not self.pieces:
+            return "no known source"
+        if not target or not target.endswith(".md"):
+            return f"bad target {self.item.get('target')!r}"
+        if not self.prop["reason"]:
+            return "no reason"
+        if action in ("add", "profile"):
+            return self.new_note_problem()
+        if action in ("merge", "flag"):
+            return self.edit_problem(existing_vis)
+        if action == "move":
+            return self.move_problem()
+        return None
+
+    def new_note_problem(self) -> str | None:
+        """Fill in an add or profile proposal and return what's wrong with it, if anything."""
+        item, prop = self.item, self.prop
+        stem = PurePosixPath(prop["target"]).stem
+        if prop["action"] == "profile":
+            prop["target"] = f"2 Areas/Profile/{PurePosixPath(prop['target']).name}"
+        target = prop["target"]
+        date = str(item.get("date") or "")
+        prop.update(name=stem, description=_one_line(item.get("description", "")),
+                    type="user" if prop["action"] == "profile" else item.get("type", ""),
+                    date=date if _DATE_RX.fullmatch(date)
+                    else max(piece.date for piece in self.pieces)[:10] or self.context.today,
+                    text=tidy(item.get("text", "")))
+        if not _NAME_RX.fullmatch(stem) or is_reserved(stem):
+            return f"note name isn't kebab-case: {stem!r}"
+        if not _MEMORY_HOME_RX.fullmatch(target):
+            return f"not a memory home: {target}"
+        if (self.context.vault / target).exists():
+            return f"already exists: {target}"
+        if prop["type"] not in TYPES:
+            return f"bad type {prop['type']!r}"
+        if not prop["description"] or not prop["text"]:
+            return "no description or text"
+        return None
+
+    def edit_problem(self, existing_vis: dict[str, str]) -> str | None:
+        """Fill in a merge or flag proposal and return what's wrong with it, if anything."""
+        prop = self.prop
+        prop["text"] = tidy(self.item.get("text", ""))
+        if not (self.context.vault / prop["target"]).is_file():
+            return f"no such note: {prop['target']}"
+        if not prop["text"]:
+            return "no text"
+        if prop["action"] == "merge":
+            _hold_private_merge(prop, existing_vis)
+        return None
+
+    def move_problem(self) -> str | None:
+        """Fill in a move proposal and return what's wrong with it, if anything.
+
+        A note in the other computer's inbox isn't rejected: the proposal turns into a flag.
+        """
+        prop, vault = self.prop, self.context.vault
+        target = prop["target"]
+        dest = clean_path(self.item.get("move_to"), folder=True)
+        prop["move_to"] = dest
+        if not (vault / target).is_file():
+            return f"no such note: {target}"
+        if not target.startswith(_MOVE_FROM) or target.startswith(_NO_MOVE):
+            return f"can't move {target}"
+        if not dest or not dest.startswith(_MOVE_TO) or dest.startswith(_NO_MOVE):
+            return f"bad move_to {self.item.get('move_to')!r}"
+        if (vault / dest / PurePosixPath(target).name).exists():
+            return f"already exists: {dest}{PurePosixPath(target).name}"
+        if dest == str(PurePosixPath(target).parent) + "/":
+            return "already there"
+        own_inbox = f"0 Inbox/{self.context.inbox}/"
+        if target.startswith("0 Inbox/") and not target.startswith(own_inbox):
+            owner = target.split("/")[1]
+            prop["action"] = "flag"
+            prop["reason"] = (f"in the {owner} inbox; "
+                              f"move it from the {MACHINE_NAMES.get(owner, owner)}")
+            prop["text"] = (f"This note belongs in {dest}. "
+                            f"It sits in the {owner} inbox, and only "
+                            f"the {MACHINE_NAMES.get(owner, owner)} writes there, "
+                            f"so move it from there or by hand.")
+            del prop["move_to"]
+        return None
+
+
+def validate(raw: dict, batch: Batch, context: ProposalContext,
+             words: quotes.OwnWords | None = None) -> tuple[list[dict], list[str]]:
+    """Check the model's proposals and return the ones that pass, plus a line per rejected one.
+
+    Each proposal that passes is a dict ready for the sidecar and the digest. `context.inbox` is
+    this computer's inbox folder name (settings.inbox_name). There's one writer per inbox folder,
+    so a move out of another computer's inbox becomes a flag. With `words`, a proposal from an
+    agent's note also cites the chat its quote came from (quotes.add_provenance).
+    """
+    context = dataclasses.replace(context, vault=Path(context.vault))
+    by_key = {piece.key: piece for piece in batch.pieces}
+    existing_vis = {note["rel"]: note["visibility"] for note in context.existing}
+    accepted: list[dict] = []
     rejected: list[str] = []
     for item in raw.get("proposals") or []:
-        action = item.get("action")
-        why = None
-        keys = [k for k in (item.get("sources") or []) if k in by_key]
-        pieces = [by_key[k] for k in dict.fromkeys(keys)]
-        target = clean_path(item.get("target"))
-        text = tidy(item.get("text", ""))
-        prop = {
-            "action": action,
-            "target": target,
-            "reason": _one_line(item.get("reason", "")),
-            "sources": list(dict.fromkeys(p.rel for p in pieces)),
-            "links": list(dict.fromkeys(p.link for p in pieces)),
-            "visibility": _visibility(pieces),
-        }
-        if words is not None and pieces:   # before the checks below, which use the visibility
-            probe = dict(prop, description=item.get("description", ""), text=text)
-            traced = quotes_mod.add_provenance(probe, words, visibility_of)
-            if traced:
-                prop["visibility"] = probe["visibility"]   # sources and links are the same lists
-                prop["traced"] = traced
-        if action not in ACTIONS:
-            why = f"unknown action {action!r}"
-        elif not pieces:
-            why = "no known source"
-        elif not target or not target.endswith(".md"):
-            why = f"bad target {item.get('target')!r}"
-        elif not prop["reason"]:
-            why = "no reason"
-        elif action in ("add", "profile"):
-            stem = PurePosixPath(target).stem
-            if action == "profile":
-                target = f"2 Areas/Profile/{PurePosixPath(target).name}"
-            date = str(item.get("date") or "")
-            prop.update(target=target, name=stem, description=_one_line(item.get("description", "")),
-                        type="user" if action == "profile" else item.get("type", ""),
-                        date=date if _DATE_RX.fullmatch(date) else max(p.date for p in pieces)[:10] or today,
-                        text=text)
-            if not _NAME_RX.fullmatch(stem) or is_reserved(stem):
-                why = f"note name isn't kebab-case: {stem!r}"
-            elif not _MEMORY_HOME_RX.fullmatch(target):
-                why = f"not a memory home: {target}"
-            elif (vault / target).exists():
-                why = f"already exists: {target}"
-            elif prop["type"] not in TYPES:
-                why = f"bad type {prop['type']!r}"
-            elif not prop["description"] or not text:
-                why = "no description or text"
-        elif action in ("merge", "flag"):
-            prop["text"] = text
-            if not (vault / target).is_file():
-                why = f"no such note: {target}"
-            elif not text:
-                why = "no text"
-            elif action == "merge":
-                _hold_private_merge(prop, existing_vis)
-        elif action == "move":
-            dest = clean_path(item.get("move_to"), folder=True)
-            prop["move_to"] = dest
-            if not (vault / target).is_file():
-                why = f"no such note: {target}"
-            elif not target.startswith(_MOVE_FROM) or target.startswith(_NO_MOVE):
-                why = f"can't move {target}"
-            elif not dest or not dest.startswith(_MOVE_TO) or dest.startswith(_NO_MOVE):
-                why = f"bad move_to {item.get('move_to')!r}"
-            elif (vault / dest / PurePosixPath(target).name).exists():
-                why = f"already exists: {dest}{PurePosixPath(target).name}"
-            elif dest == str(PurePosixPath(target).parent) + "/":
-                why = "already there"
-            elif target.startswith("0 Inbox/") and not target.startswith(f"0 Inbox/{inbox}/"):
-                owner = target.split("/")[1]
-                prop["action"] = "flag"
-                prop["reason"] = f"in the {owner} inbox; move it from the {MACHINE_NAMES.get(owner, owner)}"
-                prop["text"] = (f"This note belongs in {dest}. It sits in the {owner} inbox, and only "
-                                f"the {MACHINE_NAMES.get(owner, owner)} writes there, so move it from there or by hand.")
-                del prop["move_to"]
+        # 1. Build the fields every proposal has, whatever its action.
+        prop, pieces = _start_proposal(item, by_key)
+        # 2. Trace a quote from an agent's note to its chat first, since the checks use visibility.
+        if words is not None and pieces:
+            _trace_quote(prop, item, words)
+        # 3. Run the checks for its action, where the first problem found rejects it.
+        why = _Candidate(item, prop, pieces, context).problem(existing_vis)
+        # 4. Keep the proposal, or say why it was rejected.
         if why:
-            rejected.append(f"{action} {item.get('target')!r}: {why}")
+            rejected.append(f"{item.get('action')} {item.get('target')!r}: {why}")
         else:
-            out.append(prop)
-    return out, rejected
+            accepted.append(prop)
+    return accepted, rejected
 
 
 def dedupe(proposals: list[dict], taken: set[tuple[str, str]] | None = None) -> list[dict]:
     """Drop repeats of (action, target), including ones still waiting in an earlier digest."""
     seen = set(taken or ())
-    out = []
-    for p in proposals:
-        k = (p["action"], p["target"])
-        if k not in seen:
-            seen.add(k)
-            out.append(p)
-    return out
+    kept = []
+    for proposal in proposals:
+        key = (proposal["action"], proposal["target"])
+        if key not in seen:
+            seen.add(key)
+            kept.append(proposal)
+    return kept
 
 
 # --- the wording pass -----------------------------------------------------------------------
 
-def prose_hits(p: dict, words: quotes_mod.OwnWords | None = None) -> list[str]:
-    """The writing rules the proposal's own words break. Quotes of the user's own words from its
-    sources don't count (dream/quotes.py). With `words`, the quotes are checked again first."""
+def prose_hits(proposal: dict, words: quotes.OwnWords | None = None) -> list[str]:
+    """Return the writing rules the proposal's own words break.
+
+    Quotes of the user's own words from its sources don't count (dream/quotes.py). With `words`, the
+    quotes are checked again first.
+    """
     if words is not None:
-        quotes_mod.verify(p, words)
-    text = "\n".join(str(p.get(k, "")) for k in ("reason", "description", "text"))
-    return digest_mod.check_text(quotes_mod.strip_quoted(text, p.get("quoted")))
+        quotes.verify(proposal, words)
+    text = "\n".join(str(proposal.get(key, "")) for key in ("reason", "description", "text"))
+    return digest.check_text(quotes.strip_quoted(text, proposal.get("quoted")))
 
 
 REWORD_INTRO = ("Rewrite these so they follow the writing rules. Keep the meaning and the facts. "
-                "When a broken rule sits in a name or phrase the user used (a team name, say), put those "
-                "words in double quotes exactly as written instead of changing them. Return every item "
-                "with its id.\n\n")
+                "When a broken rule sits in a name or phrase the user used (a team name, say), "
+                "put those words in double quotes exactly as written instead of changing them. "
+                "Return every item with its id.\n\n")
 
 
-def reword(proposals: list[dict], budget, cwd: Path, runner: Runner | None = None,
-           stop: Callable[[], None] | None = None,
-           words: quotes_mod.OwnWords | None = None,
+def _reword_prompt(bad: list[dict]) -> str:
+    """Return the prompt that asks for the proposals whose words break the rules to be rewritten."""
+    lines = [REWORD_INTRO, WRITING_RULES, "\n"]
+    for position, proposal in enumerate(bad):
+        item = {"id": str(position), "reason": proposal.get("reason", ""),
+                "description": proposal.get("description", ""),
+                "text": proposal.get("text", ""), "broken rules": prose_hits(proposal)}
+        lines.append(json.dumps(item, ensure_ascii=False) + "\n")
+    return "".join(lines)
+
+
+def _take_reworded(proposal: dict, answer: dict, words: quotes.OwnWords | None,
+                   existing_vis: dict[str, str] | None) -> None:
+    """Copy the model's new words into a proposal, and trace any quote they add to its chat."""
+    proposal["reason"] = _one_line(answer.get("reason", "")) or proposal["reason"]
+    if "description" in proposal:
+        proposal["description"] = (_one_line(answer.get("description", ""))
+                                   or proposal["description"])
+    if "text" in proposal:
+        proposal["text"] = tidy(answer.get("text", "")) or proposal["text"]
+    if words is None:
+        return
+    added = quotes.add_provenance(proposal, words, visibility_of)
+    if added:
+        proposal.setdefault("traced", []).extend(added)
+        _hold_private_merge(proposal, existing_vis or {})
+
+
+def reword(proposals: list[dict], calls: ModelCalls, words: quotes.OwnWords | None = None,
            existing_vis: dict[str, str] | None = None) -> tuple[list[dict], list[dict], float]:
-    """One call that rewrites proposals whose words break the writing rules. Returns
-    (clean proposals, still failing ones, cost). Paths never change here. With `words`, a quote the
-    new words add is traced like one from the first pass (quotes.add_provenance): the chats it came
-    from join the sources, and a merge whose sources turn more private than its note (`existing_vis`,
-    {rel: visibility}) becomes a flag."""
-    bad = [p for p in proposals if prose_hits(p, words)]
+    """Rewrite, in one call, the proposals whose words break the writing rules.
+
+    It returns the proposals that pass, the ones that still fail and the cost. Paths never change
+    here. With `words`, a quote the new words add is traced like one from the first pass
+    (quotes.add_provenance): the chats it came from join the sources, and a merge whose sources turn
+    more private than its note (`existing_vis`, note path to visibility) becomes a flag.
+    """
+    bad = [proposal for proposal in proposals if prose_hits(proposal, words)]
     if not bad:
         return proposals, [], 0.0
-    lines = [REWORD_INTRO, WRITING_RULES, "\n"]
-    for i, p in enumerate(bad):
-        item = {"id": str(i), "reason": p.get("reason", ""), "description": p.get("description", ""),
-                "text": p.get("text", ""), "broken rules": prose_hits(p)}
-        lines.append(json.dumps(item, ensure_ascii=False) + "\n")
     cost = 0.0
     try:
-        out, cost, _ = call("".join(lines), REWORD_SCHEMA, budget, cwd, runner, stop)
-        fixed = {str(it.get("id")): it for it in out.get("items") or []}
+        output, cost, _ = calls.ask(_reword_prompt(bad), REWORD_SCHEMA)
+        fixed = {str(answer.get("id")): answer for answer in output.get("items") or []}
     except ProposeError:
         fixed = {}
     still = []
-    for i, p in enumerate(bad):
-        it = fixed.get(str(i))
-        if it:
-            p["reason"] = _one_line(it.get("reason", "")) or p["reason"]
-            if "description" in p:
-                p["description"] = _one_line(it.get("description", "")) or p["description"]
-            if "text" in p:
-                p["text"] = tidy(it.get("text", "")) or p["text"]
-            if words is not None:
-                added = quotes_mod.add_provenance(p, words, visibility_of)
-                if added:
-                    p.setdefault("traced", []).extend(added)
-                    _hold_private_merge(p, existing_vis or {})
-        hits = prose_hits(p, words)
+    for position, proposal in enumerate(bad):
+        answer = fixed.get(str(position))
+        if answer:
+            _take_reworded(proposal, answer, words, existing_vis)
+        hits = prose_hits(proposal, words)
         if hits:
-            p["held"] = hits
-            still.append(p)
-    good = [p for p in proposals if not p.get("held")]
+            proposal["held"] = hits
+            still.append(proposal)
+    good = [proposal for proposal in proposals if not proposal.get("held")]
     return good, still, cost
 
 
-def propose(batches: list[Batch], vault: Path, existing: list[dict], home_list: list[str], today: str,
-            budget, cwd: Path, runner: Runner | None = None, taken=None, log=print, inbox: str = "win",
-            stop: Callable[[], None] | None = None) -> dict:
-    """Run every batch until one fails or the cap runs out. `stop` is checked before every call and
-    raises guards.Refused to end the night (nothing is written then). A batch the cap has no room
-    for isn't an error: it and the rest wait for another night ("capped"). Returns
-    {"proposals", "held", "read": [pieces whose call worked], "rejected", "cost", "models", "error",
-    "capped"}. "cost" is what went on the ledger tonight, failed calls included."""
+def propose(batches: list[Batch], context: ProposalContext, calls: ModelCalls, taken=None,
+            log=print) -> dict:
+    """Run every batch until one fails or the cap runs out, then reword what breaks the rules.
+
+    `calls.stop` is checked before every call and raises guards.Refused to end the night, and then
+    nothing is written. A batch the cap has no room for isn't an error: it and the rest wait for
+    another night ("capped"). It returns a dict with "proposals", "held", "read" (the pieces whose
+    call worked), "rejected", "cost", "models", "error" and "capped". "cost" is what went on the
+    ledger tonight, failed calls included.
+    """
     result = {"proposals": [], "held": [], "read": [], "rejected": [], "cost": 0.0, "models": set(),
               "error": None, "capped": None}
-    words = quotes_mod.OwnWords(vault)
-    spent_before = budget.spent()
-    for i, batch in enumerate(batches, 1):
-        prompt = build_prompt(batch, existing, home_list, today, inbox)
+    words = quotes.OwnWords(context.vault)
+    spent_before = calls.budget.spent()
+    for number, batch in enumerate(batches, 1):
+        prompt = build_prompt(batch, context)
         try:
-            raw, cost, models = call(prompt, SCHEMA, budget, cwd, runner, stop, reserve=REWORD_RESERVE_USD)
-        except CapReached as e:
-            result["capped"] = f"call {i} of {len(batches)} not started: {e}"
+            raw, cost, models = calls.ask(prompt, SCHEMA, reserve=REWORD_RESERVE_USD)
+        except CapReached as error:
+            result["capped"] = f"call {number} of {len(batches)} not started: {error}"
             log(f"propose: {result['capped']}")
             break
-        except ProposeError as e:
-            result["error"] = f"call {i} of {len(batches)}: {e}"
+        except ProposeError as error:
+            result["error"] = f"call {number} of {len(batches)}: {error}"
             log(f"propose: {result['error']}")
             break
         result["models"].update(models)
-        props, rejected = validate(raw, batch, vault, existing, today, inbox, words)
+        props, rejected = validate(raw, batch, context, words)
         result["proposals"] += props
         result["rejected"] += rejected
         result["read"] += batch.pieces
-        log(f"propose: call {i} of {len(batches)} read {len(batch.pieces)} pieces "
+        log(f"propose: call {number} of {len(batches)} read {len(batch.pieces)} pieces "
             f"({batch.chars} chars), {len(props)} proposals, {len(rejected)} rejected, ${cost:.4f}")
     result["proposals"] = dedupe(result["proposals"], taken)
-    good, held, _ = reword(result["proposals"], budget, cwd, runner, stop, words,
-                           {n["rel"]: n["visibility"] for n in existing})
-    traced = [p for p in good + held if p.get("traced")]
-    log(f"propose: {len(traced)} proposals from agent notes also cite the chat their quote came from")
-    log(f"propose: {sum(1 for p in good if p.get('quoted'))} proposals quote the user in words the check leaves out")
+    good, held, _ = reword(result["proposals"], calls, words,
+                           {note["rel"]: note["visibility"] for note in context.existing})
+    traced = [proposal for proposal in good + held if proposal.get("traced")]
+    log(f"propose: {len(traced)} proposals from agent notes "
+        f"also cite the chat their quote came from")
+    log(f"propose: {sum(1 for proposal in good if proposal.get('quoted'))} proposals "
+        f"quote the user in words the check leaves out")
     result["proposals"], result["held"] = good, held
-    result["cost"] = budget.spent() - spent_before
+    result["cost"] = calls.budget.spent() - spent_before
     result["models"] = sorted(result["models"])
     return result

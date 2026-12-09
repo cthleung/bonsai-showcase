@@ -1,0 +1,51 @@
+{
+ "good": [
+  {
+   "action": "add",
+   "target": "1 Projects/Garden/memory/tomatoes-by-the-fence.md",
+   "reason": "picked a spot",
+   "description": "where it goes",
+   "text": "The user has most of the beds.",
+   "sources": [
+    "a"
+   ],
+   "links": [
+    "a"
+   ],
+   "visibility": "private"
+  },
+  {
+   "action": "flag",
+   "target": "1 Projects/Garden/memory/water-in-the-morning.md",
+   "reason": "fine",
+   "text": "A clean text.",
+   "sources": [
+    "a"
+   ],
+   "links": [
+    "a"
+   ],
+   "visibility": "private"
+  }
+ ],
+ "still": [
+  {
+   "action": "merge",
+   "target": "1 Projects/Garden/memory/water-in-the-morning.md",
+   "reason": "still probably stale",
+   "text": "Water early.",
+   "sources": [
+    "a"
+   ],
+   "links": [
+    "a"
+   ],
+   "visibility": "private",
+   "held": [
+    "hedging: \"probably\""
+   ]
+  }
+ ],
+ "cost": 0.01,
+ "prompt": "Rewrite these so they follow the writing rules. Keep the meaning and the facts. When a broken rule sits in a name or phrase the user used (a team name, say), put those words in double quotes exactly as written instead of changing them. Return every item with its id.\n\nWriting rules for every word you write (reason, description, text):\n- Plain, casual, short words.\n- No em dashes or en dashes. Use a spaced hyphen ( - ) instead.\n- Never use these words, not even literally: half, weight, gravity, structural, load-bearing,\n  scaffolding, framework, architecture.\n- No hedging. Don't write maybe, perhaps, probably, possibly, might, likely, seems, apparently.\n  State a fact plainly or leave it out.\n- Absolute dates like 2026-11-15. Never today, tonight, yesterday, tomorrow, last week, next week.\n- Use they/them for anyone whose pronouns aren't stated, the user included.\n- The one exception to the wording rules above: the user's own words, copied exactly inside double\n  quotes (\"like this\"), from a \"You\" turn of a chat or a note the user wrote. When a name or phrase\n  the user used breaks a rule (a team name or a job title, say), quote it exactly or leave it out.\n  Quotes of the AI's answers or of an agent's notes get no exception.\n- Never copy a key, password, token or cookie, not even inside quotes of the user's words.\n\n{\"id\": \"0\", \"reason\": \"it seems right\", \"description\": \"maybe here\", \"text\": \"The user has half the beds.\", \"broken rules\": [\"banned word: \\\"half\\\"\", \"hedging: \\\"seems\\\"\", \"hedging: \\\"maybe\\\"\"]}\n{\"id\": \"1\", \"reason\": \"likely stale\", \"description\": \"\", \"text\": \"Water early.\", \"broken rules\": [\"hedging: \\\"likely\\\"\"]}\n"
+}

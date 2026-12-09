@@ -1,0 +1,28 @@
+{
+ "notes": [
+  {
+   "rel": "1 Projects/Garden/memory/water-in-the-morning.md",
+   "name": "water-in-the-morning",
+   "type": "project",
+   "description": "garden watering time",
+   "visibility": "private",
+   "snippet": "Water the garden before 08:00."
+  },
+  {
+   "rel": "2 Areas/Food/ramen.md",
+   "name": "ramen",
+   "type": "user",
+   "description": "noodles",
+   "visibility": "private",
+   "snippet": "The user likes ramen with eggs."
+  }
+ ],
+ "limited": [
+  "1 Projects/Garden/memory/water-in-the-morning.md"
+ ],
+ "homes": [
+  "1 Projects/Garden/memory/",
+  "2 Areas/Food/",
+  "2 Areas/Profile/"
+ ]
+}

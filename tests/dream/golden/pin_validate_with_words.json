@@ -1,0 +1,22 @@
+{
+ "accepted": [
+  {
+   "action": "add",
+   "target": "1 Projects/Garden/memory/tomatoes-by-the-fence.md",
+   "reason": "a reason",
+   "sources": [
+    "3 Resources/chats/google-ai-mode/2026/2026-11-10 ramen in sapporo (AbCdEfGh).md"
+   ],
+   "links": [
+    "2026-11-10 ramen in sapporo (AbCdEfGh)"
+   ],
+   "visibility": "private",
+   "name": "tomatoes-by-the-fence",
+   "description": "d",
+   "type": "project",
+   "date": "2026-11-12",
+   "text": "The user asked \"question 1 qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\"."
+  }
+ ],
+ "rejected": []
+}
