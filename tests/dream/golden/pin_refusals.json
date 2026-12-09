@@ -1,0 +1,5 @@
+[
+ "night: refused: the real vault waits for one clean run on a copy: run python -m dream.night --on-copy first",
+ "night: refused: only the PC runs the night job (BONSAI_MACHINE=win)",
+ "night: refused: no vault at <nowhere>"
+]

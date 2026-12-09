@@ -1,0 +1,29 @@
+{
+ "lines": [
+  "night: the night run of 2026-11-18 starts on <vault>",
+  "apply: no ticked boxes waiting",
+  "night: reading the inbox and chats new since 2026-11-15 (first run, 3 days back); 0 older chats captured since then left for the profile spike",
+  "night: 3 pieces to read in 3 call(s), 0 left for the next digest",
+  "night: spending from the \"2026-11-18\" line of the ledger, capped at $1.00",
+  "propose: call 1 of 3 read 1 pieces (92 chars), 1 proposals, 0 rejected, $0.0100",
+  "propose: call 2 of 3: claude stopped: error_during_execution (cost $0.0200)",
+  "propose: 0 proposals from agent notes also cite the chat their quote came from",
+  "propose: 0 proposals quote the user in words the check leaves out",
+  "night: the watermark stays at 2026-11-15: 2 notes not read yet",
+  "night: digest written to <vault>/0 Inbox/digest 2026-11-18.md; 1 proposals, 0 held, models ['claude-sonnet-5-5'], $0.0300, $0.0300 of $1.00 spent from the \"2026-11-18\" line"
+ ],
+ "state": {
+  "watermark": "2026-11-15",
+  "seen": {
+   "0 Inbox/win/garden idea.md": {
+    "hash": "37a7d9a6be5ad578",
+    "turns_done": 0,
+    "turns_total": 0
+   }
+  }
+ },
+ "spend": {
+  "2026-11-18": 0.03
+ },
+ "digest_exists": true
+}

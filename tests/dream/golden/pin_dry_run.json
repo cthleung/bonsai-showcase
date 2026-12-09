@@ -1,0 +1,47 @@
+{
+ "lines": [
+  "night: the night run of 2026-11-18 starts on <vault> (dry run)",
+  "apply: no ticked boxes waiting",
+  "night: reading the inbox and chats new since 2026-11-15 (first run, 3 days back); 0 older chats captured since then left for the profile spike",
+  "night: 2 pieces to read in 1 call(s), 0 left for the next digest",
+  "night: spending from the \"2026-11-18\" line of the ledger, capped at $1.00",
+  "propose: call 1 of 1 read 2 pieces (615 chars), 1 proposals, 0 rejected, $0.0100",
+  "propose: 0 proposals from agent notes also cite the chat their quote came from",
+  "propose: 0 proposals quote the user in words the check leaves out",
+  "night: dry run done, nothing written; models ['claude-sonnet-5-5'], $0.0100"
+ ],
+ "stdout": [
+  "night: the night run of 2026-11-18 starts on <vault> (dry run)",
+  "apply: no ticked boxes waiting",
+  "night: reading the inbox and chats new since 2026-11-15 (first run, 3 days back); 0 older chats captured since then left for the profile spike",
+  "night: 2 pieces to read in 1 call(s), 0 left for the next digest",
+  "night: spending from the \"2026-11-18\" line of the ledger, capped at $1.00",
+  "propose: call 1 of 1 read 2 pieces (615 chars), 1 proposals, 0 rejected, $0.0100",
+  "propose: 0 proposals from agent notes also cite the chat their quote came from",
+  "propose: 0 proposals quote the user in words the check leaves out",
+  "# Digest 2026-11-18",
+  "",
+  "Tick a box to approve it. The next night run applies ticked boxes, or run `python -m dream.apply` on the PC. It snapshots the vault first, so `python -m dream.apply --undo` puts things back. The quoted text under a box is what gets written; to change the words, tick it and edit the note after.",
+  "",
+  "Read 1 chat and 1 inbox note on 2026-11-18: 1 proposal. Cost $0.01.",
+  "",
+  "## New notes",
+  "",
+  "- [ ] add | 1 Projects/Garden/memory/tomatoes-by-the-fence.md | The user picked a spot | source: [[garden idea]] ^p01",
+  "    > where the tomatoes go (project, 2026-11-12, private)",
+  "    > Tomatoes go along the south fence.",
+  "",
+  "## Read",
+  "",
+  "- [[garden idea]]",
+  "- [[2026-11-10 ramen in sapporo (AbCdEfGh)]] (turns 1 to 3)",
+  "",
+  "night: dry run done, nothing written; models ['claude-sonnet-5-5'], $0.0100"
+ ],
+ "files": [
+  "0 Inbox/win/garden idea.md",
+  "1 Projects/Garden/memory/water-in-the-morning.md",
+  "3 Resources/chats/google-ai-mode/2026/2026-11-10 ramen in sapporo (AbCdEfGh).md"
+ ],
+ "state": null
+}

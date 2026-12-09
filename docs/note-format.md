@@ -38,7 +38,7 @@ archived: true                  # optional: the chat is archived at its source. 
 agent: claude-code              # agent sessions only: the agent that ran it
 repo: garden-planner            # claude-code sessions only
 message_count: 2
-capture: chatgpt-export         # chatgpt-export | specstory | codex-rollout
+capture: chatgpt-export         # chatgpt-export | specstory | codex-rollout | claude-code-transcript
 raw: "raw/chatgpt/Ab12Cd34Ef56Gh78.json"   # under BONSAI_STATE; for an agent session, its source file
 visibility: private             # private | creative | career | public
 tags: [chat]
@@ -50,7 +50,7 @@ The body opens with `# <title>` and a line saying where the chat came from. Then
 back), the user's words, then `### <Source name>` and the answer. Headings inside an answer are
 pushed down to `####` and below. A note is rewritten only when `updated` or `message_count`
 changes, and its file name stays fixed by `chat_id`. A rewrite keeps the note's own `visibility`,
-`project`, `tags` and `sorted`, so an edit made by hand survives.
+`project`, `tags`, `sorted` and `written_by`, so an edit made by hand survives.
 
 The script sets `visibility`, never a model: `private` for a new note, or the repo's visibility
 for an agent session (`BONSAI_SPECSTORY_DIRS` and `BONSAI_REPO_VISIBILITY`).
@@ -59,6 +59,12 @@ Two more keys mark a chat the user has looked at. `sorted: <YYYY-MM-DD>` is the 
 checked it. `excluded: <label>` (a person's name, or `junk`) marks a chat moved out to
 `4 Archive/chats-excluded/<label>/`, same file name. Nothing reads an excluded chat, and its id goes
 on the capture skip list (`BONSAI_STATE/capture-skip.json`), so capture never writes it again.
+
+`written_by: user` or `written_by: other` is the user's own ruling on who typed a chat's "You"
+turns, set by hand, and it beats the dream filter's guess both ways. A chat marked `other` (a
+friend who borrowed the laptop, say) stays out of the dream, the profile and the daily update's
+summary of the user's day. A chat marked `user` counts as the user's even when the filter flagged
+it. Any other value is ignored, and the dream's filter logs a line that names the note.
 
 ## Memory note
 

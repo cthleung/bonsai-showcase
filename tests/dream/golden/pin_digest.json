@@ -1,0 +1,176 @@
+{
+ "path": "<vault>/0 Inbox/digest 2026-11-18.md",
+ "body": "# Digest 2026-11-18\n\nTick a box to approve it. The next night run applies ticked boxes, or run `python -m dream.apply` on the PC. It snapshots the vault first, so `python -m dream.apply --undo` puts things back. The quoted text under a box is what gets written; to change the words, tick it and edit the note after.\n\n## Ticks that didn't count\n\nThese boxes are ticked, but their line changed after the digest wrote it, so nothing was applied. To apply one, put its line back the way it was (no indent, the same words and links) and leave the tick.\n\n- ticked but the line doesn't match: p01 in [[digest 2026-11-17]]\n\nStats line.\n\n## New notes\n\n- [ ] add | 1 Projects/Garden/memory/tomatoes.md | picked | source: [[x]] ^p01\n    > where (project, 2026-11-12, private)\n    > Line one.\n    > Line two.\n\n## Profile facts\n\n- [ ] profile | 2 Areas/Profile/likes-ramen.md | said twice | source: [[x]] ^p02\n    > food (user, 2026-11-10, private)\n    > Ramen.\n\n## Additions to notes you have\n\n- [ ] merge | 1 Projects/Garden/memory/water-in-the-morning.md | adds | source: [[x]] ^p03\n    > Adds to the note:\n    > Water early.\n\n## Moves\n\n- [ ] move | 0 Inbox/win/garden idea.md | moves | source: [[x]] ^p04\n    > Moves to 1 Projects/Garden/\n\n## Contradictions to look at\n\n- [ ] flag | 1 Projects/Garden/memory/water-in-the-morning.md | clash | source: [[x]] ^p05\n    > They disagree.\n    > Ticking this changes nothing. It marks it as seen.\n\n## Held back for wording\n\nThese broke the writing rules twice, so they aren't up for a tick. Their text is kept in the sidecar under BONSAI_STATE.\n\n- add | 2 Areas/Food/a|b.md | broke: hedging (p06)\n\n## Read\n\n- [[garden idea]]\n- [[ramen chat]] (turns 2 to 4)\n",
+ "second": "# Digest 2026-11-18\n\nTick a box to approve it. The next night run applies ticked boxes, or run `python -m dream.apply` on the PC. It snapshots the vault first, so `python -m dream.apply --undo` puts things back. The quoted text under a box is what gets written; to change the words, tick it and edit the note after.\n\n## Ticks that didn't count\n\nThese boxes are ticked, but their line changed after the digest wrote it, so nothing was applied. To apply one, put its line back the way it was (no indent, the same words and links) and leave the tick.\n\n- ticked but the line doesn't match: p01 in [[digest 2026-11-17]]\n\nStats line.\n\n## New notes\n\n- [ ] add | 1 Projects/Garden/memory/tomatoes.md | picked | source: [[x]] ^p01\n    > where (project, 2026-11-12, private)\n    > Line one.\n    > Line two.\n\n## Profile facts\n\n- [ ] profile | 2 Areas/Profile/likes-ramen.md | said twice | source: [[x]] ^p02\n    > food (user, 2026-11-10, private)\n    > Ramen.\n\n## Additions to notes you have\n\n- [ ] merge | 1 Projects/Garden/memory/water-in-the-morning.md | adds | source: [[x]] ^p03\n    > Adds to the note:\n    > Water early.\n\n## Moves\n\n- [ ] move | 0 Inbox/win/garden idea.md | moves | source: [[x]] ^p04\n    > Moves to 1 Projects/Garden/\n\n## Contradictions to look at\n\n- [ ] flag | 1 Projects/Garden/memory/water-in-the-morning.md | clash | source: [[x]] ^p05\n    > They disagree.\n    > Ticking this changes nothing. It marks it as seen.\n\n## Held back for wording\n\nThese broke the writing rules twice, so they aren't up for a tick. Their text is kept in the sidecar under BONSAI_STATE.\n\n- add | 2 Areas/Food/a|b.md | broke: hedging (p06)\n\n## Read\n\n- [[garden idea]]\n- [[ramen chat]] (turns 2 to 4)\n\n# Run at 05:00\n\nSecond stats.\n\n## Held back for wording\n\nThese broke the writing rules twice, so they aren't up for a tick. Their text is kept in the sidecar under BONSAI_STATE.\n\n- add | 2 Areas/Food/new?line.md | broke: control character (p07)\n- flag | 1 Projects/Garden/memory/water-in-the-morning.md | broke: hedging (p08)\n",
+ "note": "---\ntitle: digest 2026-11-18\ndate: 2026-11-18\nvisibility: private\ntags: [digest]\n---\n# Digest 2026-11-18\n\nTick a box to approve it. The next night run applies ticked boxes, or run `python -m dream.apply` on the PC. It snapshots the vault first, so `python -m dream.apply --undo` puts things back. The quoted text under a box is what gets written; to change the words, tick it and edit the note after.\n\n## Ticks that didn't count\n\nThese boxes are ticked, but their line changed after the digest wrote it, so nothing was applied. To apply one, put its line back the way it was (no indent, the same words and links) and leave the tick.\n\n- ticked but the line doesn't match: p01 in [[digest 2026-11-17]]\n\nStats line.\n\n## New notes\n\n- [ ] add | 1 Projects/Garden/memory/tomatoes.md | picked | source: [[x]] ^p01\n    > where (project, 2026-11-12, private)\n    > Line one.\n    > Line two.\n\n## Profile facts\n\n- [ ] profile | 2 Areas/Profile/likes-ramen.md | said twice | source: [[x]] ^p02\n    > food (user, 2026-11-10, private)\n    > Ramen.\n\n## Additions to notes you have\n\n- [ ] merge | 1 Projects/Garden/memory/water-in-the-morning.md | adds | source: [[x]] ^p03\n    > Adds to the note:\n    > Water early.\n\n## Moves\n\n- [ ] move | 0 Inbox/win/garden idea.md | moves | source: [[x]] ^p04\n    > Moves to 1 Projects/Garden/\n\n## Contradictions to look at\n\n- [ ] flag | 1 Projects/Garden/memory/water-in-the-morning.md | clash | source: [[x]] ^p05\n    > They disagree.\n    > Ticking this changes nothing. It marks it as seen.\n\n## Held back for wording\n\nThese broke the writing rules twice, so they aren't up for a tick. Their text is kept in the sidecar under BONSAI_STATE.\n\n- add | 2 Areas/Food/a|b.md | broke: hedging (p06)\n\n## Read\n\n- [[garden idea]]\n- [[ramen chat]] (turns 2 to 4)\n\n# Run at 05:00\n\nSecond stats.\n\n## Held back for wording\n\nThese broke the writing rules twice, so they aren't up for a tick. Their text is kept in the sidecar under BONSAI_STATE.\n\n- add | 2 Areas/Food/new?line.md | broke: control character (p07)\n- flag | 1 Projects/Garden/memory/water-in-the-morning.md | broke: hedging (p08)\n",
+ "sidecar": {
+  "day": "2026-11-18",
+  "proposals": [
+   {
+    "sources": [
+     "c.md"
+    ],
+    "links": [
+     "x"
+    ],
+    "visibility": "private",
+    "action": "add",
+    "target": "1 Projects/Garden/memory/tomatoes.md",
+    "reason": "picked",
+    "name": "tomatoes",
+    "description": "where",
+    "type": "project",
+    "date": "2026-11-12",
+    "text": "Line one.\nLine two.",
+    "id": "p01",
+    "line": "- [ ] add | 1 Projects/Garden/memory/tomatoes.md | picked | source: [[x]] ^p01"
+   },
+   {
+    "sources": [
+     "c.md"
+    ],
+    "links": [
+     "x"
+    ],
+    "visibility": "private",
+    "action": "profile",
+    "target": "2 Areas/Profile/likes-ramen.md",
+    "reason": "said twice",
+    "name": "likes-ramen",
+    "description": "food",
+    "type": "user",
+    "date": "2026-11-10",
+    "text": "Ramen.",
+    "id": "p02",
+    "line": "- [ ] profile | 2 Areas/Profile/likes-ramen.md | said twice | source: [[x]] ^p02"
+   },
+   {
+    "sources": [
+     "c.md"
+    ],
+    "links": [
+     "x"
+    ],
+    "visibility": "private",
+    "action": "merge",
+    "target": "1 Projects/Garden/memory/water-in-the-morning.md",
+    "reason": "adds",
+    "text": "Water early.",
+    "id": "p03",
+    "line": "- [ ] merge | 1 Projects/Garden/memory/water-in-the-morning.md | adds | source: [[x]] ^p03"
+   },
+   {
+    "sources": [
+     "c.md"
+    ],
+    "links": [
+     "x"
+    ],
+    "visibility": "private",
+    "action": "move",
+    "target": "0 Inbox/win/garden idea.md",
+    "reason": "moves",
+    "move_to": "1 Projects/Garden/",
+    "id": "p04",
+    "line": "- [ ] move | 0 Inbox/win/garden idea.md | moves | source: [[x]] ^p04"
+   },
+   {
+    "sources": [
+     "c.md"
+    ],
+    "links": [
+     "x"
+    ],
+    "visibility": "private",
+    "action": "flag",
+    "target": "1 Projects/Garden/memory/water-in-the-morning.md",
+    "reason": "clash",
+    "text": "They disagree.",
+    "id": "p05",
+    "line": "- [ ] flag | 1 Projects/Garden/memory/water-in-the-morning.md | clash | source: [[x]] ^p05"
+   }
+  ],
+  "held": [
+   {
+    "action": "add",
+    "target": "2 Areas/Food/a|b.md",
+    "reason": "r",
+    "held": [
+     "hedging: \"maybe\""
+    ],
+    "links": [
+     "x"
+    ],
+    "sources": [
+     "c"
+    ],
+    "visibility": "private",
+    "id": "p06"
+   },
+   {
+    "sources": [
+     "c.md"
+    ],
+    "links": [
+     "x"
+    ],
+    "visibility": "private",
+    "action": "add",
+    "target": "2 Areas/Food/new\nline.md",
+    "reason": "r",
+    "name": "n",
+    "description": "d",
+    "type": "user",
+    "date": "2026-11-10",
+    "text": "t",
+    "id": "p07",
+    "held": [
+     "control character"
+    ]
+   },
+   {
+    "sources": [
+     "c.md"
+    ],
+    "links": [
+     "x"
+    ],
+    "visibility": "private",
+    "action": "flag",
+    "target": "1 Projects/Garden/memory/water-in-the-morning.md",
+    "reason": "maybe later",
+    "text": "Banned word.",
+    "id": "p08",
+    "held": [
+     "hedging: \"maybe\""
+    ]
+   }
+  ]
+ },
+ "dry_run": [
+  null,
+  "# Digest 2026-11-19\n\nTick a box to approve it. The next night run applies ticked boxes, or run `python -m dream.apply` on the PC. It snapshots the vault first, so `python -m dream.apply --undo` puts things back. The quoted text under a box is what gets written; to change the words, tick it and edit the note after.\n\nStats.\n\n## New notes\n\n- [ ] add | 1 Projects/Garden/memory/tomatoes.md | picked | source: [[x]] ^p01\n    > where (project, 2026-11-12, private)\n    > Line one.\n    > Line two.\n"
+ ],
+ "pending": [
+  [
+   "add",
+   "1 Projects/Garden/memory/tomatoes.md"
+  ],
+  [
+   "flag",
+   "1 Projects/Garden/memory/water-in-the-morning.md"
+  ],
+  [
+   "merge",
+   "1 Projects/Garden/memory/water-in-the-morning.md"
+  ],
+  [
+   "move",
+   "0 Inbox/win/garden idea.md"
+  ],
+  [
+   "profile",
+   "2 Areas/Profile/likes-ramen.md"
+  ]
+ ]
+}

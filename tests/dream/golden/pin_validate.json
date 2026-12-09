@@ -1,0 +1,142 @@
+{
+ "accepted": [
+  {
+   "action": "add",
+   "target": "1 Projects/Garden/memory/tomatoes-by-the-fence.md",
+   "reason": "a reason",
+   "sources": [
+    "0 Inbox/win/garden idea.md",
+    "3 Resources/chats/google-ai-mode/2026/2026-11-10 ramen in sapporo (AbCdEfGh).md"
+   ],
+   "links": [
+    "garden idea",
+    "2026-11-10 ramen in sapporo (AbCdEfGh)"
+   ],
+   "visibility": "private",
+   "name": "tomatoes-by-the-fence",
+   "description": "where it goes",
+   "type": "project",
+   "date": "2026-11-12",
+   "text": "Tomatoes go along the south fence."
+  },
+  {
+   "action": "profile",
+   "target": "2 Areas/Profile/likes-ramen.md",
+   "reason": "a reason",
+   "sources": [
+    "3 Resources/chats/google-ai-mode/2026/2026-11-10 ramen in sapporo (AbCdEfGh).md"
+   ],
+   "links": [
+    "2026-11-10 ramen in sapporo (AbCdEfGh)"
+   ],
+   "visibility": "private",
+   "name": "likes-ramen",
+   "description": "where it goes",
+   "type": "user",
+   "date": "2026-11-17",
+   "text": "Tomatoes go along the south fence."
+  },
+  {
+   "action": "merge",
+   "target": "1 Projects/Garden/memory/water-in-the-morning.md",
+   "reason": "a reason",
+   "sources": [
+    "0 Inbox/win/garden idea.md"
+   ],
+   "links": [
+    "garden idea"
+   ],
+   "visibility": "private",
+   "text": "Water early."
+  },
+  {
+   "action": "flag",
+   "target": "1 Projects/Garden/memory/public-note.md",
+   "reason": "a reason (merge held: the note is public, the source is private)",
+   "sources": [
+    "0 Inbox/win/garden idea.md"
+   ],
+   "links": [
+    "garden idea"
+   ],
+   "visibility": "private",
+   "text": "More."
+  },
+  {
+   "action": "flag",
+   "target": "1 Projects/Garden/memory/water-in-the-morning.md",
+   "reason": "a reason",
+   "sources": [
+    "0 Inbox/win/garden idea.md"
+   ],
+   "links": [
+    "garden idea"
+   ],
+   "visibility": "private",
+   "text": "They disagree - check | it."
+  },
+  {
+   "action": "move",
+   "target": "0 Inbox/win/garden idea.md",
+   "reason": "a reason",
+   "sources": [
+    "0 Inbox/win/garden idea.md"
+   ],
+   "links": [
+    "garden idea"
+   ],
+   "visibility": "private",
+   "move_to": "1 Projects/Garden/"
+  },
+  {
+   "action": "flag",
+   "target": "0 Inbox/mac/theirs.md",
+   "reason": "in the mac inbox; move it from the Mac",
+   "sources": [
+    "0 Inbox/win/garden idea.md"
+   ],
+   "links": [
+    "garden idea"
+   ],
+   "visibility": "private",
+   "text": "This note belongs in 2 Areas/Food/. It sits in the mac inbox, and only the Mac writes there, so move it from there or by hand."
+  },
+  {
+   "action": "move",
+   "target": "0 Inbox/win/garden idea.md",
+   "reason": "r",
+   "sources": [
+    "0 Inbox/win/garden idea.md"
+   ],
+   "links": [
+    "garden idea"
+   ],
+   "visibility": "private",
+   "move_to": "1 Projects/Garden/memory/"
+  }
+ ],
+ "rejected": [
+  "add '1 Projects/Garden/memory/Bad Name.md': note name isn't kebab-case: 'Bad Name'",
+  "add '3 Resources/x/not-a-home.md': not a memory home: 3 Resources/x/not-a-home.md",
+  "add '1 Projects/Garden/memory/water-in-the-morning.md': already exists: 1 Projects/Garden/memory/water-in-the-morning.md",
+  "add '1 Projects/Garden/memory/tomatoes-by-the-fence.md': bad type 'odd'",
+  "add '1 Projects/Garden/memory/tomatoes-by-the-fence.md': no description or text",
+  "add '1 Projects/Garden/memory/con.md': bad target '1 Projects/Garden/memory/con.md'",
+  "delete '1 Projects/Garden/memory/water-in-the-morning.md': unknown action 'delete'",
+  "add '1 Projects/Garden/memory/tomatoes-by-the-fence.md': no known source",
+  "add 'no-extension': bad target 'no-extension'",
+  "add '1 Projects/Garden/memory/tomatoes-by-the-fence.md': no reason",
+  "merge '1 Projects/Garden/memory/water-in-the-morning.md': no text",
+  "merge '1 Projects/Garden/memory/nope.md': no such note: 1 Projects/Garden/memory/nope.md",
+  "flag '1 Projects/Garden/memory/water-in-the-morning.md': no text",
+  "move '0 Inbox/win/garden idea.md': bad move_to '0 Inbox/mac/'",
+  "move '3 Resources/chats/x.md': no such note: 3 Resources/chats/x.md",
+  "move '1 Projects/Garden/memory/water-in-the-morning.md': already exists: 1 Projects/Garden/memory/water-in-the-morning.md",
+  "move '0 Inbox/win/garden idea.md': bad move_to '0 Inbox/win/'",
+  "move '1 Projects/Garden/memory/public-note.md': bad move_to '9 Nowhere/'"
+ ],
+ "empty": [
+  [],
+  []
+ ]
+}

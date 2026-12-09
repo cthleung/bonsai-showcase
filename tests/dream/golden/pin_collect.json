@@ -1,0 +1,237 @@
+{
+ "all": {
+  "pieces": [
+   [
+    "0 Inbox/win/garden idea.md",
+    "inbox",
+    "garden idea",
+    "garden idea",
+    "private",
+    "<today>",
+    "37a7d9a6be5ad578",
+    "Inbox note: 0 Inbox/win/garden idea.md\n\nPlant tomatoes along the south fence on 2026-11-12.\n",
+    null,
+    null,
+    ""
+   ],
+   [
+    "0 Inbox/mac/from the mac.md",
+    "inbox",
+    "from the mac",
+    "from the mac",
+    "private",
+    "<today>",
+    "f2a203ea6df544d1",
+    "Inbox note: 0 Inbox/mac/from the mac.md\n\nA note from the Mac.\n",
+    null,
+    null,
+    ""
+   ],
+   [
+    "3 Resources/chats/google-ai-mode/2026/2026-11-01 old (Old00001).md",
+    "chat",
+    "old chat",
+    "2026-11-01 old (Old00001)",
+    "private",
+    "2026-10-01",
+    "31fd6053d82a944c",
+    "Chat: old chat\nsource: google-ai-mode, created 2026-10-01, updated 2026-10-01, 1 turns in all\n\n## 1. You (2026-10-01)\n\nhello\n\n### AI Mode\n\nhi\n",
+    [
+     1,
+     1
+    ],
+    1,
+    ""
+   ],
+   [
+    "3 Resources/chats/google-ai-mode/2026/2026-11-02 plain (Plain001).md",
+    "chat",
+    "2026-11-02 plain (Plain001)",
+    "2026-11-02 plain (Plain001)",
+    "private",
+    "<today>",
+    "78a091817dce5514",
+    "just text, no turns\n",
+    null,
+    null,
+    ""
+   ],
+   [
+    "3 Resources/chats/google-ai-mode/2026/2026-11-10 ramen in sapporo (AbCdEfGh).md",
+    "chat",
+    "ramen in sapporo",
+    "2026-11-10 ramen in sapporo (AbCdEfGh)",
+    "private",
+    "2026-11-17",
+    "e9d88ee8e1c75a27",
+    "Chat: ramen in sapporo\nsource: google-ai-mode, created 2026-11-17, updated 2026-11-17, 6 turns in all\n\n## 3. You (2026-11-17)\n\nquestion 3\n\n### AI Mode\n\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n## 4. You (2026-11-17)\n\nquestion 4\n\n### AI Mode\n\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    [
+     3,
+     4
+    ],
+    6,
+    ""
+   ],
+   [
+    "3 Resources/chats/google-ai-mode/2026/2026-11-10 ramen in sapporo (AbCdEfGh).md",
+    "chat",
+    "ramen in sapporo",
+    "2026-11-10 ramen in sapporo (AbCdEfGh)",
+    "private",
+    "2026-11-17",
+    "e9d88ee8e1c75a27",
+    "Chat: ramen in sapporo\nsource: google-ai-mode, created 2026-11-17, updated 2026-11-17, 6 turns in all\n\n## 5. You (2026-11-17)\n\nquestion 5\n\n### AI Mode\n\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n## 6. You (2026-11-17)\n\nquestion 6\n\n### AI Mode\n\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    [
+     5,
+     6
+    ],
+    6,
+    ""
+   ]
+  ],
+  "history": []
+ },
+ "windowed": {
+  "pieces": [
+   [
+    "0 Inbox/win/garden idea.md",
+    "inbox",
+    "garden idea",
+    "garden idea",
+    "private",
+    "<today>",
+    "37a7d9a6be5ad578",
+    "Inbox note: 0 Inbox/win/garden idea.md\n\nPlant tomatoes along the south fence on 2026-11-12.\n",
+    null,
+    null,
+    ""
+   ],
+   [
+    "0 Inbox/mac/from the mac.md",
+    "inbox",
+    "from the mac",
+    "from the mac",
+    "private",
+    "<today>",
+    "f2a203ea6df544d1",
+    "Inbox note: 0 Inbox/mac/from the mac.md\n\nA note from the Mac.\n",
+    null,
+    null,
+    ""
+   ],
+   [
+    "3 Resources/chats/google-ai-mode/2026/2026-11-02 plain (Plain001).md",
+    "chat",
+    "2026-11-02 plain (Plain001)",
+    "2026-11-02 plain (Plain001)",
+    "private",
+    "<today>",
+    "78a091817dce5514",
+    "just text, no turns\n",
+    null,
+    null,
+    ""
+   ],
+   [
+    "3 Resources/chats/google-ai-mode/2026/2026-11-10 ramen in sapporo (AbCdEfGh).md",
+    "chat",
+    "ramen in sapporo",
+    "2026-11-10 ramen in sapporo (AbCdEfGh)",
+    "private",
+    "2026-11-17",
+    "e9d88ee8e1c75a27",
+    "Chat: ramen in sapporo\nsource: google-ai-mode, created 2026-11-17, updated 2026-11-17, 6 turns in all\n\n## 1. You (2026-11-17)\n\nquestion 1\n\n### AI Mode\n\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n## 2. You (2026-11-17)\n\nquestion 2\n\n### AI Mode\n\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n## 3. You (2026-11-17)\n\nquestion 3\n\n### AI Mode\n\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n## 4. You (2026-11-17)\n\nquestion 4\n\n### AI Mode\n\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n## 5. You (2026-11-17)\n\nquestion 5\n\n### AI Mode\n\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n## 6. You (2026-11-17)\n\nquestion 6\n\n### AI Mode\n\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    [
+     1,
+     6
+    ],
+    6,
+    ""
+   ]
+  ],
+  "history": [
+   "3 Resources/chats/google-ai-mode/2026/2026-11-01 old (Old00001).md"
+  ]
+ },
+ "packed": [
+  [
+   [
+    "S1",
+    "0 Inbox/win/garden idea.md",
+    null
+   ],
+   [
+    "S2",
+    "0 Inbox/mac/from the mac.md",
+    null
+   ],
+   [
+    "S3",
+    "3 Resources/chats/google-ai-mode/2026/2026-11-01 old (Old00001).md",
+    [
+     1,
+     1
+    ]
+   ],
+   [
+    "S4",
+    "3 Resources/chats/google-ai-mode/2026/2026-11-02 plain (Plain001).md",
+    null
+   ],
+   [
+    "S5",
+    "3 Resources/chats/google-ai-mode/2026/2026-11-10 ramen in sapporo (AbCdEfGh).md",
+    [
+     1,
+     2
+    ]
+   ]
+  ],
+  [
+   [
+    "S1",
+    "3 Resources/chats/google-ai-mode/2026/2026-11-10 ramen in sapporo (AbCdEfGh).md",
+    [
+     3,
+     4
+    ]
+   ]
+  ]
+ ],
+ "left": [
+  [
+   "3 Resources/chats/google-ai-mode/2026/2026-11-10 ramen in sapporo (AbCdEfGh).md",
+   [
+    5,
+    6
+   ]
+  ]
+ ],
+ "marked": {
+  "0 Inbox/win/garden idea.md": {
+   "hash": "37a7d9a6be5ad578",
+   "turns_done": 0,
+   "turns_total": 0
+  },
+  "0 Inbox/mac/from the mac.md": {
+   "hash": "f2a203ea6df544d1",
+   "turns_done": 0,
+   "turns_total": 0
+  },
+  "3 Resources/chats/google-ai-mode/2026/2026-11-01 old (Old00001).md": {
+   "hash": "31fd6053d82a944c",
+   "turns_done": 1,
+   "turns_total": 1
+  },
+  "3 Resources/chats/google-ai-mode/2026/2026-11-02 plain (Plain001).md": {
+   "hash": "78a091817dce5514",
+   "turns_done": 0,
+   "turns_total": 0
+  },
+  "3 Resources/chats/google-ai-mode/2026/2026-11-10 ramen in sapporo (AbCdEfGh).md": {
+   "hash": "e9d88ee8e1c75a27",
+   "turns_done": 6,
+   "turns_total": 6
+  }
+ }
+}

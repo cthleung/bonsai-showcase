@@ -1,1 +1,1 @@
-"""Vault tooling: folders and templates, the memory import, project notes and Index.md."""
+"""Vault tooling: folders and templates, Index.md and the check for files that aren't notes."""

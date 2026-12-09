@@ -13,43 +13,46 @@ import sys
 
 
 def start_token(pid: int) -> str | None:
-    """The process's creation time as a string, or None when no such process is running."""
+    """Return the process's creation time as a string, or None when no such process is running."""
     if pid <= 0:
         return None
     if sys.platform == "win32":
         import ctypes
         from ctypes import wintypes
-        k32 = ctypes.WinDLL("kernel32", use_last_error=True)
-        k32.OpenProcess.restype = wintypes.HANDLE
-        k32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
-        k32.GetExitCodeProcess.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD)]
-        k32.GetProcessTimes.argtypes = [wintypes.HANDLE] + [ctypes.POINTER(wintypes.FILETIME)] * 4
-        k32.CloseHandle.argtypes = [wintypes.HANDLE]
-        h = k32.OpenProcess(0x1000, False, pid)        # PROCESS_QUERY_LIMITED_INFORMATION
-        if not h:
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel32.OpenProcess.restype = wintypes.HANDLE
+        kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+        kernel32.GetExitCodeProcess.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD)]
+        kernel32.GetProcessTimes.argtypes = ([wintypes.HANDLE]
+                                             + [ctypes.POINTER(wintypes.FILETIME)] * 4)
+        kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+        handle = kernel32.OpenProcess(0x1000, False, pid)        # PROCESS_QUERY_LIMITED_INFORMATION
+        if not handle:
             return None
         try:
             code = wintypes.DWORD()
-            if not k32.GetExitCodeProcess(h, ctypes.byref(code)) or code.value != 259:   # STILL_ACTIVE
+            # 259 is STILL_ACTIVE.
+            if not kernel32.GetExitCodeProcess(handle, ctypes.byref(code)) or code.value != 259:
                 return None
             times = [wintypes.FILETIME() for _ in range(4)]
-            if not k32.GetProcessTimes(h, *[ctypes.byref(t) for t in times]):
+            if not kernel32.GetProcessTimes(handle,
+                                            *[ctypes.byref(filetime) for filetime in times]):
                 return None
             created = times[0]
             return str((created.dwHighDateTime << 32) | created.dwLowDateTime)
         finally:
-            k32.CloseHandle(h)
-    out = subprocess.run(["ps", "-o", "lstart=", "-p", str(pid)], capture_output=True, text=True)
-    return out.stdout.strip() or None
+            kernel32.CloseHandle(handle)
+    result = subprocess.run(["ps", "-o", "lstart=", "-p", str(pid)], capture_output=True, text=True)
+    return result.stdout.strip() or None
 
 
 def alive(pid: int, token: str | None) -> bool:
-    """True when `pid` is running and is the same process that had `token`."""
+    """Say whether `pid` is running and is the same process that had `token`."""
     return token is not None and start_token(pid) == token
 
 
 def kill(pid: int, token: str | None) -> bool:
-    """Stop the process if it's still the one with `token`. True when it was stopped."""
+    """Stop the process if it's still the one with `token`, and say whether it was stopped."""
     if not alive(pid, token):
         return False
     if sys.platform == "win32":
@@ -66,97 +69,134 @@ def kill(pid: int, token: str | None) -> bool:
     return True
 
 
-_me: list | None = None
+_this_process: list | None = None
 
 
-def me() -> list:
-    """[pid, start token] for this process (worked out once per process)."""
-    global _me
-    if _me is None or _me[0] != os.getpid():
-        _me = [os.getpid(), start_token(os.getpid())]
-    return list(_me)
+def identify_this_process() -> list:
+    """Return [pid, start token] for this process, worked out once per process."""
+    global _this_process
+    if _this_process is None or _this_process[0] != os.getpid():
+        _this_process = [os.getpid(), start_token(os.getpid())]
+    return list(_this_process)
 
 
-_jobs: dict = {}   # pid -> the job object handle tying that process to this one
+_jobs: dict = {}   # The job object handle that ties each pid to this process.
 
 
 def _win():
-    """(ctypes, kernel32 with the job object calls typed, the extended limit structure)."""
+    """Return ctypes, kernel32 with the job object calls typed, and the extended limit structure."""
     import ctypes
     from ctypes import wintypes
 
     class Basic(ctypes.Structure):
-        _fields_ = [("PerProcessUserTimeLimit", ctypes.c_int64), ("PerJobUserTimeLimit", ctypes.c_int64),
+        """Lay out JOBOBJECT_BASIC_LIMIT_INFORMATION."""
+
+        _fields_ = [("PerProcessUserTimeLimit", ctypes.c_int64),
+                    ("PerJobUserTimeLimit", ctypes.c_int64),
                     ("LimitFlags", wintypes.DWORD), ("MinimumWorkingSetSize", ctypes.c_size_t),
-                    ("MaximumWorkingSetSize", ctypes.c_size_t), ("ActiveProcessLimit", wintypes.DWORD),
+                    ("MaximumWorkingSetSize", ctypes.c_size_t),
+                    ("ActiveProcessLimit", wintypes.DWORD),
                     ("Affinity", ctypes.c_size_t), ("PriorityClass", wintypes.DWORD),
                     ("SchedulingClass", wintypes.DWORD)]
 
     class Extended(ctypes.Structure):
+        """Lay out JOBOBJECT_EXTENDED_LIMIT_INFORMATION."""
+
         _fields_ = [("BasicLimitInformation", Basic), ("IoInfo", ctypes.c_uint64 * 6),
                     ("ProcessMemoryLimit", ctypes.c_size_t), ("JobMemoryLimit", ctypes.c_size_t),
-                    ("PeakProcessMemoryUsed", ctypes.c_size_t), ("PeakJobMemoryUsed", ctypes.c_size_t)]
+                    ("PeakProcessMemoryUsed", ctypes.c_size_t),
+                    ("PeakJobMemoryUsed", ctypes.c_size_t)]
 
-    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
-    k32.CreateJobObjectW.restype = wintypes.HANDLE
-    k32.CreateJobObjectW.argtypes = [ctypes.c_void_p, wintypes.LPCWSTR]
-    k32.SetInformationJobObject.argtypes = [wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD]
-    k32.OpenProcess.restype = wintypes.HANDLE
-    k32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
-    k32.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
-    k32.CloseHandle.argtypes = [wintypes.HANDLE]
-    return ctypes, k32, Extended
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel32.CreateJobObjectW.restype = wintypes.HANDLE
+    kernel32.CreateJobObjectW.argtypes = [ctypes.c_void_p, wintypes.LPCWSTR]
+    kernel32.SetInformationJobObject.argtypes = [wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p,
+                                                 wintypes.DWORD]
+    kernel32.OpenProcess.restype = wintypes.HANDLE
+    kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+    kernel32.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
+    kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+    return ctypes, kernel32, Extended
 
 
-def _kill_on_close(job, on: bool) -> bool:
-    ctypes, k32, Extended = _win()
+def _kill_on_close(job, enabled: bool) -> bool:
+    """Set or clear a job object's kill-on-close flag, and say whether Windows took it."""
+    ctypes_module, kernel32, Extended = _win()
     info = Extended()
-    info.BasicLimitInformation.LimitFlags = 0x2000 if on else 0     # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
-    return bool(k32.SetInformationJobObject(job, 9, ctypes.byref(info), ctypes.sizeof(info)))   # extended limits
+    # 0x2000 is JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE.
+    info.BasicLimitInformation.LimitFlags = 0x2000 if enabled else 0
+    # 9 is JobObjectExtendedLimitInformation.
+    return bool(kernel32.SetInformationJobObject(job, 9, ctypes_module.byref(info),
+                                                 ctypes_module.sizeof(info)))
+
 
 
 def tie_to_me(pid: int) -> bool:
-    """Windows: put `pid` in a job object of its own that only this process holds, with
-    JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE, so Windows kills it when this process ends, even when this
-    process is killed outright. One job per process, so untie() can let one go and keep the rest.
-    True when it worked. Elsewhere there's no such thing: False, and the caller's own cleanup is
-    all there is."""
+    """Tie a process to this one on Windows, so it dies with it, and say whether that worked.
+
+    The process goes in a job object of its own that only this process holds, with
+    JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE, so Windows kills it even when this process is killed
+    outright. Each process gets its own job, so untie() can let one go and keep the rest. Other
+    systems have no such thing, so it returns False there and the caller's own cleanup is all
+    there is.
+    """
     if sys.platform != "win32" or pid <= 0:
         return False
-    untie(pid)       # an entry left for an earlier process with this pid (reused) isn't a tie to this one
-    _, k32, _ = _win()
-    job = k32.CreateJobObjectW(None, None)
+    # An entry left for an earlier process with this pid (reused) isn't a tie to this one.
+    untie(pid)
+    _, kernel32, _ = _win()
+    job = kernel32.CreateJobObjectW(None, None)
     if not job:
         return False
-    h = None
+    handle = None
     try:
         if not _kill_on_close(job, True):
             return False
-        h = k32.OpenProcess(0x0100 | 0x0001, False, pid)          # PROCESS_SET_QUOTA | PROCESS_TERMINATE
-        if not h or not k32.AssignProcessToJobObject(job, h):
+        # 0x0100 | 0x0001 is PROCESS_SET_QUOTA | PROCESS_TERMINATE.
+        handle = kernel32.OpenProcess(0x0100 | 0x0001, False, pid)
+        if not handle or not kernel32.AssignProcessToJobObject(job, handle):
             return False
         _jobs[pid], job = job, None
         return True
     finally:
-        if h:
-            k32.CloseHandle(h)
+        if handle:
+            kernel32.CloseHandle(handle)
         if job:
-            k32.CloseHandle(job)
+            kernel32.CloseHandle(job)
 
 
 def untie(pid: int | None = None) -> bool:
-    """Let a process tie_to_me() tied outlive this one after all (another run is using it now):
-    the job's kill flag is cleared and its handle closed. `pid=None` unties every one. True when
-    one was untied."""
+    """Let a process tie_to_me() tied outlive this one after all, and say whether one was untied.
+
+    It's for a server another run is using now: the job's kill flag is cleared and its handle
+    closed. `pid=None` unties every one.
+    """
     if sys.platform != "win32":
         return False
-    _, k32, _ = _win()
+    _, kernel32, _ = _win()
     done = False
-    for p in [pid] if pid is not None else list(_jobs):
-        job = _jobs.pop(p, None)
+    for tied_pid in [pid] if pid is not None else list(_jobs):
+        job = _jobs.pop(tied_pid, None)
         if job is None:
             continue
         _kill_on_close(job, False)
-        k32.CloseHandle(job)
+        kernel32.CloseHandle(job)
         done = True
     return done
+
+
+def kill_tied(pid: int) -> bool:
+    """Stop a process tie_to_me() tied, and everything it started, and say whether one was tied.
+
+    It closes the job object's handle while the kill-on-close flag is still set, so Windows ends
+    every process in the job, grandchildren whose parent already exited included. Other systems
+    have no such thing, so it returns False there.
+    """
+    if sys.platform != "win32":
+        return False
+    job = _jobs.pop(pid, None)
+    if job is None:
+        return False
+    _, kernel32, _ = _win()
+    kernel32.CloseHandle(job)
+    return True

@@ -1,0 +1,160 @@
+{
+ "limit 2": {
+  "exit": 0,
+  "stdout": "month    scored  about the user\n2025-07       1       1\n2025-08       1       1\n",
+  "log": [
+   "filter: 5 chats kept (none skipped), 2 to score",
+   "filter: call 1 of 2 scored 1 of 1 chats, $0.0100",
+   "filter: call 2 of 2 scored 1 of 1 chats, $0.0100",
+   "filter: scored 2 chats in 2 calls, models ['claude-haiku-5-5'], $0.0200; $0.0200 of $1.00 spent on profile work on 2026-11-19"
+  ],
+  "calls": [
+   {
+    "args": [
+     "-p",
+     "--model",
+     "claude-haiku-5-5",
+     "--tools",
+     "",
+     "--strict-mcp-config",
+     "--setting-sources",
+     "",
+     "--disable-slash-commands",
+     "--no-session-persistence",
+     "--output-format",
+     "json",
+     "--json-schema",
+     "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"chats\"],\"properties\":{\"chats\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"key\",\"score\",\"whose\",\"written_by_other\",\"reason\"],\"properties\":{\"key\":{\"type\":\"string\"},\"score\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":10},\"whose\":{\"type\":\"string\",\"enum\":[\"user\",\"other\",\"unclear\"]},\"written_by_other\":{\"type\":\"boolean\"},\"reason\":{\"type\":\"string\"}}}}}}",
+     "--max-budget-usd",
+     "0.25",
+     "--system-prompt",
+     "You are Bonsai's night job. Read the input and answer only in the given JSON schema."
+    ],
+    "prompt": "You score chats from the user's AI chat accounts. For each chat, say how much the user's own side\nof it says about the user: who they are, what they want, how they work, their taste, their history,\ntheir plans and decisions. Use they/them for the user.\n\nscore, 0 to 10:\n- 0: nothing about the user, or it's someone else's chat (see the People notes below).\n- 1 to 3: a lookup or task with only a small hint about the user (a tool they use, a topic).\n- 4 to 6: shows what the user works on, makes or likes, in some detail.\n- 7 to 10: the user says things about themself: their goals, choices, working rules, likes and\n  dislikes, background or history.\nwhose: user, other (a person from the People notes, or clearly not the user), or unclear.\nwritten_by_other: true only when the person typing the \"You\" turns is someone other than the user:\na different student, or a relative or friend using their account, who writes in the first person\nabout an age, school or name that isn't the user's (a high-school student's courses, someone else's\nhomework). False for every chat the user wrote. That includes a chat where they paste in someone\nelse's text (an email, a job post, a friend's essay to edit, a story sample) and a chat where they\ntalk about their family in their own voice (\"my uncle...\"), because the user is the one writing.\nFalse when you can't tell.\nreason: one short line naming what decided it (a topic, a phrase), and for written_by_other true\nwhat shows it.\n\nOnly the user's side of each chat is shown (the \"You\" turns, trimmed); the answers are left out.\nReturn one item for each chat, with its key (C1, C2...).\n\n# People and Profile notes (what the user has told us; these override any guess)\n\n## 2 Areas/People/Riley\n\nA made-up friend who borrows the laptop.\n\n## 2 Areas/Profile/Tools\n\n# Tools\n\n- Uses vim keys\n\n# Chats\n\n## C1\n\ntitle: lora rank sweep\nsource: chatgpt, started 2025-07-10, 1 turns\n\nTurn 1: I always start my sweeps at rank 8 because it trains fast\n"
+   },
+   {
+    "args": [
+     "-p",
+     "--model",
+     "claude-haiku-5-5",
+     "--tools",
+     "",
+     "--strict-mcp-config",
+     "--setting-sources",
+     "",
+     "--disable-slash-commands",
+     "--no-session-persistence",
+     "--output-format",
+     "json",
+     "--json-schema",
+     "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"chats\"],\"properties\":{\"chats\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"key\",\"score\",\"whose\",\"written_by_other\",\"reason\"],\"properties\":{\"key\":{\"type\":\"string\"},\"score\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":10},\"whose\":{\"type\":\"string\",\"enum\":[\"user\",\"other\",\"unclear\"]},\"written_by_other\":{\"type\":\"boolean\"},\"reason\":{\"type\":\"string\"}}}}}}",
+     "--max-budget-usd",
+     "0.25",
+     "--system-prompt",
+     "You are Bonsai's night job. Read the input and answer only in the given JSON schema."
+    ],
+    "prompt": "You score chats from the user's AI chat accounts. For each chat, say how much the user's own side\nof it says about the user: who they are, what they want, how they work, their taste, their history,\ntheir plans and decisions. Use they/them for the user.\n\nscore, 0 to 10:\n- 0: nothing about the user, or it's someone else's chat (see the People notes below).\n- 1 to 3: a lookup or task with only a small hint about the user (a tool they use, a topic).\n- 4 to 6: shows what the user works on, makes or likes, in some detail.\n- 7 to 10: the user says things about themself: their goals, choices, working rules, likes and\n  dislikes, background or history.\nwhose: user, other (a person from the People notes, or clearly not the user), or unclear.\nwritten_by_other: true only when the person typing the \"You\" turns is someone other than the user:\na different student, or a relative or friend using their account, who writes in the first person\nabout an age, school or name that isn't the user's (a high-school student's courses, someone else's\nhomework). False for every chat the user wrote. That includes a chat where they paste in someone\nelse's text (an email, a job post, a friend's essay to edit, a story sample) and a chat where they\ntalk about their family in their own voice (\"my uncle...\"), because the user is the one writing.\nFalse when you can't tell.\nreason: one short line naming what decided it (a topic, a phrase), and for written_by_other true\nwhat shows it.\n\nOnly the user's side of each chat is shown (the \"You\" turns, trimmed); the answers are left out.\nReturn one item for each chat, with its key (C1, C2...).\n\n# People and Profile notes (what the user has told us; these override any guess)\n\n## 2 Areas/People/Riley\n\nA made-up friend who borrows the laptop.\n\n## 2 Areas/Profile/Tools\n\n# Tools\n\n- Uses vim keys\n\n# Chats\n\n## C1\n\ntitle: my editor setup\nsource: chatgpt, started 2025-08-02, 1 turns\n\nTurn 1: I use vim keys everywhere, set that up for me\n"
+   }
+  ],
+  "profile_files": {
+   "filter-runs.json": [
+    {
+     "when": "2026-11-19T10:00:00",
+     "scored": 2,
+     "calls": 2,
+     "cost": 0.02,
+     "models": [
+      "claude-haiku-5-5"
+     ],
+     "error": null
+    }
+   ],
+   "scores.json": {
+    "3 Resources/chats/chatgpt/2025/2025-07-10 lora rank sweep (c-lora).md": {
+     "score": 8,
+     "whose": "user",
+     "written_by_other": false,
+     "reason": "their own training project",
+     "hash": "ba860f071e2b5b5c",
+     "chat_id": "c-lora",
+     "date": "2025-07-10",
+     "month": "2025-07",
+     "sorted": false,
+     "model": "claude-haiku-5-5",
+     "filter_version": 2,
+     "scored": "2026-11-19"
+    },
+    "3 Resources/chats/chatgpt/2025/2025-08-02 my editor setup (c-edit).md": {
+     "score": 6,
+     "whose": "user",
+     "written_by_other": false,
+     "reason": "how they like their tools",
+     "hash": "fc500c42a2ef48d2",
+     "chat_id": "c-edit",
+     "date": "2025-08-02",
+     "month": "2025-08",
+     "sorted": false,
+     "model": "claude-haiku-5-5",
+     "filter_version": 2,
+     "scored": "2026-11-19"
+    }
+   }
+  },
+  "spend": {
+   "2026-11-19 profile": 0.02
+  }
+ },
+ "table only": {
+  "exit": 0,
+  "stdout": "month    scored  about the user\n2025-07       1       1\n2025-08       1       1\n",
+  "log": [],
+  "calls": [],
+  "profile_files": {
+   "filter-runs.json": [
+    {
+     "when": "2026-11-19T10:00:00",
+     "scored": 2,
+     "calls": 2,
+     "cost": 0.02,
+     "models": [
+      "claude-haiku-5-5"
+     ],
+     "error": null
+    }
+   ],
+   "scores.json": {
+    "3 Resources/chats/chatgpt/2025/2025-07-10 lora rank sweep (c-lora).md": {
+     "score": 8,
+     "whose": "user",
+     "written_by_other": false,
+     "reason": "their own training project",
+     "hash": "ba860f071e2b5b5c",
+     "chat_id": "c-lora",
+     "date": "2025-07-10",
+     "month": "2025-07",
+     "sorted": false,
+     "model": "claude-haiku-5-5",
+     "filter_version": 2,
+     "scored": "2026-11-19"
+    },
+    "3 Resources/chats/chatgpt/2025/2025-08-02 my editor setup (c-edit).md": {
+     "score": 6,
+     "whose": "user",
+     "written_by_other": false,
+     "reason": "how they like their tools",
+     "hash": "fc500c42a2ef48d2",
+     "chat_id": "c-edit",
+     "date": "2025-08-02",
+     "month": "2025-08",
+     "sorted": false,
+     "model": "claude-haiku-5-5",
+     "filter_version": 2,
+     "scored": "2026-11-19"
+    }
+   }
+  },
+  "spend": {
+   "2026-11-19 profile": 0.02
+  }
+ }
+}

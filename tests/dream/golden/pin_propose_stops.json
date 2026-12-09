@@ -1,0 +1,15 @@
+{
+ "lines": [
+  "propose: call 1 of 2: claude stopped: error_during_execution (cost $0.0200)",
+  "propose: 0 proposals from agent notes also cite the chat their quote came from",
+  "propose: 0 proposals quote the user in words the check leaves out"
+ ],
+ "error": "call 1 of 2: claude stopped: error_during_execution (cost $0.0200)",
+ "capped_lines": [
+  "propose: call 1 of 2 not started: the night's cap is reached ($0.00 of $0.02)",
+  "propose: 0 proposals from agent notes also cite the chat their quote came from",
+  "propose: 0 proposals quote the user in words the check leaves out"
+ ],
+ "capped": "call 1 of 2 not started: the night's cap is reached ($0.00 of $0.02)",
+ "cost": 0.02
+}

@@ -1,0 +1,395 @@
+{
+ "kept": [
+  {
+   "id": "2025-07#03",
+   "month": "2025-07",
+   "kind": "said",
+   "theme": "taste",
+   "text": "The user waters the tomatoes every morning before work.",
+   "quotes": [
+    {
+     "rel": "a.md",
+     "stem": "a",
+     "turn": 1,
+     "date": "2025-07-03",
+     "quote": "I water the tomatoes every morning before work"
+    },
+    {
+     "rel": "b.md",
+     "stem": "b",
+     "turn": 1,
+     "date": "2025-07-20",
+     "quote": "I water the beans every morning too, same routine"
+    }
+   ],
+   "status": "",
+   "evidence": "",
+   "checker_source": "",
+   "checker_note": "",
+   "dropped": "",
+   "visibility": "private"
+  },
+  {
+   "id": "2025-07#10",
+   "month": "2025-07",
+   "kind": "interpretation",
+   "theme": "life",
+   "text": "Waters plants in the morning in [[a]] and [[b]].",
+   "quotes": [
+    {
+     "rel": "a.md",
+     "stem": "a",
+     "turn": 1,
+     "date": "2025-07-03",
+     "quote": "I water the tomatoes every morning"
+    },
+    {
+     "rel": "b.md",
+     "stem": "b",
+     "turn": 1,
+     "date": "2025-07-20",
+     "quote": "I water the beans every morning too"
+    }
+   ],
+   "status": "",
+   "evidence": "",
+   "checker_source": "",
+   "checker_note": "",
+   "dropped": "",
+   "visibility": "private"
+  },
+  {
+   "id": "2025-07#13",
+   "month": "2025-07",
+   "kind": "said",
+   "theme": "taste",
+   "text": "The user probably waters the tomatoes every morning.",
+   "quotes": [
+    {
+     "rel": "a.md",
+     "stem": "a",
+     "turn": 1,
+     "date": "2025-07-03",
+     "quote": "I water the tomatoes every morning before work"
+    }
+   ],
+   "status": "",
+   "evidence": "",
+   "checker_source": "",
+   "checker_note": "",
+   "dropped": "",
+   "visibility": "private"
+  },
+  {
+   "id": "2025-07#14",
+   "month": "2025-07",
+   "kind": "said",
+   "theme": "taste",
+   "text": "The user maybe waters the beans every morning.",
+   "quotes": [
+    {
+     "rel": "b.md",
+     "stem": "b",
+     "turn": 1,
+     "date": "2025-07-20",
+     "quote": "I water the beans every morning too"
+    }
+   ],
+   "status": "",
+   "evidence": "",
+   "checker_source": "",
+   "checker_note": "",
+   "dropped": "",
+   "visibility": "creative"
+  },
+  {
+   "id": "2025-07#15",
+   "month": "2025-07",
+   "kind": "interpretation",
+   "theme": "life",
+   "text": "The user seems to water early in [[a]] and [[b]].",
+   "quotes": [
+    {
+     "rel": "a.md",
+     "stem": "a",
+     "turn": 1,
+     "date": "2025-07-03",
+     "quote": "I water the tomatoes every morning"
+    },
+    {
+     "rel": "b.md",
+     "stem": "b",
+     "turn": 1,
+     "date": "2025-07-20",
+     "quote": "I water the beans every morning too"
+    }
+   ],
+   "status": "",
+   "evidence": "",
+   "checker_source": "",
+   "checker_note": "",
+   "dropped": "",
+   "visibility": "private"
+  },
+  {
+   "id": "2025-07#16",
+   "month": "2025-07",
+   "kind": "said",
+   "theme": "taste",
+   "text": "The user waters.",
+   "quotes": [
+    {
+     "rel": "a.md",
+     "stem": "a",
+     "turn": 1,
+     "date": "2025-07-03",
+     "quote": "I water the tomatoes every morning before work"
+    }
+   ],
+   "status": "",
+   "evidence": "",
+   "checker_source": "",
+   "checker_note": "",
+   "dropped": "",
+   "visibility": "private"
+  },
+  {
+   "id": "2025-07#17",
+   "month": "2025-07",
+   "kind": "said",
+   "theme": "taste",
+   "text": "The user mentions [[b]].",
+   "quotes": [
+    {
+     "rel": "a.md",
+     "stem": "a",
+     "turn": 1,
+     "date": "2025-07-03",
+     "quote": "I water the tomatoes every morning before work"
+    },
+    {
+     "rel": "b.md",
+     "stem": "b",
+     "turn": 1,
+     "date": "2025-07-20",
+     "quote": "I water the beans every morning too"
+    }
+   ],
+   "status": "",
+   "evidence": "",
+   "checker_source": "",
+   "checker_note": "",
+   "dropped": "",
+   "visibility": "private"
+  }
+ ],
+ "dropped": [
+  {
+   "id": "2025-07#04",
+   "month": "2025-07",
+   "kind": "told",
+   "theme": "taste",
+   "text": "The user wants answers in metric units.",
+   "quotes": [],
+   "status": "",
+   "evidence": "",
+   "checker_source": "",
+   "checker_note": "",
+   "dropped": "quote check: not found in a You turn of that chat",
+   "visibility": "private"
+  },
+  {
+   "id": "2025-07#05",
+   "month": "2025-07",
+   "kind": "said",
+   "theme": "taste",
+   "text": "The user is a patient gardener.",
+   "quotes": [],
+   "status": "",
+   "evidence": "",
+   "checker_source": "",
+   "checker_note": "",
+   "dropped": "quote check: not found in a You turn of that chat",
+   "visibility": "private"
+  },
+  {
+   "id": "2025-07#06",
+   "month": "2025-07",
+   "kind": "said",
+   "theme": "taste",
+   "text": "The user is disciplined.",
+   "quotes": [],
+   "status": "",
+   "evidence": "",
+   "checker_source": "",
+   "checker_note": "",
+   "dropped": "quote check: not found in a You turn of that chat",
+   "visibility": "private"
+  },
+  {
+   "id": "2025-07#07",
+   "month": "2025-07",
+   "kind": "said",
+   "theme": "taste",
+   "text": "The user grows corn.",
+   "quotes": [],
+   "status": "",
+   "evidence": "",
+   "checker_source": "",
+   "checker_note": "",
+   "dropped": "quote check: not found in a You turn of that chat",
+   "visibility": "private"
+  },
+  {
+   "id": "2025-07#08",
+   "month": "2025-07",
+   "kind": "said",
+   "theme": "taste",
+   "text": "The user waters.",
+   "quotes": [],
+   "status": "",
+   "evidence": "",
+   "checker_source": "",
+   "checker_note": "",
+   "dropped": "quote check: quote too short",
+   "visibility": "private"
+  },
+  {
+   "id": "2025-07#09",
+   "month": "2025-07",
+   "kind": "said",
+   "theme": "taste",
+   "text": "The user waters things.",
+   "quotes": [],
+   "status": "",
+   "evidence": "",
+   "checker_source": "",
+   "checker_note": "",
+   "dropped": "quote check: names a chat that isn't in the month",
+   "visibility": "private"
+  },
+  {
+   "id": "2025-07#11",
+   "month": "2025-07",
+   "kind": "interpretation",
+   "theme": "life",
+   "text": "Waters in the morning, from one chat.",
+   "quotes": [
+    {
+     "rel": "a.md",
+     "stem": "a",
+     "turn": 1,
+     "date": "2025-07-03",
+     "quote": "I water the tomatoes every morning"
+    }
+   ],
+   "status": "",
+   "evidence": "",
+   "checker_source": "",
+   "checker_note": "",
+   "dropped": "needs quotes from 2 or more chats",
+   "visibility": "private"
+  },
+  {
+   "id": "2025-07#12",
+   "month": "2025-07",
+   "kind": "interpretation",
+   "theme": "life",
+   "text": "Feels calm when gardening in C1 and C2.",
+   "quotes": [
+    {
+     "rel": "a.md",
+     "stem": "a",
+     "turn": 1,
+     "date": "2025-07-03",
+     "quote": "I water the tomatoes every morning"
+    },
+    {
+     "rel": "b.md",
+     "stem": "b",
+     "turn": 1,
+     "date": "2025-07-20",
+     "quote": "I water the beans every morning too"
+    }
+   ],
+   "status": "",
+   "evidence": "",
+   "checker_source": "",
+   "checker_note": "",
+   "dropped": "names a motive, feeling or trait: 'Feels'",
+   "visibility": "private"
+  },
+  {
+   "id": "2025-07#19",
+   "month": "2025-07",
+   "kind": "bogus",
+   "theme": "other",
+   "text": "x",
+   "quotes": [],
+   "status": "",
+   "evidence": "",
+   "checker_source": "",
+   "checker_note": "",
+   "dropped": "unknown kind",
+   "visibility": "private"
+  },
+  {
+   "id": "2025-07#20",
+   "month": "2025-07",
+   "kind": "said",
+   "theme": "taste",
+   "text": "",
+   "quotes": [],
+   "status": "",
+   "evidence": "",
+   "checker_source": "",
+   "checker_note": "",
+   "dropped": "no text",
+   "visibility": "private"
+  },
+  {
+   "id": "2025-07#21",
+   "month": "2025-07",
+   "kind": "said",
+   "theme": "taste",
+   "text": "No quotes at all.",
+   "quotes": [],
+   "status": "",
+   "evidence": "",
+   "checker_source": "",
+   "checker_note": "",
+   "dropped": "quote check: no quote",
+   "visibility": "private"
+  },
+  {
+   "id": "2025-07#22",
+   "month": "2025-07",
+   "kind": "said",
+   "theme": "taste",
+   "text": "Rejected thing.",
+   "quotes": [
+    {
+     "rel": "a.md",
+     "stem": "a",
+     "turn": 1,
+     "date": "2025-07-03",
+     "quote": "I water the tomatoes every morning before work"
+    }
+   ],
+   "status": "",
+   "evidence": "",
+   "checker_source": "",
+   "checker_note": "",
+   "dropped": "matches the rejected list: rejected thing",
+   "visibility": "private"
+  }
+ ],
+ "counts": {
+  "extracted": 20,
+  "quotes": 21,
+  "quotes failed": 6,
+  "dropped by quote check": 7,
+  "dropped by rules": 5,
+  "merged repeats": 1
+ }
+}

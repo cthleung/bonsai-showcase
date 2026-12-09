@@ -11,7 +11,8 @@ What it does:
 2. Runs the night job twice, the way it's meant to be run: first on a copy of the vault (the
    rehearsal the real vault waits for), then on the vault itself. Each run collects what's new,
    asks "claude" what it means for the memory notes, checks every proposal, and writes the
-   morning digest to `0 Inbox/digest <date>.md`.
+   morning digest to `0 Inbox/digest <date>.md`. The demo tells the rehearsal gate its own copy run
+   counts, because the gate otherwise asks git about the dream's code.
 3. Prints where the digest is and its first lines.
 
 The stand-in for claude (fake_claude below) returns canned proposals in the CLI's JSON shape, so
@@ -92,18 +93,31 @@ def fake_claude(args: list[str], stdin_text: str, cwd: Path) -> dict:
             "modelUsage": {propose.MODEL: {}}, "structured_output": {"proposals": proposals}}
 
 
+def no_rehearsal_problem(state: Path, repo: Path | None = None) -> None:
+    """Return None, which the rehearsal gate reads as "the rehearsal that just ran covers it".
+
+    The real gate asks git whether the dream's code was rehearsed, and the demo has no git history.
+    """
+    return None
+
+
 def run(workdir: Path, out=print) -> tuple[int, Path]:
     """Copy the sample vault into workdir, run the night job there, and return (exit code, digest path)."""
     vault, state = workdir / "vault", workdir / "state"
     shutil.copytree(SAMPLE, vault)
+    # The dream proposes only on the weekdays BONSAI_DREAM_PROPOSE_DAYS names, so the demo clears it
+    # and proposes whatever day it runs.
     os.environ.update(BONSAI_VAULT=str(vault), BONSAI_STATE=str(state), BONSAI_MACHINE="win",
-                      BONSAI_DREAM_FIRST_DAYS="3")
+                      BONSAI_DREAM_FIRST_DAYS="3", BONSAI_DREAM_PROPOSE_DAYS="")
     from common import config
     from dream import guards, night
     from vault import make_folders
     cfg = config.load(workdir / "no.env").require()       # the env vars above, and no .env file
     make_folders.make(cfg.vault)
 
+    # The gate asks git whether the dream's code was rehearsed. The demo runs from any copy of the
+    # repo, with or without git history, so the demo tells the gate its own rehearsal counts.
+    guards.rehearsal_problem = no_rehearsal_problem
     code = night.run(cfg, on_copy=True, cap_usd=0.50, runner=fake_claude, now=NOW)
     if code != 0:
         out(f"the rehearsal on a copy stopped with exit code {code}; see {guards.dream_root(state) / 'night.log'}")

@@ -1,0 +1,94 @@
+{
+ "read to the end": [
+  [
+   "0 Inbox/win/garden idea.md",
+   "inbox",
+   "garden idea",
+   "garden idea",
+   "private",
+   "<today>",
+   "37a7d9a6be5ad578",
+   "Inbox note: 0 Inbox/win/garden idea.md\n\nPlant tomatoes along the south fence on 2026-11-12.\n",
+   null,
+   null,
+   ""
+  ]
+ ],
+ "changed after its last turn": [
+  [
+   "0 Inbox/win/garden idea.md",
+   "inbox",
+   "garden idea",
+   "garden idea",
+   "private",
+   "<today>",
+   "37a7d9a6be5ad578",
+   "Inbox note: 0 Inbox/win/garden idea.md\n\nPlant tomatoes along the south fence on 2026-11-12.\n",
+   null,
+   null,
+   ""
+  ]
+ ],
+ "grew by one turn": [
+  [
+   "0 Inbox/win/garden idea.md",
+   "inbox",
+   "garden idea",
+   "garden idea",
+   "private",
+   "<today>",
+   "37a7d9a6be5ad578",
+   "Inbox note: 0 Inbox/win/garden idea.md\n\nPlant tomatoes along the south fence on 2026-11-12.\n",
+   null,
+   null,
+   ""
+  ],
+  [
+   "3 Resources/chats/google-ai-mode/2026/2026-11-10 ramen in sapporo (AbCdEfGh).md",
+   "chat",
+   "ramen in sapporo",
+   "2026-11-10 ramen in sapporo (AbCdEfGh)",
+   "private",
+   "2026-11-17",
+   "e971af7f97e8746e",
+   "Chat: ramen in sapporo\nsource: google-ai-mode, created 2026-11-10, updated 2026-11-17, 3 turns in all\n\n## 3. You (2026-11-10)\n\nquestion 3 qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\n\n### AI Mode\n\nanswer 3 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+   [
+    3,
+    3
+   ],
+   3,
+   ""
+  ]
+ ],
+ "rewritten shorter": [
+  [
+   "0 Inbox/win/garden idea.md",
+   "inbox",
+   "garden idea",
+   "garden idea",
+   "private",
+   "<today>",
+   "37a7d9a6be5ad578",
+   "Inbox note: 0 Inbox/win/garden idea.md\n\nPlant tomatoes along the south fence on 2026-11-12.\n",
+   null,
+   null,
+   ""
+  ],
+  [
+   "3 Resources/chats/google-ai-mode/2026/2026-11-10 ramen in sapporo (AbCdEfGh).md",
+   "chat",
+   "ramen in sapporo",
+   "2026-11-10 ramen in sapporo (AbCdEfGh)",
+   "private",
+   "2026-11-17",
+   "e971af7f97e8746e",
+   "Chat: ramen in sapporo\nsource: google-ai-mode, created 2026-11-10, updated 2026-11-17, 3 turns in all\n\n## 1. You (2026-11-10)\n\nquestion 1 qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\n\n### AI Mode\n\nanswer 1 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n## 2. You (2026-11-10)\n\nquestion 2 qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\n\n### AI Mode\n\nanswer 2 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n## 3. You (2026-11-10)\n\nquestion 3 qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\n\n### AI Mode\n\nanswer 3 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+   [
+    1,
+    3
+   ],
+   3,
+   ""
+  ]
+ ]
+}

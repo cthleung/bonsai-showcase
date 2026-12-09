@@ -1,0 +1,37 @@
+{
+ "lines": [
+  "apply: snapshot <hash> taken before 2 change(s)",
+  "apply: 2026-11-18 p01 wrote 1 Projects/Garden/memory/tomatoes.md",
+  "apply: 2026-11-18 p04 moved 0 Inbox/win/garden idea.md to 1 Projects/Garden/",
+  "apply: paths kept as apply wrote them: RuntimeError: boom",
+  "apply: done, 2 applied, 0 failed; undo with: python -m dream.apply --undo (plus --vault <path> for a copy)"
+ ],
+ "applies": [
+  {
+   "when": "<clock>",
+   "before": "<hash>",
+   "after": "<hash>",
+   "done": [
+    "wrote 1 Projects/Garden/memory/tomatoes.md",
+    "moved 0 Inbox/win/garden idea.md to 1 Projects/Garden/"
+   ],
+   "failed": [],
+   "paths": [
+    "1 Projects/Garden/memory/tomatoes.md",
+    "0 Inbox/win/garden idea.md",
+    "1 Projects/Garden/garden idea.md",
+    "Index.md"
+   ],
+   "ids": [
+    [
+     "2026-11-18",
+     "p01"
+    ],
+    [
+     "2026-11-18",
+     "p04"
+    ]
+   ]
+  }
+ ]
+}

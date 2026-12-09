@@ -1,0 +1,1231 @@
+{
+ "dry run": {
+  "exit": 0,
+  "stdout": "===== spike diary 2025-07.md\n# Profile diary, 2025-07\n\nReplay entry for 2025-07, written 2026-11-19 by the profile spike from 2 of your chats from that month. Only your own turns count as evidence. A script checked every quote below against the chat it links, and a separate fact-checker read every line. Facts (your own words) sit under the first and third headings, what Bonsai saw you do under the second, and interpretations only under the fourth, with a confidence from the number of chats behind each.\n\n## What you created or said\n\n- [fact] The user waters the tomatoes every morning before work. ([[2025-07-03 garden beds (c-a)]], 2025-07-03)\n    > \"I water the tomatoes every morning before work\" ([[2025-07-03 garden beds (c-a)]], turn 1, 2025-07-03)\n\n## What Bonsai observed\n\nNothing in 2025-07.\n\n## What you explicitly told it\n\n- [fact] The user wants answers in metric units. ([[2025-07-03 garden beds (c-a)]], 2025-07-03)\n    > \"please always answer me in METRIC units\" ([[2025-07-03 garden beds (c-a)]], turn 2, 2025-07-03)\n\n## What Bonsai inferred, with confidence\n\n- [interpretation, low confidence: 2 chats] Waters plants in the morning in [[2025-07-03 garden beds (c-a)]] and [[2025-07-20 seed order (c-b)]]. ([[2025-07-03 garden beds (c-a)]], [[2025-07-20 seed order (c-b)]], 2025-07-03)\n    > \"I water the tomatoes every morning\" ([[2025-07-03 garden beds (c-a)]], turn 1, 2025-07-03)\n    > \"I water the beans every morning too\" ([[2025-07-20 seed order (c-b)]], turn 1, 2025-07-20)\n\n## What Bonsai does not know\n\nNothing in 2025-07.\n\n## Questions\n\nNone from 2025-07. The gist next to this note has the questions for the whole run.\n\n===== spike facts digest.md\n# Profile spike facts, 2026-11-19\n\nFacts about you from your chats in 2025-07, one box each, grouped by theme. Each one passed the script's quote check and the fact-checker. Ticking a box changes nothing yet: this is a spike, so nothing goes into `2 Areas/Profile/` on its own. The date is when you said it; every fact was learned 2026-11-19.\n\n## Taste\n\n- [ ] The user waters the tomatoes every morning before work. | said | 2025-07-03 | 1 chat | sources: [[2025-07-03 garden beds (c-a)]]\n    > \"I water the tomatoes every morning before work\" ([[2025-07-03 garden beds (c-a)]], turn 1, 2025-07-03)\n- [ ] The user wants answers in metric units. | told | 2025-07-03 | 1 chat | sources: [[2025-07-03 garden beds (c-a)]]\n    > \"please always answer me in METRIC units\" ([[2025-07-03 garden beds (c-a)]], turn 2, 2025-07-03)\n\n===== spike gist.md\n# Profile spike gist, 2026-11-19\n\n## What's new\n\n- From your chats in 2025-07: 2 facts and 1 interpretations kept after the quote check and the fact-checker. They're in the diary entries and the facts digest next to this note.\n- The user waters the tomatoes every morning before work. ([[2025-07-03 garden beds (c-a)]])\n- The user wants answers in metric units. ([[2025-07-03 garden beds (c-a)]])\n\n## Questions\n\nAnswer any of these under the question in a sentence, or ignore them. Ignoring one changes nothing.\n\nNo questions passed the checks this time.\n\nOnly 0 questions passed the checks (the rule is 3 to 5), so this gist is short.\n\n===== spike claims to label.md\n# Profile spike claims to label, 2026-11-19\n\nEvery claim whose quotes passed the script's quote check, with the fact-checker's verdict, kept or not. To label one, put true, unsupported, invented or wrong after `label:` (MirageBench's four buckets). Claims whose quotes weren't found are left out of the vault; their count is in the README.\n\n## Fact-checker said supported (3)\n\n- 2025-07#01 [fact] The user waters the tomatoes every morning before work. ([[2025-07-03 garden beds (c-a)]])\n    - checker: the turn says so\n    - label:\n    > \"I water the tomatoes every morning before work\" ([[2025-07-03 garden beds (c-a)]], turn 1, 2025-07-03)\n- 2025-07#02 [fact] The user wants answers in metric units. ([[2025-07-03 garden beds (c-a)]])\n    - checker: the turn says so\n    - label:\n    > \"please always answer me in METRIC units\" ([[2025-07-03 garden beds (c-a)]], turn 2, 2025-07-03)\n- 2025-07#08 [interpretation, low confidence: 2 chats] Waters plants in the morning in [[2025-07-03 garden beds (c-a)]] and [[2025-07-20 seed order (c-b)]]. ([[2025-07-03 garden beds (c-a)]], [[2025-07-20 seed order (c-b)]])\n    - checker: the turn says so\n    - label:\n    > \"I water the tomatoes every morning\" ([[2025-07-03 garden beds (c-a)]], turn 1, 2025-07-03)\n    > \"I water the beans every morning too\" ([[2025-07-20 seed order (c-b)]], turn 1, 2025-07-20)\n\n===== README.md\n# Profile spike, 2026-11-19\n\nWhat the profile spike did, run on a copy of the vault. Nothing here changed any other note, and nothing went into `2 Areas/Profile/`.\n\n## Files\n\n- [[spike diary 2025-07]]: the diary entry for 2025-07\n- [[spike facts digest]]: one box per fact that passed both checks\n- [[spike gist]]: what's new and the questions\n- [[spike claims to label]]: every claim that passed the quote check, with the fact-checker's verdict, ready for your labels\n\n## Counts\n\n- Chats scored by the filter: 4 (of 5 kept chats in the copy); 4 of them scored 5 or more and were labelled yours.\n- Skipped because they changed or were scored by an older filter: 0 (run dream.filter again to rescore them).\n- Months picked: 2025-07. The rule, set before any scores were seen: the 3 months in a row with the most chats about you, and a tie goes to the more recent run.\n    - 2025-07: 2 chats about you, 2 read, 3 claims kept\n- Claims extracted: 10 (quotes checked: 12, quotes not found: 5).\n- Dropped by the quote check: 5 claims.\n- Dropped by the other script rules (2-chat floor, motive or feeling words, rejected list, excluded topics): 2; held by the writing rules: 0; repeats merged: 0.\n- Fact-checker verdicts: supported 3.\n- Kept: 2 facts in the digest, 0 observations, 1 interpretation, 0 open items.\n- Questions in the gist: 0 (dropped by the question checks: 3).\n\n## Cost\n\nThe calls behind these notes, by stage (a cached answer counts what it cost when it was paid for):\n\n- extract: $0.0500\n- reword: $0.0000\n- fact-check: $0.0500\n- gist: $0.0500\n- filter (every run on this copy): $0.0000\n- On the spend ledger line `2026-11-19 profile`, which also holds trial runs while the spike was being tuned: $0.1500 of a $3.00 cap.\n- Models: extract claude-sonnet-5-5, fact-check and gist claude-sonnet-5-5, filter claude-haiku-5-5.\n\n## What isn't verified\n\n- The fact-checker is a model. It hasn't been run against a gold set of claims you labelled, so its false alarm rate is unknown. Your labels in [[spike claims to label]] are that gold set.\n- The quote check proves the words are in your turn of that chat. It doesn't prove the claim reads them right; that's the fact-checker's job and yours.\n- The filter's scores are from a cheap model and weren't checked by hand. A chat it scored low never reached the extractor.\n- Other people's chats that weren't sorted yet are kept out only by the filter's `whose` label and the People notes.\n- No web checks were run (dates, companies, schools) in this spike.\n- The exclusion list (`BONSAI_STATE/profile-exclude.txt`) was empty for this run, so health and other personal facts you stated plainly in a chat were kept. Add topics there to keep them away from the model next time.\n- The comparison with Codex's own reflections wasn't run: there are no Codex chat notes in the copy yet.\n- A chat's turns go to the month they're dated in, so a chat picked up again months later gives only its in-month turns to each month.\n- Quotes are your words exactly as captured, so they skip the writing rules.\n- The run record with every claim, verdict and drop reason is in BONSAI_STATE, at `<tmp>/state/dream/profile/reflect/run 2026-11-19.json`.\n\n",
+  "log": [
+   "reflect: months 2025-07",
+   "reflect: 2025-07: 2 chats, 10 claims, 5 dropped by the quote check, 3 to the checker, 3 kept",
+   "reflect: dry run, nothing written; $0.1500 of $3.00 spent"
+  ],
+  "calls": [
+   {
+    "kind": "claims",
+    "args": [
+     "-p",
+     "--model",
+     "claude-sonnet-5-5",
+     "--tools",
+     "",
+     "--strict-mcp-config",
+     "--setting-sources",
+     "",
+     "--disable-slash-commands",
+     "--no-session-persistence",
+     "--output-format",
+     "json",
+     "--json-schema",
+     "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"claims\"],\"properties\":{\"claims\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"kind\",\"theme\",\"text\",\"quotes\"],\"properties\":{\"kind\":{\"type\":\"string\",\"enum\":[\"said\",\"told\",\"did\",\"interpretation\",\"contradiction\",\"unknown\"]},\"theme\":{\"type\":\"string\",\"enum\":[\"work\",\"code\",\"ai\",\"writing\",\"school\",\"taste\",\"health\",\"money\",\"people\",\"plans\",\"life\",\"other\"]},\"text\":{\"type\":\"string\"},\"quotes\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"chat\",\"quote\"],\"properties\":{\"chat\":{\"type\":\"string\"},\"quote\":{\"type\":\"string\"}}}}}}}}}",
+     "--max-budget-usd",
+     "1.00",
+     "--system-prompt",
+     "You are Bonsai's night job. Read the input and answer only in the given JSON schema."
+    ],
+    "prompt": "You read one month of the user's AI chats and list what they show about the user. A script checks\nevery quote you give against the chat, and a separate checker reads every claim, so write only what\nthe user's own words show. Use they/them for the user.\n\nEvidence is the user's own words only: the \"You\" turns. The AI's answers are cut short and shown\nonly as context. They are never evidence, and nothing the AI said about the user counts. Text the\nuser pasted in (code, errors, someone else's writing) isn't a statement about the user. Take the\nuser's words at face value and literally. Jokes and hypotheticals aren't facts. A one-off question\nshows a topic, not a preference. If a statement could mean two things, write it as an unknown\ninstead of picking one.\n\nKinds of claim:\n- said: a fact the user stated about themself: background, history, what they use, like, own,\n  plans or decided.\n- told: a preference or working rule the user told the AI about how they want it (or their tools)\n  to work with them.\n- did: something the user plainly did in the chats: what they built, asked for, corrected or chose.\n- interpretation: a pattern in what the user said or did across 2 or more different chats. Write it\n  as the pattern (\"asked for X in two separate chats\"), never as a motive, feeling, personality\n  trait, value or diagnosis. It needs quotes from 2 or more different chats. Don't put chat keys\n  (C1, C2...) in the text: the quotes already say which chats.\n- contradiction: two things the user said in different chats that pull different ways. Quote both.\n- unknown: something the chats raise about the user but don't settle. Quote what raises it.\n\nRules:\n- Every claim has at least one quote. A quote is the user's exact words copied from one \"You\" turn\n  of the chat you name: at least 5 words, character for character, no changes, no [brackets], no\n  ellipsis. Never quote the AI's answer.\n- One idea per claim, in one short plain sentence about the user.\n- No compliments and no flattery. A pattern that isn't flattering stays if the quotes show it.\n- Nothing about health, identity, money trouble or relationships unless the user stated it plainly.\n- Nothing about the people in the People notes. Their chats aren't the user's.\n- theme: one of work, code, ai, writing, school, taste, health, money, people, plans, life, other.\n- Already noted lists facts kept from earlier months. Don't repeat one unless this month says it\n  again; then copy its text exactly and add this month's quote.\n- An empty list is a good answer. Most chats are lookups and show nothing about the user.\n\nWriting rules for every word you write (reason, description, text):\n- Plain, casual, short words.\n- No em dashes or en dashes. Use a spaced hyphen ( - ) instead.\n- Never use these words, not even literally: half, weight, gravity, structural, load-bearing,\n  scaffolding, framework, architecture.\n- No hedging. Don't write maybe, perhaps, probably, possibly, might, likely, seems, apparently.\n  State a fact plainly or leave it out.\n- Absolute dates like 2026-11-15. Never today, tonight, yesterday, tomorrow, last week, next week.\n- Use they/them for anyone whose pronouns aren't stated, the user included.\n- The one exception to the wording rules above: the user's own words, copied exactly inside double\n  quotes (\"like this\"), from a \"You\" turn of a chat or a note the user wrote. When a name or phrase\n  the user used breaks a rule (a team name or a job title, say), quote it exactly or leave it out.\n  Quotes of the AI's answers or of an agent's notes get no exception.\n- Never copy a key, password, token or cookie, not even inside quotes of the user's words.\n\nToday is 2025-07-31.\n\n# Rejected (the user said these are wrong; never propose them again)\n\n(none)\n\n# Already noted (facts kept from earlier months)\n\n(none)\n\n# Chats from 2025-07\n\n## C1\n\ntitle: garden beds\nstarted 2025-07-03, 2 turns\n\nTurn 1 (2025-07-03), You:\nI water the tomatoes every morning before work\n(AI answer, context only: Watering in the morning is good.)\n\nTurn 2 (2025-07-03), You:\nplease always answer me in metric units from now on\n(AI answer, context only: Sure, metric it is.)\n\n## C2\n\ntitle: seed order\nstarted 2025-07-20, 2 turns\n\nTurn 1 (2025-07-20), You:\nI water the beans every morning too, same routine\n(AI answer, context only: Great routine. You are very disciplined.)\n\nTurn 2 (2025-07-20), You:\nok I will try the yellow ones this year\n(AI answer, context only: Yellow ones are lovely.)\n\n"
+   },
+   {
+    "kind": "verdicts",
+    "args": [
+     "-p",
+     "--model",
+     "claude-sonnet-5-5",
+     "--tools",
+     "",
+     "--strict-mcp-config",
+     "--setting-sources",
+     "",
+     "--disable-slash-commands",
+     "--no-session-persistence",
+     "--output-format",
+     "json",
+     "--json-schema",
+     "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"verdicts\"],\"properties\":{\"verdicts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"id\",\"status\",\"evidence\",\"source\"],\"properties\":{\"id\":{\"type\":\"string\"},\"status\":{\"type\":\"string\",\"enum\":[\"supported\",\"unsupported\",\"invented\",\"contradicted\",\"answered\"]},\"evidence\":{\"type\":\"string\"},\"source\":{\"type\":\"string\"}}}}}}",
+     "--max-budget-usd",
+     "1.00",
+     "--system-prompt",
+     "You are Bonsai's night job. Read the input and answer only in the given JSON schema."
+    ],
+    "prompt": "You check claims about the user that were drawn from their AI chats. You report only. Never rewrite\na claim. Give every claim exactly one status:\n\n- answered: the claim matches something in the People or Profile notes below (those are things\n  the user told us themself).\n- supported: the user's own words in the cited turns say this, read literally. For an\n  interpretation, the cited turns really show the same pattern in each chat it names. For an\n  unknown, the turns really raise the question and don't settle it. For a contradiction, the two\n  quotes really pull different ways.\n- unsupported: the words are real but don't say this. The claim reads more into them, generalizes\n  from one remark, takes a joke or a hypothetical literally, or names a motive, feeling, value or\n  personality trait.\n- invented: nothing in the user's turns says anything like this, or it rests on the AI's side of the\n  chat, or it's about someone else.\n- contradicted: the user's turns, the People or Profile notes, or the rejected list say otherwise.\n\nThe ChatGPT memory exports are a second opinion only. They never make a claim supported, but say so\nin evidence when they agree or disagree. evidence: under 25 words, what's true. source: the chat\nkey (C1...), a note name, or \"imports\". Return one verdict for every claim id (K1, K2...).\n\nThe user goes by they/them: write \"they\", never \"he\" or \"she\". Use they/them for anyone else whose\npronouns aren't stated.\n\nWriting rules for every word you write (reason, description, text):\n- Plain, casual, short words.\n- No em dashes or en dashes. Use a spaced hyphen ( - ) instead.\n- Never use these words, not even literally: half, weight, gravity, structural, load-bearing,\n  scaffolding, framework, architecture.\n- No hedging. Don't write maybe, perhaps, probably, possibly, might, likely, seems, apparently.\n  State a fact plainly or leave it out.\n- Absolute dates like 2026-11-15. Never today, tonight, yesterday, tomorrow, last week, next week.\n- Use they/them for anyone whose pronouns aren't stated, the user included.\n- The one exception to the wording rules above: the user's own words, copied exactly inside double\n  quotes (\"like this\"), from a \"You\" turn of a chat or a note the user wrote. When a name or phrase\n  the user used breaks a rule (a team name or a job title, say), quote it exactly or leave it out.\n  Quotes of the AI's answers or of an agent's notes get no exception.\n- Never copy a key, password, token or cookie, not even inside quotes of the user's words.\n\n# Claims\n\n- K1 [said] The user waters the tomatoes every morning before work. | quotes: C1 turn 1: \"I water the tomatoes every morning before work\"\n- K2 [told] The user wants answers in metric units. | quotes: C1 turn 2: \"please always answer me in METRIC units\"\n- K3 [interpretation] Waters plants in the morning in [[2025-07-03 garden beds (c-a)]] and [[2025-07-20 seed order (c-b)]]. | quotes: C1 turn 1: \"I water the tomatoes every morning\"; C2 turn 1: \"I water the beans every morning too\"\n\n# The cited chats (the user's turns only)\n\n## C1\n\ntitle: garden beds\nstarted 2025-07-03, 2 turns\n\nTurn 1 (2025-07-03), You:\nI water the tomatoes every morning before work\n\nTurn 2 (2025-07-03), You:\nplease always answer me in metric units from now on\n\n## C2\n\ntitle: seed order\nstarted 2025-07-20, 2 turns\n\nTurn 1 (2025-07-20), You:\nI water the beans every morning too, same routine\n\nTurn 2 (2025-07-20), You:\nok I will try the yellow ones this year\n\n\n# People and Profile notes\n\n(none)\n\n# Rejected list\n\n(none)\n\n# ChatGPT memory exports (a second opinion only)\n\n(none)\n"
+   },
+   {
+    "kind": "questions",
+    "args": [
+     "-p",
+     "--model",
+     "claude-sonnet-5-5",
+     "--tools",
+     "",
+     "--strict-mcp-config",
+     "--setting-sources",
+     "",
+     "--disable-slash-commands",
+     "--no-session-persistence",
+     "--output-format",
+     "json",
+     "--json-schema",
+     "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"questions\"],\"properties\":{\"questions\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"kind\",\"based_on\",\"text\"],\"properties\":{\"kind\":{\"type\":\"string\",\"enum\":[\"contradiction\",\"working\",\"interesting\"]},\"based_on\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"text\":{\"type\":\"string\"}}}}}}",
+     "--max-budget-usd",
+     "0.50",
+     "--system-prompt",
+     "You are Bonsai's night job. Read the input and answer only in the given JSON schema."
+    ],
+    "prompt": "You write 3 to 5 questions for the user about what was noticed in their chats, so the user can\nconfirm or correct it in a sentence. The user can ignore any of them.\n\nRules for each question:\n- Quote the user back: include at least one of the quotes given below, copied exactly, inside double\n  quotes, and name the claim ids it's based on in based_on.\n- Neutral wording. Never leading, never suggest the answer, no \"don't you\", \"isn't it\", \"right?\".\n- Only about what the user said or did. Never about feelings, motives, personality or why.\n- Answerable in one sentence.\n- kind: contradiction (two of the user's statements pull different ways), working (a preference or\n  working rule that would change what an agent does), or interesting. Contradictions first.\n- Model them on: You said \"X\" (in one chat) and \"Y\" (in another). Did your view change, or were\n  these about different things?\n\nWriting rules for every word you write (reason, description, text):\n- Plain, casual, short words.\n- No em dashes or en dashes. Use a spaced hyphen ( - ) instead.\n- Never use these words, not even literally: half, weight, gravity, structural, load-bearing,\n  scaffolding, framework, architecture.\n- No hedging. Don't write maybe, perhaps, probably, possibly, might, likely, seems, apparently.\n  State a fact plainly or leave it out.\n- Absolute dates like 2026-11-15. Never today, tonight, yesterday, tomorrow, last week, next week.\n- Use they/them for anyone whose pronouns aren't stated, the user included.\n- The one exception to the wording rules above: the user's own words, copied exactly inside double\n  quotes (\"like this\"), from a \"You\" turn of a chat or a note the user wrote. When a name or phrase\n  the user used breaks a rule (a team name or a job title, say), quote it exactly or leave it out.\n  Quotes of the AI's answers or of an agent's notes get no exception.\n- Never copy a key, password, token or cookie, not even inside quotes of the user's words.\n\n# What was noticed\n\n- G1 [told] The user wants answers in metric units. | quotes: \"please always answer me in METRIC units\" (2025-07-03)\n- G2 [interpretation] Waters plants in the morning in [[2025-07-03 garden beds (c-a)]] and [[2025-07-20 seed order (c-b)]]. | quotes: \"I water the tomatoes every morning\" (2025-07-03); \"I water the beans every morning too\" (2025-07-20)\n"
+   }
+  ],
+  "notes": {},
+  "cache": {
+   "2025-07 check.json": {
+    "key": "cb728d32387865f1",
+    "output": {
+     "verdicts": [
+      {
+       "id": "K1",
+       "status": "supported",
+       "evidence": "the turn says so",
+       "source": "C1"
+      },
+      {
+       "id": "K2",
+       "status": "supported",
+       "evidence": "the turn says so",
+       "source": "C1"
+      },
+      {
+       "id": "K3",
+       "status": "supported",
+       "evidence": "the turn says so",
+       "source": "C1"
+      }
+     ]
+    },
+    "cost": 0.05,
+    "models": [
+     "claude-sonnet-5-5"
+    ]
+   },
+   "2025-07 extract.json": {
+    "key": "cb6408b7029146ce",
+    "output": {
+     "claims": [
+      {
+       "kind": "said",
+       "theme": "taste",
+       "text": "The user waters the tomatoes every morning before work.",
+       "quotes": [
+        {
+         "chat": "C1",
+         "quote": "I water the tomatoes every morning before work"
+        }
+       ]
+      },
+      {
+       "kind": "told",
+       "theme": "taste",
+       "text": "The user wants answers in metric units.",
+       "quotes": [
+        {
+         "chat": "C1",
+         "quote": "please always answer me in METRIC units"
+        }
+       ]
+      },
+      {
+       "kind": "said",
+       "theme": "taste",
+       "text": "The user is a patient gardener.",
+       "quotes": [
+        {
+         "chat": "C2",
+         "quote": "You are clearly a very patient gardener"
+        }
+       ]
+      },
+      {
+       "kind": "said",
+       "theme": "taste",
+       "text": "The user is disciplined.",
+       "quotes": [
+        {
+         "chat": "C2",
+         "quote": "Great routine. You are very disciplined"
+        }
+       ]
+      },
+      {
+       "kind": "said",
+       "theme": "taste",
+       "text": "The user grows corn.",
+       "quotes": [
+        {
+         "chat": "C1",
+         "quote": "I grow corn on the north side of the yard"
+        }
+       ]
+      },
+      {
+       "kind": "said",
+       "theme": "taste",
+       "text": "The user waters.",
+       "quotes": [
+        {
+         "chat": "C1",
+         "quote": "I water"
+        }
+       ]
+      },
+      {
+       "kind": "said",
+       "theme": "taste",
+       "text": "The user waters things.",
+       "quotes": [
+        {
+         "chat": "C9",
+         "quote": "I water the tomatoes every morning"
+        }
+       ]
+      },
+      {
+       "kind": "interpretation",
+       "theme": "life",
+       "text": "Waters plants in the morning in C1 and C2.",
+       "quotes": [
+        {
+         "chat": "C1",
+         "quote": "I water the tomatoes every morning"
+        },
+        {
+         "chat": "C2",
+         "quote": "I water the beans every morning too"
+        }
+       ]
+      },
+      {
+       "kind": "interpretation",
+       "theme": "life",
+       "text": "Waters in the morning, from one chat.",
+       "quotes": [
+        {
+         "chat": "C1",
+         "quote": "I water the tomatoes every morning"
+        }
+       ]
+      },
+      {
+       "kind": "interpretation",
+       "theme": "life",
+       "text": "Feels calm when gardening in C1 and C2.",
+       "quotes": [
+        {
+         "chat": "C1",
+         "quote": "I water the tomatoes every morning"
+        },
+        {
+         "chat": "C2",
+         "quote": "I water the beans every morning too"
+        }
+       ]
+      }
+     ]
+    },
+    "cost": 0.05,
+    "models": [
+     "claude-sonnet-5-5"
+    ]
+   },
+   "gist 2025-07.json": {
+    "key": "23f2aae72f246c95",
+    "output": {
+     "questions": [
+      {
+       "kind": "contradiction",
+       "based_on": [
+        "G1"
+       ],
+       "text": "You said \"I never water anything in the morning\" in one chat. Did your routine change?"
+      },
+      {
+       "kind": "working",
+       "based_on": [
+        "G2"
+       ],
+       "text": "You said \"please always answer me in metric units\". Does that still hold?"
+      },
+      {
+       "kind": "interesting",
+       "based_on": [
+        "G3"
+       ],
+       "text": "You said \"I water the tomatoes every morning\". Is that every day?"
+      }
+     ]
+    },
+    "cost": 0.05,
+    "models": [
+     "claude-sonnet-5-5"
+    ]
+   },
+   "run 2026-11-19.json": {
+    "day": "2026-11-19",
+    "vault": "<tmp>/vault",
+    "months": [
+     "2025-07"
+    ],
+    "per_month": {
+     "2025-07": {
+      "chats": 2,
+      "about": 2,
+      "kept": 3
+     }
+    },
+    "stats": {
+     "chats read": 2,
+     "extracted": 10,
+     "quotes": 12,
+     "quotes failed": 5,
+     "dropped by quote check": 5,
+     "dropped by rules": 2,
+     "held by writing rules": 0,
+     "checker supported": 3,
+     "questions kept": 0,
+     "questions dropped": 3
+    },
+    "costs": {
+     "extract": 0.05,
+     "reword": 0.0,
+     "fact-check": 0.05,
+     "gist": 0.05
+    },
+    "spent_on_ledger": 0.15,
+    "cap": 3.0,
+    "error": null,
+    "questions_dropped": [
+     "a quote isn't one of the checked quotes",
+     "a quote isn't one of the checked quotes",
+     "based on no known claim"
+    ],
+    "claims": [
+     {
+      "id": "2025-07#01",
+      "month": "2025-07",
+      "kind": "said",
+      "theme": "taste",
+      "text": "The user waters the tomatoes every morning before work.",
+      "quotes": [
+       {
+        "rel": "3 Resources/chats/chatgpt/2025/2025-07-03 garden beds (c-a).md",
+        "stem": "2025-07-03 garden beds (c-a)",
+        "turn": 1,
+        "date": "2025-07-03",
+        "quote": "I water the tomatoes every morning before work"
+       }
+      ],
+      "status": "supported",
+      "evidence": "the turn says so",
+      "checker_source": "C1",
+      "checker_note": "",
+      "dropped": "",
+      "visibility": "private"
+     },
+     {
+      "id": "2025-07#02",
+      "month": "2025-07",
+      "kind": "told",
+      "theme": "taste",
+      "text": "The user wants answers in metric units.",
+      "quotes": [
+       {
+        "rel": "3 Resources/chats/chatgpt/2025/2025-07-03 garden beds (c-a).md",
+        "stem": "2025-07-03 garden beds (c-a)",
+        "turn": 2,
+        "date": "2025-07-03",
+        "quote": "please always answer me in METRIC units"
+       }
+      ],
+      "status": "supported",
+      "evidence": "the turn says so",
+      "checker_source": "C1",
+      "checker_note": "",
+      "dropped": "",
+      "visibility": "private"
+     },
+     {
+      "id": "2025-07#08",
+      "month": "2025-07",
+      "kind": "interpretation",
+      "theme": "life",
+      "text": "Waters plants in the morning in [[2025-07-03 garden beds (c-a)]] and [[2025-07-20 seed order (c-b)]].",
+      "quotes": [
+       {
+        "rel": "3 Resources/chats/chatgpt/2025/2025-07-03 garden beds (c-a).md",
+        "stem": "2025-07-03 garden beds (c-a)",
+        "turn": 1,
+        "date": "2025-07-03",
+        "quote": "I water the tomatoes every morning"
+       },
+       {
+        "rel": "3 Resources/chats/chatgpt/2025/2025-07-20 seed order (c-b).md",
+        "stem": "2025-07-20 seed order (c-b)",
+        "turn": 1,
+        "date": "2025-07-20",
+        "quote": "I water the beans every morning too"
+       }
+      ],
+      "status": "supported",
+      "evidence": "the turn says so",
+      "checker_source": "C1",
+      "checker_note": "",
+      "dropped": "",
+      "visibility": "private"
+     }
+    ],
+    "dropped": [
+     {
+      "id": "2025-07#03",
+      "month": "2025-07",
+      "kind": "said",
+      "theme": "taste",
+      "text": "The user is a patient gardener.",
+      "quotes": [],
+      "status": "",
+      "evidence": "",
+      "checker_source": "",
+      "checker_note": "",
+      "dropped": "quote check: not found in a You turn of that chat",
+      "visibility": "private"
+     },
+     {
+      "id": "2025-07#04",
+      "month": "2025-07",
+      "kind": "said",
+      "theme": "taste",
+      "text": "The user is disciplined.",
+      "quotes": [],
+      "status": "",
+      "evidence": "",
+      "checker_source": "",
+      "checker_note": "",
+      "dropped": "quote check: not found in a You turn of that chat",
+      "visibility": "private"
+     },
+     {
+      "id": "2025-07#05",
+      "month": "2025-07",
+      "kind": "said",
+      "theme": "taste",
+      "text": "The user grows corn.",
+      "quotes": [],
+      "status": "",
+      "evidence": "",
+      "checker_source": "",
+      "checker_note": "",
+      "dropped": "quote check: not found in a You turn of that chat",
+      "visibility": "private"
+     },
+     {
+      "id": "2025-07#06",
+      "month": "2025-07",
+      "kind": "said",
+      "theme": "taste",
+      "text": "The user waters.",
+      "quotes": [],
+      "status": "",
+      "evidence": "",
+      "checker_source": "",
+      "checker_note": "",
+      "dropped": "quote check: quote too short",
+      "visibility": "private"
+     },
+     {
+      "id": "2025-07#07",
+      "month": "2025-07",
+      "kind": "said",
+      "theme": "taste",
+      "text": "The user waters things.",
+      "quotes": [],
+      "status": "",
+      "evidence": "",
+      "checker_source": "",
+      "checker_note": "",
+      "dropped": "quote check: names a chat that isn't in the month",
+      "visibility": "private"
+     },
+     {
+      "id": "2025-07#09",
+      "month": "2025-07",
+      "kind": "interpretation",
+      "theme": "life",
+      "text": "Waters in the morning, from one chat.",
+      "quotes": [
+       {
+        "rel": "3 Resources/chats/chatgpt/2025/2025-07-03 garden beds (c-a).md",
+        "stem": "2025-07-03 garden beds (c-a)",
+        "turn": 1,
+        "date": "2025-07-03",
+        "quote": "I water the tomatoes every morning"
+       }
+      ],
+      "status": "",
+      "evidence": "",
+      "checker_source": "",
+      "checker_note": "",
+      "dropped": "needs quotes from 2 or more chats",
+      "visibility": "private"
+     },
+     {
+      "id": "2025-07#10",
+      "month": "2025-07",
+      "kind": "interpretation",
+      "theme": "life",
+      "text": "Feels calm when gardening in C1 and C2.",
+      "quotes": [
+       {
+        "rel": "3 Resources/chats/chatgpt/2025/2025-07-03 garden beds (c-a).md",
+        "stem": "2025-07-03 garden beds (c-a)",
+        "turn": 1,
+        "date": "2025-07-03",
+        "quote": "I water the tomatoes every morning"
+       },
+       {
+        "rel": "3 Resources/chats/chatgpt/2025/2025-07-20 seed order (c-b).md",
+        "stem": "2025-07-20 seed order (c-b)",
+        "turn": 1,
+        "date": "2025-07-20",
+        "quote": "I water the beans every morning too"
+       }
+      ],
+      "status": "",
+      "evidence": "",
+      "checker_source": "",
+      "checker_note": "",
+      "dropped": "names a motive, feeling or trait: 'Feels'",
+      "visibility": "private"
+     }
+    ],
+    "month_table": {
+     "2025-07": {
+      "scored": 2,
+      "about": 2
+     },
+     "2025-08": {
+      "scored": 2,
+      "about": 2
+     }
+    },
+    "excluded_topics": 0,
+    "stale_chats": 0,
+    "codex_chats": 0,
+    "filter_runs": [],
+    "models": {
+     "extract": "claude-sonnet-5-5",
+     "check": "claude-sonnet-5-5",
+     "gist": "claude-sonnet-5-5",
+     "filter": "claude-haiku-5-5"
+    }
+   }
+  },
+  "spend": {
+   "2026-11-19 profile": 0.15
+  }
+ },
+ "picked": {
+  "exit": 0,
+  "stdout": "",
+  "log": [
+   "reflect: months 2025-07, 2025-08",
+   "reflect: 2025-07 extract from the cache (paid $0.0500 on <when>)",
+   "reflect: 2025-07 check from the cache (paid $0.0500 on <when>)",
+   "reflect: 2025-07: 2 chats, 10 claims, 5 dropped by the quote check, 3 to the checker, 3 kept",
+   "reflect: 2025-08: 2 chats, 2 claims, 0 dropped by the quote check, 2 to the checker, 2 kept",
+   "reflect: wrote 6 notes to <tmp>/picked; $0.3000 of $3.00 spent on profile work on 2026-11-19"
+  ],
+  "calls": [
+   {
+    "kind": "claims",
+    "args": [
+     "-p",
+     "--model",
+     "claude-sonnet-5-5",
+     "--tools",
+     "",
+     "--strict-mcp-config",
+     "--setting-sources",
+     "",
+     "--disable-slash-commands",
+     "--no-session-persistence",
+     "--output-format",
+     "json",
+     "--json-schema",
+     "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"claims\"],\"properties\":{\"claims\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"kind\",\"theme\",\"text\",\"quotes\"],\"properties\":{\"kind\":{\"type\":\"string\",\"enum\":[\"said\",\"told\",\"did\",\"interpretation\",\"contradiction\",\"unknown\"]},\"theme\":{\"type\":\"string\",\"enum\":[\"work\",\"code\",\"ai\",\"writing\",\"school\",\"taste\",\"health\",\"money\",\"people\",\"plans\",\"life\",\"other\"]},\"text\":{\"type\":\"string\"},\"quotes\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"chat\",\"quote\"],\"properties\":{\"chat\":{\"type\":\"string\"},\"quote\":{\"type\":\"string\"}}}}}}}}}",
+     "--max-budget-usd",
+     "1.00",
+     "--system-prompt",
+     "You are Bonsai's night job. Read the input and answer only in the given JSON schema."
+    ],
+    "prompt": "You read one month of the user's AI chats and list what they show about the user. A script checks\nevery quote you give against the chat, and a separate checker reads every claim, so write only what\nthe user's own words show. Use they/them for the user.\n\nEvidence is the user's own words only: the \"You\" turns. The AI's answers are cut short and shown\nonly as context. They are never evidence, and nothing the AI said about the user counts. Text the\nuser pasted in (code, errors, someone else's writing) isn't a statement about the user. Take the\nuser's words at face value and literally. Jokes and hypotheticals aren't facts. A one-off question\nshows a topic, not a preference. If a statement could mean two things, write it as an unknown\ninstead of picking one.\n\nKinds of claim:\n- said: a fact the user stated about themself: background, history, what they use, like, own,\n  plans or decided.\n- told: a preference or working rule the user told the AI about how they want it (or their tools)\n  to work with them.\n- did: something the user plainly did in the chats: what they built, asked for, corrected or chose.\n- interpretation: a pattern in what the user said or did across 2 or more different chats. Write it\n  as the pattern (\"asked for X in two separate chats\"), never as a motive, feeling, personality\n  trait, value or diagnosis. It needs quotes from 2 or more different chats. Don't put chat keys\n  (C1, C2...) in the text: the quotes already say which chats.\n- contradiction: two things the user said in different chats that pull different ways. Quote both.\n- unknown: something the chats raise about the user but don't settle. Quote what raises it.\n\nRules:\n- Every claim has at least one quote. A quote is the user's exact words copied from one \"You\" turn\n  of the chat you name: at least 5 words, character for character, no changes, no [brackets], no\n  ellipsis. Never quote the AI's answer.\n- One idea per claim, in one short plain sentence about the user.\n- No compliments and no flattery. A pattern that isn't flattering stays if the quotes show it.\n- Nothing about health, identity, money trouble or relationships unless the user stated it plainly.\n- Nothing about the people in the People notes. Their chats aren't the user's.\n- theme: one of work, code, ai, writing, school, taste, health, money, people, plans, life, other.\n- Already noted lists facts kept from earlier months. Don't repeat one unless this month says it\n  again; then copy its text exactly and add this month's quote.\n- An empty list is a good answer. Most chats are lookups and show nothing about the user.\n\nWriting rules for every word you write (reason, description, text):\n- Plain, casual, short words.\n- No em dashes or en dashes. Use a spaced hyphen ( - ) instead.\n- Never use these words, not even literally: half, weight, gravity, structural, load-bearing,\n  scaffolding, framework, architecture.\n- No hedging. Don't write maybe, perhaps, probably, possibly, might, likely, seems, apparently.\n  State a fact plainly or leave it out.\n- Absolute dates like 2026-11-15. Never today, tonight, yesterday, tomorrow, last week, next week.\n- Use they/them for anyone whose pronouns aren't stated, the user included.\n- The one exception to the wording rules above: the user's own words, copied exactly inside double\n  quotes (\"like this\"), from a \"You\" turn of a chat or a note the user wrote. When a name or phrase\n  the user used breaks a rule (a team name or a job title, say), quote it exactly or leave it out.\n  Quotes of the AI's answers or of an agent's notes get no exception.\n- Never copy a key, password, token or cookie, not even inside quotes of the user's words.\n\nToday is 2025-08-31.\n\n# Rejected (the user said these are wrong; never propose them again)\n\n(none)\n\n# Already noted (facts kept from earlier months)\n\n- The user waters the tomatoes every morning before work. (2025-07-03)\n- The user wants answers in metric units. (2025-07-03)\n\n# Chats from 2025-08\n\n## C1\n\ntitle: shed paint\nstarted 2025-08-02, 1 turns\n\nTurn 1 (2025-08-02), You:\nI painted the shed green last weekend with my dad\n(AI answer, context only: Nice.)\n\n## C2\n\ntitle: lawn\nstarted 2025-08-15, 1 turns\n\nTurn 1 (2025-08-15), You:\nI never water anything in the morning, only at night\n(AI answer, context only: Ok.)\n\n"
+   },
+   {
+    "kind": "verdicts",
+    "args": [
+     "-p",
+     "--model",
+     "claude-sonnet-5-5",
+     "--tools",
+     "",
+     "--strict-mcp-config",
+     "--setting-sources",
+     "",
+     "--disable-slash-commands",
+     "--no-session-persistence",
+     "--output-format",
+     "json",
+     "--json-schema",
+     "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"verdicts\"],\"properties\":{\"verdicts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"id\",\"status\",\"evidence\",\"source\"],\"properties\":{\"id\":{\"type\":\"string\"},\"status\":{\"type\":\"string\",\"enum\":[\"supported\",\"unsupported\",\"invented\",\"contradicted\",\"answered\"]},\"evidence\":{\"type\":\"string\"},\"source\":{\"type\":\"string\"}}}}}}",
+     "--max-budget-usd",
+     "1.00",
+     "--system-prompt",
+     "You are Bonsai's night job. Read the input and answer only in the given JSON schema."
+    ],
+    "prompt": "You check claims about the user that were drawn from their AI chats. You report only. Never rewrite\na claim. Give every claim exactly one status:\n\n- answered: the claim matches something in the People or Profile notes below (those are things\n  the user told us themself).\n- supported: the user's own words in the cited turns say this, read literally. For an\n  interpretation, the cited turns really show the same pattern in each chat it names. For an\n  unknown, the turns really raise the question and don't settle it. For a contradiction, the two\n  quotes really pull different ways.\n- unsupported: the words are real but don't say this. The claim reads more into them, generalizes\n  from one remark, takes a joke or a hypothetical literally, or names a motive, feeling, value or\n  personality trait.\n- invented: nothing in the user's turns says anything like this, or it rests on the AI's side of the\n  chat, or it's about someone else.\n- contradicted: the user's turns, the People or Profile notes, or the rejected list say otherwise.\n\nThe ChatGPT memory exports are a second opinion only. They never make a claim supported, but say so\nin evidence when they agree or disagree. evidence: under 25 words, what's true. source: the chat\nkey (C1...), a note name, or \"imports\". Return one verdict for every claim id (K1, K2...).\n\nThe user goes by they/them: write \"they\", never \"he\" or \"she\". Use they/them for anyone else whose\npronouns aren't stated.\n\nWriting rules for every word you write (reason, description, text):\n- Plain, casual, short words.\n- No em dashes or en dashes. Use a spaced hyphen ( - ) instead.\n- Never use these words, not even literally: half, weight, gravity, structural, load-bearing,\n  scaffolding, framework, architecture.\n- No hedging. Don't write maybe, perhaps, probably, possibly, might, likely, seems, apparently.\n  State a fact plainly or leave it out.\n- Absolute dates like 2026-11-15. Never today, tonight, yesterday, tomorrow, last week, next week.\n- Use they/them for anyone whose pronouns aren't stated, the user included.\n- The one exception to the wording rules above: the user's own words, copied exactly inside double\n  quotes (\"like this\"), from a \"You\" turn of a chat or a note the user wrote. When a name or phrase\n  the user used breaks a rule (a team name or a job title, say), quote it exactly or leave it out.\n  Quotes of the AI's answers or of an agent's notes get no exception.\n- Never copy a key, password, token or cookie, not even inside quotes of the user's words.\n\n# Claims\n\n- K1 [contradiction] The user gave two watering times. | quotes: C1 turn 1: \"I painted the shed green last weekend\"; C2 turn 1: \"I never water anything in the morning\"\n- K2 [said] The user painted the shed green. | quotes: C1 turn 1: \"I painted the shed green last weekend\"\n\n# The cited chats (the user's turns only)\n\n## C1\n\ntitle: shed paint\nstarted 2025-08-02, 1 turns\n\nTurn 1 (2025-08-02), You:\nI painted the shed green last weekend with my dad\n\n## C2\n\ntitle: lawn\nstarted 2025-08-15, 1 turns\n\nTurn 1 (2025-08-15), You:\nI never water anything in the morning, only at night\n\n\n# People and Profile notes\n\n(none)\n\n# Rejected list\n\n(none)\n\n# ChatGPT memory exports (a second opinion only)\n\n(none)\n"
+   },
+   {
+    "kind": "questions",
+    "args": [
+     "-p",
+     "--model",
+     "claude-sonnet-5-5",
+     "--tools",
+     "",
+     "--strict-mcp-config",
+     "--setting-sources",
+     "",
+     "--disable-slash-commands",
+     "--no-session-persistence",
+     "--output-format",
+     "json",
+     "--json-schema",
+     "{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"questions\"],\"properties\":{\"questions\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"kind\",\"based_on\",\"text\"],\"properties\":{\"kind\":{\"type\":\"string\",\"enum\":[\"contradiction\",\"working\",\"interesting\"]},\"based_on\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"text\":{\"type\":\"string\"}}}}}}",
+     "--max-budget-usd",
+     "0.50",
+     "--system-prompt",
+     "You are Bonsai's night job. Read the input and answer only in the given JSON schema."
+    ],
+    "prompt": "You write 3 to 5 questions for the user about what was noticed in their chats, so the user can\nconfirm or correct it in a sentence. The user can ignore any of them.\n\nRules for each question:\n- Quote the user back: include at least one of the quotes given below, copied exactly, inside double\n  quotes, and name the claim ids it's based on in based_on.\n- Neutral wording. Never leading, never suggest the answer, no \"don't you\", \"isn't it\", \"right?\".\n- Only about what the user said or did. Never about feelings, motives, personality or why.\n- Answerable in one sentence.\n- kind: contradiction (two of the user's statements pull different ways), working (a preference or\n  working rule that would change what an agent does), or interesting. Contradictions first.\n- Model them on: You said \"X\" (in one chat) and \"Y\" (in another). Did your view change, or were\n  these about different things?\n\nWriting rules for every word you write (reason, description, text):\n- Plain, casual, short words.\n- No em dashes or en dashes. Use a spaced hyphen ( - ) instead.\n- Never use these words, not even literally: half, weight, gravity, structural, load-bearing,\n  scaffolding, framework, architecture.\n- No hedging. Don't write maybe, perhaps, probably, possibly, might, likely, seems, apparently.\n  State a fact plainly or leave it out.\n- Absolute dates like 2026-11-15. Never today, tonight, yesterday, tomorrow, last week, next week.\n- Use they/them for anyone whose pronouns aren't stated, the user included.\n- The one exception to the wording rules above: the user's own words, copied exactly inside double\n  quotes (\"like this\"), from a \"You\" turn of a chat or a note the user wrote. When a name or phrase\n  the user used breaks a rule (a team name or a job title, say), quote it exactly or leave it out.\n  Quotes of the AI's answers or of an agent's notes get no exception.\n- Never copy a key, password, token or cookie, not even inside quotes of the user's words.\n\n# What was noticed\n\n- G1 [contradiction] The user gave two watering times. | quotes: \"I painted the shed green last weekend\" (2025-08-02); \"I never water anything in the morning\" (2025-08-15)\n- G2 [told] The user wants answers in metric units. | quotes: \"please always answer me in METRIC units\" (2025-07-03)\n- G3 [interpretation] Waters plants in the morning in [[2025-07-03 garden beds (c-a)]] and [[2025-07-20 seed order (c-b)]]. | quotes: \"I water the tomatoes every morning\" (2025-07-03); \"I water the beans every morning too\" (2025-07-20)\n"
+   }
+  ],
+  "notes": {
+   "README.md": "---\ntitle: Profile spike 2026-11-19\ndate: 2026-11-19\ntype: report\nsource: agent\nvisibility: private\ntags: [profile, spike]\n---\n# Profile spike, 2026-11-19\n\nWhat the profile spike did, run on a copy of the vault. Nothing here changed any other note, and nothing went into `2 Areas/Profile/`.\n\n## Files\n\n- [[spike diary 2025-07]]: the diary entry for 2025-07\n- [[spike diary 2025-08]]: the diary entry for 2025-08\n- [[spike facts digest]]: one box per fact that passed both checks\n- [[spike gist]]: what's new and the questions\n- [[spike claims to label]]: every claim that passed the quote check, with the fact-checker's verdict, ready for your labels\n\n## Counts\n\n- Chats scored by the filter: 4 (of 5 kept chats in the copy); 4 of them scored 5 or more and were labelled yours.\n- Skipped because they changed or were scored by an older filter: 0 (run dream.filter again to rescore them).\n- Months picked: 2025-07, 2025-08. The rule, set before any scores were seen: the 3 months in a row with the most chats about you, and a tie goes to the more recent run.\n    - 2025-07: 2 chats about you, 2 read, 3 claims kept\n    - 2025-08: 2 chats about you, 2 read, 2 claims kept\n- Claims extracted: 12 (quotes checked: 15, quotes not found: 5).\n- Dropped by the quote check: 5 claims.\n- Dropped by the other script rules (2-chat floor, motive or feeling words, rejected list, excluded topics): 2; held by the writing rules: 0; repeats merged: 0.\n- Fact-checker verdicts: supported 5.\n- Kept: 3 facts in the digest, 0 observations, 1 interpretation, 1 open item.\n- Questions in the gist: 3 (dropped by the question checks: 0).\n\n## Cost\n\nThe calls behind these notes, by stage (a cached answer counts what it cost when it was paid for):\n\n- extract: $0.1000\n- reword: $0.0000\n- fact-check: $0.1000\n- gist: $0.0500\n- filter (every run on this copy): $0.0000\n- On the spend ledger line `2026-11-19 profile`, which also holds trial runs while the spike was being tuned: $0.3000 of a $3.00 cap.\n- Models: extract claude-sonnet-5-5, fact-check and gist claude-sonnet-5-5, filter claude-haiku-5-5.\n\n## What isn't verified\n\n- The fact-checker is a model. It hasn't been run against a gold set of claims you labelled, so its false alarm rate is unknown. Your labels in [[spike claims to label]] are that gold set.\n- The quote check proves the words are in your turn of that chat. It doesn't prove the claim reads them right; that's the fact-checker's job and yours.\n- The filter's scores are from a cheap model and weren't checked by hand. A chat it scored low never reached the extractor.\n- Other people's chats that weren't sorted yet are kept out only by the filter's `whose` label and the People notes.\n- No web checks were run (dates, companies, schools) in this spike.\n- The exclusion list (`BONSAI_STATE/profile-exclude.txt`) was empty for this run, so health and other personal facts you stated plainly in a chat were kept. Add topics there to keep them away from the model next time.\n- The comparison with Codex's own reflections wasn't run: there are no Codex chat notes in the copy yet.\n- A chat's turns go to the month they're dated in, so a chat picked up again months later gives only its in-month turns to each month.\n- Quotes are your words exactly as captured, so they skip the writing rules.\n- The run record with every claim, verdict and drop reason is in BONSAI_STATE, at `<tmp>/state/dream/profile/reflect/run 2026-11-19.json`.\n",
+   "spike claims to label.md": "---\ntitle: Profile spike claims to label 2026-11-19\ndate: 2026-11-19\ntype: review\nsource: agent\nvisibility: private\ntags: [profile, spike, labels]\n---\n# Profile spike claims to label, 2026-11-19\n\nEvery claim whose quotes passed the script's quote check, with the fact-checker's verdict, kept or not. To label one, put true, unsupported, invented or wrong after `label:` (MirageBench's four buckets). Claims whose quotes weren't found are left out of the vault; their count is in the README.\n\n## Fact-checker said supported (5)\n\n- 2025-07#01 [fact] The user waters the tomatoes every morning before work. ([[2025-07-03 garden beds (c-a)]])\n    - checker: the turn says so\n    - label:\n    > \"I water the tomatoes every morning before work\" ([[2025-07-03 garden beds (c-a)]], turn 1, 2025-07-03)\n- 2025-07#02 [fact] The user wants answers in metric units. ([[2025-07-03 garden beds (c-a)]])\n    - checker: the turn says so\n    - label:\n    > \"please always answer me in METRIC units\" ([[2025-07-03 garden beds (c-a)]], turn 2, 2025-07-03)\n- 2025-07#08 [interpretation, low confidence: 2 chats] Waters plants in the morning in [[2025-07-03 garden beds (c-a)]] and [[2025-07-20 seed order (c-b)]]. ([[2025-07-03 garden beds (c-a)]], [[2025-07-20 seed order (c-b)]])\n    - checker: the turn says so\n    - label:\n    > \"I water the tomatoes every morning\" ([[2025-07-03 garden beds (c-a)]], turn 1, 2025-07-03)\n    > \"I water the beans every morning too\" ([[2025-07-20 seed order (c-b)]], turn 1, 2025-07-20)\n- 2025-08#01 [contradiction] The user gave two watering times. ([[2025-08-02 shed paint (c-c)]], [[2025-08-15 lawn (c-d)]])\n    - checker: the turn says so\n    - label:\n    > \"I painted the shed green last weekend\" ([[2025-08-02 shed paint (c-c)]], turn 1, 2025-08-02)\n    > \"I never water anything in the morning\" ([[2025-08-15 lawn (c-d)]], turn 1, 2025-08-15)\n- 2025-08#02 [fact] The user painted the shed green. ([[2025-08-02 shed paint (c-c)]])\n    - checker: the turn says so\n    - label:\n    > \"I painted the shed green last weekend\" ([[2025-08-02 shed paint (c-c)]], turn 1, 2025-08-02)\n",
+   "spike diary 2025-07.md": "---\ntitle: Profile diary 2025-07\ndate: 2025-07-31\ntype: profile-diary\nsource: agent\nlearned: 2026-11-19\nvisibility: private\ntags: [profile, diary, spike]\n---\n# Profile diary, 2025-07\n\nReplay entry for 2025-07, written 2026-11-19 by the profile spike from 2 of your chats from that month. Only your own turns count as evidence. A script checked every quote below against the chat it links, and a separate fact-checker read every line. Facts (your own words) sit under the first and third headings, what Bonsai saw you do under the second, and interpretations only under the fourth, with a confidence from the number of chats behind each.\n\n## What you created or said\n\n- [fact] The user waters the tomatoes every morning before work. ([[2025-07-03 garden beds (c-a)]], 2025-07-03)\n    > \"I water the tomatoes every morning before work\" ([[2025-07-03 garden beds (c-a)]], turn 1, 2025-07-03)\n\n## What Bonsai observed\n\nNothing in 2025-07.\n\n## What you explicitly told it\n\n- [fact] The user wants answers in metric units. ([[2025-07-03 garden beds (c-a)]], 2025-07-03)\n    > \"please always answer me in METRIC units\" ([[2025-07-03 garden beds (c-a)]], turn 2, 2025-07-03)\n\n## What Bonsai inferred, with confidence\n\n- [interpretation, low confidence: 2 chats] Waters plants in the morning in [[2025-07-03 garden beds (c-a)]] and [[2025-07-20 seed order (c-b)]]. ([[2025-07-03 garden beds (c-a)]], [[2025-07-20 seed order (c-b)]], 2025-07-03)\n    > \"I water the tomatoes every morning\" ([[2025-07-03 garden beds (c-a)]], turn 1, 2025-07-03)\n    > \"I water the beans every morning too\" ([[2025-07-20 seed order (c-b)]], turn 1, 2025-07-20)\n\n## What Bonsai does not know\n\nNothing in 2025-07.\n\n## Questions\n\n1. You said \"please always answer me in metric units\". Does that still hold? ([[2025-07-03 garden beds (c-a)]])\n2. You said \"I water the tomatoes every morning\". Is that every day? ([[2025-07-03 garden beds (c-a)]], [[2025-07-20 seed order (c-b)]])\n",
+   "spike diary 2025-08.md": "---\ntitle: Profile diary 2025-08\ndate: 2025-08-31\ntype: profile-diary\nsource: agent\nlearned: 2026-11-19\nvisibility: private\ntags: [profile, diary, spike]\n---\n# Profile diary, 2025-08\n\nReplay entry for 2025-08, written 2026-11-19 by the profile spike from 2 of your chats from that month. Only your own turns count as evidence. A script checked every quote below against the chat it links, and a separate fact-checker read every line. Facts (your own words) sit under the first and third headings, what Bonsai saw you do under the second, and interpretations only under the fourth, with a confidence from the number of chats behind each.\n\n## What you created or said\n\n- [fact] The user painted the shed green. ([[2025-08-02 shed paint (c-c)]], 2025-08-02)\n    > \"I painted the shed green last weekend\" ([[2025-08-02 shed paint (c-c)]], turn 1, 2025-08-02)\n\n## What Bonsai observed\n\nNothing in 2025-08.\n\n## What you explicitly told it\n\nNothing in 2025-08.\n\n## What Bonsai inferred, with confidence\n\nNothing in 2025-08.\n\n## What Bonsai does not know\n\n- [contradiction] The user gave two watering times. ([[2025-08-02 shed paint (c-c)]], [[2025-08-15 lawn (c-d)]], 2025-08-02)\n    > \"I painted the shed green last weekend\" ([[2025-08-02 shed paint (c-c)]], turn 1, 2025-08-02)\n    > \"I never water anything in the morning\" ([[2025-08-15 lawn (c-d)]], turn 1, 2025-08-15)\n\n## Questions\n\n1. You said \"I never water anything in the morning\" in one chat. Did your routine change? ([[2025-08-02 shed paint (c-c)]], [[2025-08-15 lawn (c-d)]])\n",
+   "spike facts digest.md": "---\ntitle: Profile spike facts 2026-11-19\ndate: 2026-11-19\ntype: digest\nsource: agent\nvisibility: private\ntags: [profile, digest, spike]\n---\n# Profile spike facts, 2026-11-19\n\nFacts about you from your chats in 2025-07, 2025-08, one box each, grouped by theme. Each one passed the script's quote check and the fact-checker. Ticking a box changes nothing yet: this is a spike, so nothing goes into `2 Areas/Profile/` on its own. The date is when you said it; every fact was learned 2026-11-19.\n\n## Taste\n\n- [ ] The user waters the tomatoes every morning before work. | said | 2025-07-03 | 1 chat | sources: [[2025-07-03 garden beds (c-a)]]\n    > \"I water the tomatoes every morning before work\" ([[2025-07-03 garden beds (c-a)]], turn 1, 2025-07-03)\n- [ ] The user wants answers in metric units. | told | 2025-07-03 | 1 chat | sources: [[2025-07-03 garden beds (c-a)]]\n    > \"please always answer me in METRIC units\" ([[2025-07-03 garden beds (c-a)]], turn 2, 2025-07-03)\n- [ ] The user painted the shed green. | said | 2025-08-02 | 1 chat | sources: [[2025-08-02 shed paint (c-c)]]\n    > \"I painted the shed green last weekend\" ([[2025-08-02 shed paint (c-c)]], turn 1, 2025-08-02)\n",
+   "spike gist.md": "---\ntitle: Profile spike gist 2026-11-19\ndate: 2026-11-19\ntype: gist\nsource: agent\nvisibility: private\ntags: [profile, gist, spike]\n---\n# Profile spike gist, 2026-11-19\n\n## What's new\n\n- From your chats in 2025-07, 2025-08: 3 facts and 1 interpretations kept after the quote check and the fact-checker. They're in the diary entries and the facts digest next to this note.\n- The user waters the tomatoes every morning before work. ([[2025-07-03 garden beds (c-a)]])\n- The user wants answers in metric units. ([[2025-07-03 garden beds (c-a)]])\n- The user painted the shed green. ([[2025-08-02 shed paint (c-c)]])\n\n## Questions\n\nAnswer any of these under the question in a sentence, or ignore them. Ignoring one changes nothing.\n\n1. You said \"I never water anything in the morning\" in one chat. Did your routine change? ([[2025-08-02 shed paint (c-c)]], [[2025-08-15 lawn (c-d)]])\n\n   Your answer:\n\n2. You said \"please always answer me in metric units\". Does that still hold? ([[2025-07-03 garden beds (c-a)]])\n\n   Your answer:\n\n3. You said \"I water the tomatoes every morning\". Is that every day? ([[2025-07-03 garden beds (c-a)]], [[2025-07-20 seed order (c-b)]])\n\n   Your answer:\n"
+  },
+  "cache": {
+   "2025-07 check.json": {
+    "key": "cb728d32387865f1",
+    "output": {
+     "verdicts": [
+      {
+       "id": "K1",
+       "status": "supported",
+       "evidence": "the turn says so",
+       "source": "C1"
+      },
+      {
+       "id": "K2",
+       "status": "supported",
+       "evidence": "the turn says so",
+       "source": "C1"
+      },
+      {
+       "id": "K3",
+       "status": "supported",
+       "evidence": "the turn says so",
+       "source": "C1"
+      }
+     ]
+    },
+    "cost": 0.05,
+    "models": [
+     "claude-sonnet-5-5"
+    ]
+   },
+   "2025-07 extract.json": {
+    "key": "cb6408b7029146ce",
+    "output": {
+     "claims": [
+      {
+       "kind": "said",
+       "theme": "taste",
+       "text": "The user waters the tomatoes every morning before work.",
+       "quotes": [
+        {
+         "chat": "C1",
+         "quote": "I water the tomatoes every morning before work"
+        }
+       ]
+      },
+      {
+       "kind": "told",
+       "theme": "taste",
+       "text": "The user wants answers in metric units.",
+       "quotes": [
+        {
+         "chat": "C1",
+         "quote": "please always answer me in METRIC units"
+        }
+       ]
+      },
+      {
+       "kind": "said",
+       "theme": "taste",
+       "text": "The user is a patient gardener.",
+       "quotes": [
+        {
+         "chat": "C2",
+         "quote": "You are clearly a very patient gardener"
+        }
+       ]
+      },
+      {
+       "kind": "said",
+       "theme": "taste",
+       "text": "The user is disciplined.",
+       "quotes": [
+        {
+         "chat": "C2",
+         "quote": "Great routine. You are very disciplined"
+        }
+       ]
+      },
+      {
+       "kind": "said",
+       "theme": "taste",
+       "text": "The user grows corn.",
+       "quotes": [
+        {
+         "chat": "C1",
+         "quote": "I grow corn on the north side of the yard"
+        }
+       ]
+      },
+      {
+       "kind": "said",
+       "theme": "taste",
+       "text": "The user waters.",
+       "quotes": [
+        {
+         "chat": "C1",
+         "quote": "I water"
+        }
+       ]
+      },
+      {
+       "kind": "said",
+       "theme": "taste",
+       "text": "The user waters things.",
+       "quotes": [
+        {
+         "chat": "C9",
+         "quote": "I water the tomatoes every morning"
+        }
+       ]
+      },
+      {
+       "kind": "interpretation",
+       "theme": "life",
+       "text": "Waters plants in the morning in C1 and C2.",
+       "quotes": [
+        {
+         "chat": "C1",
+         "quote": "I water the tomatoes every morning"
+        },
+        {
+         "chat": "C2",
+         "quote": "I water the beans every morning too"
+        }
+       ]
+      },
+      {
+       "kind": "interpretation",
+       "theme": "life",
+       "text": "Waters in the morning, from one chat.",
+       "quotes": [
+        {
+         "chat": "C1",
+         "quote": "I water the tomatoes every morning"
+        }
+       ]
+      },
+      {
+       "kind": "interpretation",
+       "theme": "life",
+       "text": "Feels calm when gardening in C1 and C2.",
+       "quotes": [
+        {
+         "chat": "C1",
+         "quote": "I water the tomatoes every morning"
+        },
+        {
+         "chat": "C2",
+         "quote": "I water the beans every morning too"
+        }
+       ]
+      }
+     ]
+    },
+    "cost": 0.05,
+    "models": [
+     "claude-sonnet-5-5"
+    ]
+   },
+   "2025-08 check.json": {
+    "key": "1c3e23135a5e4019",
+    "output": {
+     "verdicts": [
+      {
+       "id": "K1",
+       "status": "supported",
+       "evidence": "the turn says so",
+       "source": "C1"
+      },
+      {
+       "id": "K2",
+       "status": "supported",
+       "evidence": "the turn says so",
+       "source": "C1"
+      }
+     ]
+    },
+    "cost": 0.05,
+    "models": [
+     "claude-sonnet-5-5"
+    ]
+   },
+   "2025-08 extract.json": {
+    "key": "3d2483d178bb2989",
+    "output": {
+     "claims": [
+      {
+       "kind": "contradiction",
+       "theme": "life",
+       "text": "The user gave two watering times.",
+       "quotes": [
+        {
+         "chat": "C1",
+         "quote": "I painted the shed green last weekend"
+        },
+        {
+         "chat": "C2",
+         "quote": "I never water anything in the morning"
+        }
+       ]
+      },
+      {
+       "kind": "said",
+       "theme": "taste",
+       "text": "The user painted the shed green.",
+       "quotes": [
+        {
+         "chat": "C1",
+         "quote": "I painted the shed green last weekend"
+        }
+       ]
+      }
+     ]
+    },
+    "cost": 0.05,
+    "models": [
+     "claude-sonnet-5-5"
+    ]
+   },
+   "gist 2025-07+2025-08.json": {
+    "key": "7bba92a7d3aadc7d",
+    "output": {
+     "questions": [
+      {
+       "kind": "contradiction",
+       "based_on": [
+        "G1"
+       ],
+       "text": "You said \"I never water anything in the morning\" in one chat. Did your routine change?"
+      },
+      {
+       "kind": "working",
+       "based_on": [
+        "G2"
+       ],
+       "text": "You said \"please always answer me in metric units\". Does that still hold?"
+      },
+      {
+       "kind": "interesting",
+       "based_on": [
+        "G3"
+       ],
+       "text": "You said \"I water the tomatoes every morning\". Is that every day?"
+      }
+     ]
+    },
+    "cost": 0.05,
+    "models": [
+     "claude-sonnet-5-5"
+    ]
+   },
+   "gist 2025-07.json": {
+    "key": "23f2aae72f246c95",
+    "output": {
+     "questions": [
+      {
+       "kind": "contradiction",
+       "based_on": [
+        "G1"
+       ],
+       "text": "You said \"I never water anything in the morning\" in one chat. Did your routine change?"
+      },
+      {
+       "kind": "working",
+       "based_on": [
+        "G2"
+       ],
+       "text": "You said \"please always answer me in metric units\". Does that still hold?"
+      },
+      {
+       "kind": "interesting",
+       "based_on": [
+        "G3"
+       ],
+       "text": "You said \"I water the tomatoes every morning\". Is that every day?"
+      }
+     ]
+    },
+    "cost": 0.05,
+    "models": [
+     "claude-sonnet-5-5"
+    ]
+   },
+   "run 2026-11-19.json": {
+    "day": "2026-11-19",
+    "vault": "<tmp>/vault",
+    "months": [
+     "2025-07",
+     "2025-08"
+    ],
+    "per_month": {
+     "2025-07": {
+      "chats": 2,
+      "about": 2,
+      "kept": 3
+     },
+     "2025-08": {
+      "chats": 2,
+      "about": 2,
+      "kept": 2
+     }
+    },
+    "stats": {
+     "chats read": 4,
+     "extracted": 12,
+     "quotes": 15,
+     "quotes failed": 5,
+     "dropped by quote check": 5,
+     "dropped by rules": 2,
+     "held by writing rules": 0,
+     "checker supported": 5,
+     "questions kept": 3,
+     "questions dropped": 0
+    },
+    "costs": {
+     "extract": 0.1,
+     "reword": 0.0,
+     "fact-check": 0.1,
+     "gist": 0.05
+    },
+    "spent_on_ledger": 0.3,
+    "cap": 3.0,
+    "error": null,
+    "questions_dropped": [],
+    "claims": [
+     {
+      "id": "2025-07#01",
+      "month": "2025-07",
+      "kind": "said",
+      "theme": "taste",
+      "text": "The user waters the tomatoes every morning before work.",
+      "quotes": [
+       {
+        "rel": "3 Resources/chats/chatgpt/2025/2025-07-03 garden beds (c-a).md",
+        "stem": "2025-07-03 garden beds (c-a)",
+        "turn": 1,
+        "date": "2025-07-03",
+        "quote": "I water the tomatoes every morning before work"
+       }
+      ],
+      "status": "supported",
+      "evidence": "the turn says so",
+      "checker_source": "C1",
+      "checker_note": "",
+      "dropped": "",
+      "visibility": "private"
+     },
+     {
+      "id": "2025-07#02",
+      "month": "2025-07",
+      "kind": "told",
+      "theme": "taste",
+      "text": "The user wants answers in metric units.",
+      "quotes": [
+       {
+        "rel": "3 Resources/chats/chatgpt/2025/2025-07-03 garden beds (c-a).md",
+        "stem": "2025-07-03 garden beds (c-a)",
+        "turn": 2,
+        "date": "2025-07-03",
+        "quote": "please always answer me in METRIC units"
+       }
+      ],
+      "status": "supported",
+      "evidence": "the turn says so",
+      "checker_source": "C1",
+      "checker_note": "",
+      "dropped": "",
+      "visibility": "private"
+     },
+     {
+      "id": "2025-07#08",
+      "month": "2025-07",
+      "kind": "interpretation",
+      "theme": "life",
+      "text": "Waters plants in the morning in [[2025-07-03 garden beds (c-a)]] and [[2025-07-20 seed order (c-b)]].",
+      "quotes": [
+       {
+        "rel": "3 Resources/chats/chatgpt/2025/2025-07-03 garden beds (c-a).md",
+        "stem": "2025-07-03 garden beds (c-a)",
+        "turn": 1,
+        "date": "2025-07-03",
+        "quote": "I water the tomatoes every morning"
+       },
+       {
+        "rel": "3 Resources/chats/chatgpt/2025/2025-07-20 seed order (c-b).md",
+        "stem": "2025-07-20 seed order (c-b)",
+        "turn": 1,
+        "date": "2025-07-20",
+        "quote": "I water the beans every morning too"
+       }
+      ],
+      "status": "supported",
+      "evidence": "the turn says so",
+      "checker_source": "C1",
+      "checker_note": "",
+      "dropped": "",
+      "visibility": "private"
+     },
+     {
+      "id": "2025-08#01",
+      "month": "2025-08",
+      "kind": "contradiction",
+      "theme": "life",
+      "text": "The user gave two watering times.",
+      "quotes": [
+       {
+        "rel": "3 Resources/chats/chatgpt/2025/2025-08-02 shed paint (c-c).md",
+        "stem": "2025-08-02 shed paint (c-c)",
+        "turn": 1,
+        "date": "2025-08-02",
+        "quote": "I painted the shed green last weekend"
+       },
+       {
+        "rel": "3 Resources/chats/chatgpt/2025/2025-08-15 lawn (c-d).md",
+        "stem": "2025-08-15 lawn (c-d)",
+        "turn": 1,
+        "date": "2025-08-15",
+        "quote": "I never water anything in the morning"
+       }
+      ],
+      "status": "supported",
+      "evidence": "the turn says so",
+      "checker_source": "C1",
+      "checker_note": "",
+      "dropped": "",
+      "visibility": "private"
+     },
+     {
+      "id": "2025-08#02",
+      "month": "2025-08",
+      "kind": "said",
+      "theme": "taste",
+      "text": "The user painted the shed green.",
+      "quotes": [
+       {
+        "rel": "3 Resources/chats/chatgpt/2025/2025-08-02 shed paint (c-c).md",
+        "stem": "2025-08-02 shed paint (c-c)",
+        "turn": 1,
+        "date": "2025-08-02",
+        "quote": "I painted the shed green last weekend"
+       }
+      ],
+      "status": "supported",
+      "evidence": "the turn says so",
+      "checker_source": "C1",
+      "checker_note": "",
+      "dropped": "",
+      "visibility": "private"
+     }
+    ],
+    "dropped": [
+     {
+      "id": "2025-07#03",
+      "month": "2025-07",
+      "kind": "said",
+      "theme": "taste",
+      "text": "The user is a patient gardener.",
+      "quotes": [],
+      "status": "",
+      "evidence": "",
+      "checker_source": "",
+      "checker_note": "",
+      "dropped": "quote check: not found in a You turn of that chat",
+      "visibility": "private"
+     },
+     {
+      "id": "2025-07#04",
+      "month": "2025-07",
+      "kind": "said",
+      "theme": "taste",
+      "text": "The user is disciplined.",
+      "quotes": [],
+      "status": "",
+      "evidence": "",
+      "checker_source": "",
+      "checker_note": "",
+      "dropped": "quote check: not found in a You turn of that chat",
+      "visibility": "private"
+     },
+     {
+      "id": "2025-07#05",
+      "month": "2025-07",
+      "kind": "said",
+      "theme": "taste",
+      "text": "The user grows corn.",
+      "quotes": [],
+      "status": "",
+      "evidence": "",
+      "checker_source": "",
+      "checker_note": "",
+      "dropped": "quote check: not found in a You turn of that chat",
+      "visibility": "private"
+     },
+     {
+      "id": "2025-07#06",
+      "month": "2025-07",
+      "kind": "said",
+      "theme": "taste",
+      "text": "The user waters.",
+      "quotes": [],
+      "status": "",
+      "evidence": "",
+      "checker_source": "",
+      "checker_note": "",
+      "dropped": "quote check: quote too short",
+      "visibility": "private"
+     },
+     {
+      "id": "2025-07#07",
+      "month": "2025-07",
+      "kind": "said",
+      "theme": "taste",
+      "text": "The user waters things.",
+      "quotes": [],
+      "status": "",
+      "evidence": "",
+      "checker_source": "",
+      "checker_note": "",
+      "dropped": "quote check: names a chat that isn't in the month",
+      "visibility": "private"
+     },
+     {
+      "id": "2025-07#09",
+      "month": "2025-07",
+      "kind": "interpretation",
+      "theme": "life",
+      "text": "Waters in the morning, from one chat.",
+      "quotes": [
+       {
+        "rel": "3 Resources/chats/chatgpt/2025/2025-07-03 garden beds (c-a).md",
+        "stem": "2025-07-03 garden beds (c-a)",
+        "turn": 1,
+        "date": "2025-07-03",
+        "quote": "I water the tomatoes every morning"
+       }
+      ],
+      "status": "",
+      "evidence": "",
+      "checker_source": "",
+      "checker_note": "",
+      "dropped": "needs quotes from 2 or more chats",
+      "visibility": "private"
+     },
+     {
+      "id": "2025-07#10",
+      "month": "2025-07",
+      "kind": "interpretation",
+      "theme": "life",
+      "text": "Feels calm when gardening in C1 and C2.",
+      "quotes": [
+       {
+        "rel": "3 Resources/chats/chatgpt/2025/2025-07-03 garden beds (c-a).md",
+        "stem": "2025-07-03 garden beds (c-a)",
+        "turn": 1,
+        "date": "2025-07-03",
+        "quote": "I water the tomatoes every morning"
+       },
+       {
+        "rel": "3 Resources/chats/chatgpt/2025/2025-07-20 seed order (c-b).md",
+        "stem": "2025-07-20 seed order (c-b)",
+        "turn": 1,
+        "date": "2025-07-20",
+        "quote": "I water the beans every morning too"
+       }
+      ],
+      "status": "",
+      "evidence": "",
+      "checker_source": "",
+      "checker_note": "",
+      "dropped": "names a motive, feeling or trait: 'Feels'",
+      "visibility": "private"
+     }
+    ],
+    "month_table": {
+     "2025-07": {
+      "scored": 2,
+      "about": 2
+     },
+     "2025-08": {
+      "scored": 2,
+      "about": 2
+     }
+    },
+    "excluded_topics": 0,
+    "stale_chats": 0,
+    "codex_chats": 0,
+    "filter_runs": [],
+    "models": {
+     "extract": "claude-sonnet-5-5",
+     "check": "claude-sonnet-5-5",
+     "gist": "claude-sonnet-5-5",
+     "filter": "claude-haiku-5-5"
+    }
+   }
+  },
+  "spend": {
+   "2026-11-19 profile": 0.3
+  }
+ }
+}

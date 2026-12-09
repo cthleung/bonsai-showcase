@@ -1,0 +1,24 @@
+{
+ "lines": [
+  "night: running on a copy at <copy>",
+  "night: rehearsing commit <hash> with uncommitted dream/ changes, so it opens no gate",
+  "night: the night run of 2026-11-18 starts on <copy>",
+  "apply: no ticked boxes waiting",
+  "night: reading the inbox and chats new since 2026-11-15 (first run, 3 days back); 0 older chats captured since then left for the profile spike",
+  "night: 2 pieces to read in 1 call(s), 0 left for the next digest",
+  "night: spending from the \"2026-11-18 rehearsal\" line of the ledger, capped at $1.00",
+  "propose: call 1 of 1 read 2 pieces (615 chars), 1 proposals, 0 rejected, $0.0100",
+  "propose: 0 proposals from agent notes also cite the chat their quote came from",
+  "propose: 0 proposals quote the user in words the check leaves out",
+  "night: digest written to <copy>/0 Inbox/digest 2026-11-18.md; 1 proposals, 0 held, models ['claude-sonnet-5-5'], $0.0100, $0.0100 of $1.00 spent from the \"2026-11-18 rehearsal\" line"
+ ],
+ "rehearsed": {
+  "ok": true,
+  "when": "2026-11-18T03:00:00",
+  "commit": "abcdef0123456789",
+  "dirty": [
+   "dream/night.py"
+  ]
+ },
+ "gate": "the rehearsal ran with uncommitted changes under dream/ or common/ (1 files), so it vouches for no commit: commit them, then run python -m dream.night --on-copy first"
+}
