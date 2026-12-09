@@ -1,0 +1,10 @@
+# Runs plainspoken's code check on every commit. Turn it on once in a checkout with
+# `pip install pre-commit` and then `pre-commit install`. The hook stops a commit whose staged
+# Python files add a problem the last commit didn't have. It reads .readability.toml, so the
+# scanned folders and the baseline are the ones CI uses, and the pin below is the same commit as
+# requirements-dev.txt.
+repos:
+  - repo: https://github.com/cthleung/plainspoken
+    rev: 9b57260fb9a415fd8c3c5811a52feb9b034f3271
+    hooks:
+      - id: plainspoken-scan

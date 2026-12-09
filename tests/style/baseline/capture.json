@@ -1,0 +1,21 @@
+{
+  "capture/chatgpt_export.py": {
+    "abbreviation": 1,
+    "data-clump": 1,
+    "try-except-pass": 1
+  },
+  "capture/claude_code.py": {
+    "abbreviation": 1,
+    "data-clump": 1
+  },
+  "capture/codex.py": {
+    "abbreviation": 1,
+    "data-clump": 1
+  },
+  "capture/sessionnote.py": {
+    "abbreviation": 1,
+    "data-clump": 1,
+    "duplicate-code": 2,
+    "many-params": 1
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "tests/capture/conftest.py": {
+    "duplicate-code": 1
+  },
+  "tests/capture/test_capture_events.py": {
+    "import-alias": 1
+  },
+  "tests/capture/test_capture_job_edges.py": {
+    "import-alias": 1
+  },
+  "tests/capture/test_chatgpt_export.py": {
+    "import-alias": 1,
+    "many-params": 2
+  },
+  "tests/capture/test_chatgpt_parse.py": {
+    "abbreviation": 1,
+    "import-alias": 1,
+    "line-too-long": 6,
+    "many-params": 1,
+    "missing-docstring": 9,
+    "short-name": 8
+  },
+  "tests/capture/test_claude_code.py": {
+    "duplicate-code": 1
+  },
+  "tests/capture/test_claude_code_run_counts.py": {
+    "duplicate-code": 2
+  },
+  "tests/capture/test_claude_code_transcripts.py": {
+    "duplicate-code": 2,
+    "import-alias": 1,
+    "many-params": 2
+  },
+  "tests/capture/test_codex.py": {
+    "import-alias": 1
+  },
+  "tests/capture/test_codex_run_counts.py": {
+    "duplicate-code": 1
+  },
+  "tests/capture/test_corrupt_cursor.py": {
+    "import-alias": 1,
+    "many-params": 1,
+    "unused-import": 3
+  },
+  "tests/capture/test_main.py": {
+    "import-alias": 1
+  },
+  "tests/capture/test_pull.py": {
+    "import-alias": 1,
+    "line-too-long": 1,
+    "missing-docstring": 4,
+    "short-name": 5
+  }
+}

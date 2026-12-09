@@ -1,0 +1,4 @@
+# The rule sources these counts came from. A check that counts other sources compares
+# only the ones both sides counted.
+custom
+ruff

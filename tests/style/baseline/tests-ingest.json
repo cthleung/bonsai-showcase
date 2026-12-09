@@ -1,0 +1,5 @@
+{
+  "tests/ingest/test_phone_missing.py": {
+    "unused-import": 1
+  }
+}

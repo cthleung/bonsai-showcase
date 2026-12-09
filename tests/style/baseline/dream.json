@@ -1,0 +1,27 @@
+{
+  "dream/apply.py": {
+    "blind-except": 7
+  },
+  "dream/filter.py": {
+    "blind-except": 1,
+    "data-clump": 2
+  },
+  "dream/guards.py": {
+    "data-clump": 2
+  },
+  "dream/harness.py": {
+    "data-clump": 1
+  },
+  "dream/night.py": {
+    "blind-except": 1,
+    "many-params": 1
+  },
+  "dream/propose.py": {
+    "data-clump": 1,
+    "many-params": 1
+  },
+  "dream/reflect.py": {
+    "blind-except": 4,
+    "duplicate-code": 1
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "tests/gateway/test_call_log_shape.py": {
+    "data-clump": 1,
+    "missing-blank-line-after-summary": 1
+  },
+  "tests/gateway/test_stdio.py": {
+    "data-clump": 3
+  }
+}
