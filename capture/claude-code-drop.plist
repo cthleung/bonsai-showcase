@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  The Mac's Claude Code drop job (capture/claude_code_drop.py), hourly, as a launchd agent.
+
+  A template: replace the three placeholders, then load it.
+    BONSAI_REPO     the Mac's Bonsai checkout, like /Users/<you>/Code/bonsai
+    BONSAI_PYTHON   the Python inside that checkout's venv, like /Users/<you>/Code/bonsai/.venv/bin/python
+    BONSAI_LOGS     a folder for its two log files, like /Users/<you>/Library/Logs/bonsai
+
+  The drop folder itself is BONSAI_CLAUDE_TRANSCRIPT_DROP in the checkout's .env, never in this
+  file, since a synced folder's path can hold the account's email address. Set
+  BONSAI_SECRET_REPOS in that .env too (the Mac's checkouts whose .env files hold keys, split on
+  ";"). The job refuses to run when an entry there isn't a folder on the Mac, or when none of the
+  repos holds a .env file, so a key with no known shape never reaches the synced folder unscrubbed.
+  A refusal shows only in claude-code-drop.log.
+
+    cp capture/claude-code-drop.plist ~/Library/LaunchAgents/local.bonsai.claude-code-drop.plist
+    (edit the placeholders)
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.bonsai.claude-code-drop.plist
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>local.bonsai.claude-code-drop</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>BONSAI_PYTHON</string>
+        <string>-m</string>
+        <string>capture.claude_code_drop</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>BONSAI_REPO</string>
+    <key>StartInterval</key>
+    <integer>3600</integer>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>BONSAI_LOGS/claude-code-drop.log</string>
+    <key>StandardErrorPath</key>
+    <string>BONSAI_LOGS/claude-code-drop.err</string>
+</dict>
+</plist>

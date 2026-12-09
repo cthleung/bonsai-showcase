@@ -13,18 +13,18 @@ def test_epoch_and_local_date():
     assert pull.local_date(dt.datetime(2026, 11, 12, 12).timestamp()) == "2026-11-12"
 
 
-def test_cursor_round_trip(cfg):
-    c = Cursor(cfg, "chatgpt")
+def test_cursor_round_trip(settings):
+    c = Cursor(settings, "chatgpt")
     assert c.first_run
     c.mark("a", 100.0)
     c.mark("b", 50.0)
-    c2 = Cursor(cfg, "chatgpt")
+    c2 = Cursor(settings, "chatgpt")
     assert c2.watermark == 100.0 and c2.chats == {"a": 100.0, "b": 50.0} and not c2.first_run
     assert not c2.is_new("a", 100.0) and c2.is_new("a", 101.0) and c2.is_new("z", 1.0)
 
 
-def test_a_chat_is_given_up_on_after_max_tries(cfg):
-    c = Cursor(cfg, "chatgpt")
+def test_a_chat_is_given_up_on_after_max_tries(settings):
+    c = Cursor(settings, "chatgpt")
     c.mark("new", 200.0)
     assert c.fail("old", 100.0) == (1, False) and c.floor() == 100.0
     c.hold("old", 100.0)
