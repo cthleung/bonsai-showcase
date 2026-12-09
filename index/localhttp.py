@@ -11,5 +11,6 @@ import urllib.request
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 
-def urlopen(req, timeout: float):
-    return OPENER.open(req, timeout=timeout)
+def urlopen(url_or_request, timeout: float):
+    """Open a URL or a request straight to its address, past any proxy."""
+    return OPENER.open(url_or_request, timeout=timeout)

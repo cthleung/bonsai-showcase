@@ -17,8 +17,8 @@ call log. The vault is only read.
 """
 from __future__ import annotations
 
-import datetime as dt
 import time
+from datetime import datetime
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath, PureWindowsPath
 
@@ -37,19 +37,29 @@ REFUSED = ("no note an agent can read at that path (it's missing, outside the va
 
 
 class Refused(Exception):
-    """A path or note the gateway won't serve. str() is the one message the client sees, the same
-    for every refusal; `reason` says why, for the call log only."""
+    """Signal a path or note the gateway won't serve.
+
+    str() is the one message the client sees, the same for every refusal, so a refusal never says
+    whether a note exists. `reason` says why, for the call log only.
+    """
 
     def __init__(self, reason: str):
+        """Keep the reason for the call log and give the client the one fixed message."""
         super().__init__(REFUSED)
         self.reason = reason
 
 
-def _clean(path: str) -> str:
+def _clean_path(path: str) -> str:
+    """Return the path as asked, in forward slashes, with trailing dots and spaces off each part.
+
+    Windows ignores those, so the rules have to check the name Windows really opens. Anything
+    empty, absolute, with a `:`, a NUL or a `..` in it is refused.
+    """
     raw = str(path if isinstance(path, str) else "").strip().replace("\\", "/")
     if not raw:
         raise Refused("empty path")
-    if "\x00" in raw or ":" in raw:          # drive letters, URLs, NTFS streams (`x.md::$DATA`)
+    # A `:` means a drive letter, a URL or an NTFS stream (`x.md::$DATA`), never a note path.
+    if "\x00" in raw or ":" in raw:
         raise Refused("a `:` or NUL in the path")
     if raw.startswith("/") or PureWindowsPath(raw).drive or PureWindowsPath(raw).is_absolute() \
             or PurePosixPath(raw).is_absolute():
@@ -58,7 +68,8 @@ def _clean(path: str) -> str:
     for part in raw.split("/"):
         if part == "..":
             raise Refused("`..` in the path")
-        part = part.rstrip(" .")             # Windows ignores these, so the rules must too
+        # Windows ignores trailing dots and spaces, so the rules have to ignore them too.
+        part = part.rstrip(" .")
         if part:
             parts.append(part)
     if not parts:
@@ -67,73 +78,93 @@ def _clean(path: str) -> str:
 
 
 def resolve(vault: Path, path: str) -> tuple[Path, str]:
-    """(the real file, its vault-relative path with forward slashes), or Refused."""
-    raw = _clean(path)
+    """Return the real file and its vault-relative path in forward slashes, or raise Refused.
+
+    The path is checked as asked and again once every link and case difference is resolved, so
+    another name for an off-limits note is refused too. The second check is the index's own
+    (chunking.real_note_path, the one note_files uses), so what's served and what's indexed can't
+    drift apart.
+    """
+    raw = _clean_path(path)
     if chunking.off_limits(raw):
         raise Refused("off limits as asked")
     try:
         root = Path(vault).resolve(strict=True)
-        real = (root / raw).resolve(strict=True)
     except (OSError, RuntimeError):
         raise Refused("no such file") from None
     try:
-        rel = real.relative_to(root).as_posix()
-    except ValueError:
-        raise Refused("leads outside the vault") from None
-    if chunking.off_limits(rel):
-        raise Refused("off limits once resolved")
+        real, note_path = chunking.real_note_path(root, root / raw)
+    except chunking.PathRefused as refusal:
+        raise Refused(str(refusal)) from None
     if real.suffix.lower() != ".md" or not real.is_file():
         raise Refused("not a .md file")
     try:
-        if real.stat().st_nlink > 1:         # another name for it could sit in an excluded folder
+        # A second hard link could give the same note another name inside an excluded folder.
+        if real.stat().st_nlink > 1:
             raise Refused("more than one hard link")
     except OSError:
         raise Refused("can't stat it") from None
-    return real, rel
+    return real, note_path
 
 
 def load(vault: Path, path: str) -> tuple[str, str, dict]:
-    """(vault-relative path, text, frontmatter) of a note an agent may read, or Refused. The
-    frontmatter rules run on the same bytes that are returned. Anything that goes wrong on the way
-    is a refusal too, with the same message, never an error of another kind."""
+    """Return the vault-relative path, text and frontmatter of a note an agent may read.
+
+    Any other note raises Refused, and the frontmatter rules run on the same bytes that are
+    returned. Anything that goes wrong on the way raises Refused too, with the same message, never
+    an error of another kind.
+    """
     try:
-        real, rel = resolve(vault, path)
-        data = real.read_bytes()
-        text = chunking.decode(data)
-        why = chunking.skip_reason(text)
-        if why:
-            raise Refused(f"frontmatter rule: {why}")
-        meta, _ = notes.parse_lenient(text)
-        return rel, text, meta
+        real, note_path = resolve(vault, path)
+        raw_bytes = real.read_bytes()
+        text = chunking.decode(raw_bytes)
+        reason = chunking.skip_reason(text)
+        if reason:
+            raise Refused(f"frontmatter rule: {reason}")
+        frontmatter, _ = notes.parse_lenient(text)
+        return note_path, text, frontmatter
     except Refused:
         raise
-    except Exception as e:       # noqa: BLE001  RecursionError, OSError, anything: refused
-        raise Refused(f"failed: {type(e).__name__}") from None
+    except Exception as error:   # noqa: BLE001  RecursionError, OSError, anything: refused
+        raise Refused(f"failed: {type(error).__name__}") from None
 
 
-def readable(vault: Path, rel: str) -> bool:
-    """True when read_note would serve this vault-relative path."""
+def readable(vault: Path, note_path: str) -> bool:
+    """Say whether read_note would serve this vault-relative path."""
     try:
-        load(vault, rel)
+        load(vault, note_path)
         return True
     except Refused:
         return False
 
 
 def read_note(vault: Path, path: str, start: int = 0, page_tokens: int = PAGE_TOKENS) -> dict:
-    rel, text, meta = load(vault, path)
+    """Return one page of a readable note, starting at character `start`.
+
+    A page holds at most PAGE_TOKENS, so a long note comes back in pieces, and `more` says when
+    there's another page starting at `end`.
+    """
+    note_path, text, frontmatter = load(vault, path)
     start = max(0, int(start))
     page_tokens = max(1, min(int(page_tokens), PAGE_TOKENS))
-    piece = trim_tokens(text[start:start + page_tokens * 4], page_tokens)
-    if not piece and start < len(text):
-        piece = text[start]
-    end = start + len(piece)
-    return {"path": rel, "title": str(meta.get("title") or meta.get("name") or PurePosixPath(rel).stem),
-            "chars": len(text), "start": start, "end": end, "more": end < len(text), "text": piece}
+    page = trim_tokens(text[start:start + page_tokens * 4], page_tokens)
+    # A page before the end of the note holds at least one character, so paging never stalls.
+    if not page and start < len(text):
+        page = text[start]
+    end = start + len(page)
+    return {"path": note_path,
+            "title": str(frontmatter.get("title") or frontmatter.get("name")
+                         or PurePosixPath(note_path).stem),
+            "chars": len(text), "start": start, "end": end, "more": end < len(text), "text": page}
 
 
 @dataclass
 class Recent:
+    """Hold the details of one note the recent tool lists.
+
+    The fields leave as JSON through asdict, so callers see their names.
+    """
+
     path: str
     title: str
     kind: str          # chat | memory
@@ -143,9 +174,11 @@ class Recent:
 
 
 def recent(vault: Path, days: float = 2, limit: int = 20) -> list[Recent]:
-    """Notes the index covers (chats and memory notes) changed in the last `days`, newest first.
-    The candidates come from chunking.note_files() (the path rules already applied); each goes
-    through load() before it counts."""
+    """List the chats and memory notes changed in the last `days`, newest first.
+
+    The candidates come from chunking.note_files(), which has already applied the path rules, and
+    each one goes through load() before it counts.
+    """
     vault = Path(vault)
     cutoff = time.time() - float(days) * 86400
     found = []
@@ -156,23 +189,24 @@ def recent(vault: Path, days: float = 2, limit: int = 20) -> list[Recent]:
             continue
         if mtime >= cutoff:
             found.append((mtime, path, kind))
-    found.sort(key=lambda t: (-t[0], t[1].as_posix()))
-    out: list[Recent] = []
+    # Notes with the same change time sort by path, so the order never depends on the folder walk.
+    found.sort(key=lambda entry: (-entry[0], entry[1].as_posix()))
+    recent_notes: list[Recent] = []
     for mtime, path, kind in found:
-        if len(out) >= limit:
+        if len(recent_notes) >= limit:
             break
         try:
-            rel, _, meta = load(vault, path.relative_to(vault).as_posix())
+            note_path, _, frontmatter = load(vault, path.relative_to(vault).as_posix())
         except Refused:
             continue
         if kind == "chat":
-            title = str(meta.get("title") or path.stem)
-            source = str(meta.get("source") or "chat")
-            date = str(meta.get("updated") or meta.get("created") or "")
+            title = str(frontmatter.get("title") or path.stem)
+            source = str(frontmatter.get("source") or "chat")
+            date = str(frontmatter.get("updated") or frontmatter.get("created") or "")
         else:
-            title = str(meta.get("name") or meta.get("title") or path.stem)
-            source = chunking.memory_source(rel)
-            date = str(meta.get("date") or meta.get("updated") or "")
-        out.append(Recent(rel, title, kind, source, date,
-                          dt.datetime.fromtimestamp(mtime).isoformat(timespec="seconds")))
-    return out
+            title = str(frontmatter.get("name") or frontmatter.get("title") or path.stem)
+            source = chunking.memory_source(note_path)
+            date = str(frontmatter.get("date") or frontmatter.get("updated") or "")
+        recent_notes.append(Recent(note_path, title, kind, source, date,
+                                   datetime.fromtimestamp(mtime).isoformat(timespec="seconds")))
+    return recent_notes
